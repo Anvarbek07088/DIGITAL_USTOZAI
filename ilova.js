@@ -290,19 +290,19 @@ function ico(n){return`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${
 function mm(o){$('#mm').classList.toggle('on',o);$('#bg2').setAttribute('aria-expanded',o);$('#bg2').innerHTML=ico(o?'x':'menu');document.body.style.overflow=o?'hidden':''}
 function theme(){const d=document.documentElement,t=d.dataset.theme=='dark'?'light':'dark';d.dataset.theme=t;ST.set('mavzu_rang',t)}
 P.yoq=()=>`${head('Sahifa topilmadi','Manzil o‘zgargan yoki xato yozilgan bo‘lishi mumkin.')}<section><div class="w"><div class="row"><a class="btn" href="#home">Bosh sahifa</a><a class="btn ln" href="#darsliklar">Darsliklar</a><a class="btn ln" href="#tests">Testlar</a></div></div></section>`;
-const DU=' | Digital Ustoz',META=k=>{const[a,p]=k.split(':');if(a=='darsliklar'&&+p)return[`${p}-sinf darsliklari PDF yuklab olish`+DU,`${p}-sinf darsliklari PDF formatda, bepul: ${DARSLIK[p].slice(0,7).map(x=>x[0]).join(', ')} va boshqalar, jami ${DARSLIK[p].length} ta fan. Yuklab oling yoki onlayn o‘qing.`];if(a=='tests'&&p)return[`${TM[p]}: informatika testlari, javoblari bilan`+DU,`${MTA[p]} Izohli javoblar bilan bepul onlayn test va namuna savollar.`];return{
-home:['Digital Ustoz Informatika: darsliklar, attestatsiya, IC3 GS6 va testlar','Informatika o‘qituvchilari uchun platforma: 5–11-sinf darsliklari (PDF), attestatsiyaga tayyorgarlik, IC3 GS6 kurslari, izohli onlayn testlar va dars asboblari.'],
-att:['Informatika attestatsiyasiga tayyorgarlik: kurs va mock testlar'+DU,'Informatika o‘qituvchilari attestatsiyasiga tayyorgarlik: haftada 3 kun jonli dars, yakshanbalik mock test, xatolar tahlili, darslik va test to‘plamlari.'],
-courses:['IC3 GS6 kurslari: Level 1, 2, 3 ga tayyorgarlik'+DU,'IC3 GS6 xalqaro sertifikatiga tayyorlov guruhlari: Level 1, 2 va 3, ingliz va rus tillarida. O‘zbekcha kitob va qo‘llanmalar.'],
-darsliklar:['5–11-sinf darsliklari PDF, bepul yuklab olish'+DU,`5, 6, 7, 8, 9, 10 va 11-sinf darsliklari: ${TXN} ta PDF. Informatika, matematika, ona tili, ingliz tili, fizika va boshqa fanlar. Bepul yuklab oling yoki onlayn o‘qing.`],
-'darsliklar:informatika':['Informatika darsliklari 5–11-sinf PDF'+DU,'5-sinfdan 11-sinfgacha barcha informatika darsliklari PDF formatda bir sahifada. Bepul yuklab oling yoki onlayn o‘qing.'],
-books:['Informatika kitoblari: attestatsiya, IC3 GS6, 86+'+DU,'Informatika attestatsiyasi va IC3 GS6 uchun kitoblar: Informatika 86+, Level UP 900+ test, attestatsiya darsligi, IC3 GS6 Level 1–3 qo‘llanmalari.'],
-tests:['Informatika testlari onlayn, javoblari va izohi bilan'+DU,'Informatikadan bepul onlayn testlar: sanoq sistemalari, Office, internet, algoritm, Python va ma’lumotlar bazasi. Har bir savolga izoh berilgan.'],
-asboblar:['O‘qituvchi uchun asboblar: dars taymeri, guruhlash, sanoq sistemasi'+DU,'Dars uchun bepul onlayn asboblar: o‘quvchi tanlash, guruhlarga bo‘lish, taymer, sanoq sistemalari kalkulyatori, baho hisoblagich, test varaqasi va IC3 lug‘ati.'],
-reja:['Attestatsiyaga tayyorgarlik rejasi tuzish'+DU,'Imtihon sanasi va bo‘sh kunlaringizni kiriting, informatika mavzulari kunlarga taqsimlangan shaxsiy tayyorgarlik rejasini oling.'],
+const DU=' | Digital Ustoz',MQ=['','Kompyuter va axborot','Sanoq sistemalari','Word, Excel, PowerPoint','Internet va xavfsizlik','Algoritm va Python','HTML va SQL'],META=k=>{const[a,p]=k.split(':');if(a=='darsliklar'&&+p)return[`${p}-sinf darsliklari PDF yuklab olish`+DU,`${p}-sinf darsliklari PDF, bepul: ${DARSLIK[p].slice(0,5).map(x=>x[0].toLowerCase()).join(', ')} va boshqalar. Jami ${DARSLIK[p].length} ta fan, yuklab oling yoki onlayn o‘qing.`];if(a=='tests'&&p)return[`${MQ[p]}: testlar javobi bilan`+DU,MTA[p]+' Bepul onlayn test, izohli javoblar.'];return{
+home:['Digital Ustoz: informatika darslik, test va kurslari','Informatika o‘qituvchilari uchun: 5–11-sinf darsliklari PDF, izohli onlayn testlar, attestatsiya va IC3 GS6 ga tayyorgarlik.'],
+att:['Informatika attestatsiyasiga tayyorgarlik'+DU,'Informatika o‘qituvchilari uchun jonli darslar, yakshanbalik mock test, xatolar tahlili, darslik va test to‘plamlari.'],
+courses:['IC3 GS6 kurslari: Level 1, 2, 3'+DU,'IC3 GS6 sertifikatiga tayyorlov guruhlari: Level 1, 2 va 3, ingliz va rus tillarida. O‘zbekcha kitob va qo‘llanmalar.'],
+darsliklar:['5–11-sinf darsliklari PDF, bepul'+DU,`5-sinfdan 11-sinfgacha ${TXN} ta darslik PDF: informatika, matematika, ona tili, ingliz tili, fizika va boshqa fanlar. Bepul.`],
+'darsliklar:informatika':['Informatika darsliklari PDF, 5–11-sinf'+DU,'5-sinfdan 11-sinfgacha barcha informatika darsliklari bir sahifada. PDF formatda bepul yuklab oling yoki onlayn o‘qing.'],
+books:['Informatika va IC3 GS6 kitoblari'+DU,'Informatika 86+, Level UP 900+ test, attestatsiya darsligi va IC3 GS6 Level 1–3 qo‘llanmalari. Telegram orqali buyurtma.'],
+tests:['Informatika testlari, javobi bilan'+DU,'Informatikadan bepul onlayn testlar: sanoq sistemalari, Office, internet, Python va SQL. Har bir savolga izoh berilgan.'],
+asboblar:['O‘qituvchi uchun onlayn asboblar'+DU,'Dars taymeri, guruhlarga bo‘lish, sanoq sistemalari kalkulyatori, baho hisoblagich, test varaqasi va IC3 lug‘ati. Bepul.'],
+reja:['Attestatsiyaga tayyorgarlik rejasi'+DU,'Imtihon sanasi va bo‘sh kunlaringizni kiriting, mavzular kunlarga taqsimlangan shaxsiy tayyorgarlik rejasini oling.'],
 me:['Shaxsiy kabinet'+DU,'Test natijalari, tayyorgarlik rejasi va saqlangan darsliklar.'],
-author:['Anvarbek Toshmamatov: Digital Ustoz Informatika muallifi','Anvarbek Toshmamatov — Digital Ustoz Informatika loyihasi va “Informatika 86+” kitobi muallifi, attestatsiya hamda IC3 GS6 kurslari tashkilotchisi.'],
-contact:['Aloqa'+DU,'Digital Ustoz Informatika bilan bog‘lanish: Telegram kanallar, kurs va kitoblar admini, murojaat boti.'],
+author:['Anvarbek Toshmamatov, muallif'+DU,'Anvarbek Toshmamatov: Digital Ustoz Informatika loyihasi va “Informatika 86+” kitobi muallifi, attestatsiya kurslari tashkilotchisi.'],
+contact:['Aloqa va Telegram kanallar'+DU,'Digital Ustoz Informatika bilan bog‘lanish: Telegram kanallar, kurs va kitoblar admini, murojaat boti.'],
 yoq:['Sahifa topilmadi'+DU,'']}[k]};
 const mt=(q,a,v)=>{const e=document.head.querySelector(q);if(e)e.setAttribute(a,v)};
 function go(){const k=P[KK]&&KK!='run'&&KK!='res'?KK:'home';
