@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { MAVZULAR, mavzuNom, mavzuRang } from '@/lib/mavzular';
+import { yoz } from '@/lib/faoliyat';
 import { BOSH, BOSHOB, ol, qoy, useMijoz, useOmbor } from '@/lib/ombor';
 import { testYakunla, useTestBoshla, useXatolar, useYakun, yakunQoy, type TestSoz, type Yakun } from '@/lib/test';
 import { useHisob } from '@/lib/hisob';
@@ -101,7 +102,9 @@ export function KunSavoli() {
     v = r ? (r.slice(3, 7) as string[]).map((_, i, a) => a[(i + d) % 4]) : [];
   const javob = (x: string) => {
     const o = ol<Kun>('kun', KUN0);
-    if (o.d !== d) qoy('kun', { d, p: x, k: o.d === d - 1 ? (o.k ?? 0) + 1 : 1 });
+    if (o.d === d) return;
+    qoy('kun', { d, p: x, k: o.d === d - 1 ? (o.k ?? 0) + 1 : 1 });
+    yoz(`Kun savoliga ${x === r?.[3] ? 'to‘g‘ri' : 'xato'} javob berdi`);
   };
   return (
     <div className="flex min-h-[372px] flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-26px_rgb(25_27_33/.55)] sm:p-6">
@@ -378,7 +381,12 @@ function Yechish({ T }: { T: Test }) {
               </button>
               <button
                 type="button"
-                onClick={() => sora('Testni to‘xtatasizmi? Natija saqlanmaydi.', 'To‘xtatish', () => qoy('test', null))}
+                onClick={() =>
+                  sora('Testni to‘xtatasizmi? Natija saqlanmaydi.', 'To‘xtatish', () => {
+                    yoz(`Testni to‘xtatdi: ${T.nm}`);
+                    qoy('test', null);
+                  })
+                }
               >
                 To‘xtatish
               </button>

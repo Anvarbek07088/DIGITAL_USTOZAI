@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Karta } from '@/lib/fanlar';
 import { fanRang, GURUHLAR } from '@/lib/fan-rang';
+import { yoz } from '@/lib/faoliyat';
 import { BOSH, qoy, useOmbor } from '@/lib/ombor';
 import { past } from '@/lib/yordam';
 import { Belgi } from './belgi';
@@ -10,9 +11,9 @@ import { xabar } from './oyna';
 import { kirishKerak, useKirgan } from './talab';
 import { Tashqi, Tugma, tugma } from './ui';
 /** Kirmagan odamga PDF manzili berilmaydi, o'rniga hisob ochish taklifi chiqadi */
-function Fayl({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+function Fayl({ href, className, children, amal }: { href: string; className: string; children: ReactNode; amal: string }) {
   return useKirgan() ? (
-    <Tashqi href={href} className={className}>
+    <Tashqi href={href} className={className} amal={amal}>
       {children}
     </Tashqi>
   ) : (
@@ -132,14 +133,22 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                       const p = s.match(/-(\d)-qism/)?.[1];
                       return (
                         <div key={s} className="mt-1.5 flex gap-1.5">
-                          <Fayl href={pdf(k.sinf, s)} className={tugma('chiziq', true, 'flex-1 !justify-start !px-2.5')}>
+                          <Fayl
+                            amal={`Darslikni yukladi: ${k.sinf}-sinf ${n}${p ? `, ${p}-qism` : ''}`}
+                            href={pdf(k.sinf, s)}
+                            className={tugma('chiziq', true, 'flex-1 !justify-start !px-2.5')}
+                          >
                             <Belgi n="yukla" className="size-[18px]" />
                             <span className="text-left leading-tight">
                               {p ? p + '-qism' : 'Yuklash'}
                               <small className="block text-[.78rem] font-normal opacity-75">PDF, {mb} MB</small>
                             </span>
                           </Fayl>
-                          <Fayl href={oqi(k.sinf, s)} className={tugma('chiziq', true, '!px-2.5')}>
+                          <Fayl
+                            amal={`Darslikni o‘qishga ochdi: ${k.sinf}-sinf ${n}${p ? `, ${p}-qism` : ''}`}
+                            href={oqi(k.sinf, s)}
+                            className={tugma('chiziq', true, '!px-2.5')}
+                          >
                             O‘qish
                           </Fayl>
                         </div>
@@ -152,6 +161,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                     aria-label={`${k.sinf}-sinf ${n} darsligini saqlash`}
                     onClick={() => {
                       qoy('dars', on ? S.filter((x) => x !== id) : [...S, id]);
+                      yoz(`${on ? 'Saqlanganlardan oldi' : 'Darslikni saqladi'}: ${k.sinf}-sinf ${n}`);
                       xabar(on ? 'Saqlanganlardan olindi' : 'Darslik saqlandi');
                     }}
                     className={`absolute right-1 top-1.5 grid size-9 place-items-center rounded-lg hover:bg-och ${on ? 'text-yashil' : 'text-sust'}`}

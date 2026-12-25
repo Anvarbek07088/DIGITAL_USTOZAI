@@ -10,6 +10,7 @@ import { KANAL, KANAL2 } from '@/lib/yordam';
 import { Belgi, Logo } from './belgi';
 import { Xabarlar } from './oyna';
 import { Qidiruv, qidiruvOch } from './qidiruv';
+import { Kuzat } from './kuzat';
 import { TalabOyna, useKirgan } from './talab';
 import { Savat, savatOch, useSavat } from './savat';
 import { Havola, Tashqi, tugma } from './ui';
@@ -161,6 +162,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
       <Qidiruv />
       <Xabarlar />
       <TalabOyna />
+      <Kuzat />
     </>
   );
 }

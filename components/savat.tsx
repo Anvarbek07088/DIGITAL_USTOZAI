@@ -1,5 +1,6 @@
 'use client';
 import { useSyncExternalStore } from 'react';
+import { yoz } from '@/lib/faoliyat';
 import { BOSHOB, ol, qoy, useOmbor } from '@/lib/ombor';
 import { useSayt } from '@/lib/sayt';
 import type { Kitob } from '@/lib/tur';
@@ -23,6 +24,7 @@ export function qosh(b: Kitob, n = 1) {
   c[b.id] = (c[b.id] ?? 0) + n;
   if (c[b.id] <= 0) delete c[b.id];
   qoy('cart', c);
+  yoz(`${n > 0 ? 'Savatga qo‘shdi' : 'Savatdan oldi'}: ${b.nom}`);
   xabar(n > 0 ? 'Savatga qo‘shildi' : 'Savat yangilandi');
 }
 export function Savat() {
@@ -122,7 +124,11 @@ export function Savat() {
               <b className="font-serif text-[1.6rem] text-sar">{som(jami)}</b>
             </p>
             {kirgan ? (
-              <Tashqi href={tgXabar(s.admin, matn)} className={tugma('asosiy', false, 'w-full')}>
+              <Tashqi
+                amal={`Buyurtma berishga o‘tdi: ${L.map((b) => b.nom).join(', ')}. Jami ${som(jami)}`}
+                href={tgXabar(s.admin, matn)}
+                className={tugma('asosiy', false, 'w-full')}
+              >
                 Telegramda buyurtma berish
               </Tashqi>
             ) : (

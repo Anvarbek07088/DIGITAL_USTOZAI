@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { yoz } from '@/lib/faoliyat';
 import { mavzuNom } from '@/lib/mavzular';
 import { BOSHOB, ol, qoy, useMijoz, useOmbor } from '@/lib/ombor';
 import { useTestBoshla } from '@/lib/test';
@@ -48,6 +49,7 @@ function Forma() {
     if (!L.length) return xabar('Bu muddatda tanlangan kunlar yo‘q');
     qoy('reja', { date: d, list: L, ok: L.map(() => 0) });
     scrollTo(0, 0);
+    yoz(`Tayyorgarlik rejasi tuzdi, imtihon: ${kunYoz(d)}`);
     xabar('Reja tayyor');
   };
   return (

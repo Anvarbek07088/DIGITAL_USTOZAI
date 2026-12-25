@@ -35,6 +35,23 @@ service cloud.firestore {
       allow delete: if men(uid) || admin();
     }
 
+    // Faoliyat tarixi: odam faqat o'zinikini yozadi, admin hammanikini ko'radi
+    match /seanslar/{id} {
+      function togriS() {
+        let d = request.resource.data;
+        return id.matches(request.auth.uid + '_[0-9]+')
+          && d.keys().hasOnly(['uid', 'ism', 'email', 'boshi', 'oxiri', 'mijoz', 'chiqdi', 'qurilma', 'soni', 'amallar'])
+          && d.uid == request.auth.uid && d.email == request.auth.token.email
+          && d.ism is string && d.ism.size() <= 60
+          && d.boshi is int && d.mijoz is int && d.oxiri == request.time
+          && d.chiqdi is bool && d.soni is int && d.soni <= 200
+          && d.qurilma is string && d.qurilma.size() <= 80
+          && d.amallar is string && d.amallar.size() < 20000;
+      }
+      allow get, list, delete: if admin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create, update: if request.auth != null && togriS();
+    }
+
     match /holat/{uid} {
       allow get: if men(uid);
       allow create, update: if men(uid) && request.resource.data.keys().hasOnly(['json', 'vaqt'])

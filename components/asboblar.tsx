@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { yoz } from '@/lib/faoliyat';
 import { MAVZULAR } from '@/lib/mavzular';
 import { ol, qoy } from '@/lib/ombor';
 import { savollar } from '@/lib/sayt';
@@ -257,6 +258,7 @@ export function Varaqa() {
   const tuz = async () => {
     const N = Math.min(30, Math.max(5, n || 15)),
       b = aralash((await savollar()).filter((r) => !c || r[0] === c)).slice(0, N);
+    yoz(`Test varaqasi tuzdi: ${b.length} ta savol`);
     sV(Array.from({ length: Math.min(4, Math.max(1, k || 1)) }, () => aralash(b).map(savolQil)));
     if (b.length < N) xabar(`Bu mavzuda ${b.length} ta savol bor`);
   };

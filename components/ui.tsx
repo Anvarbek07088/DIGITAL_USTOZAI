@@ -15,9 +15,10 @@ export function Havola({ href, ...p }: ComponentProps<typeof Link>) {
 export function HTugma({ tur, kichik, className, ...p }: ComponentProps<typeof Link> & Q) {
   return <Havola {...p} className={tugma(tur, kichik, className)} />;
 }
-export function Tashqi({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+/** amal: faoliyat tarixiga yoziladigan matn */
+export function Tashqi({ href, className, children, amal }: { href: string; className?: string; children: ReactNode; amal?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener" className={className ?? 'text-yashil underline underline-offset-[.2em]'}>
+    <a href={href} target="_blank" rel="noopener" data-amal={amal} className={className ?? 'text-yashil underline underline-offset-[.2em]'}>
       {children}
     </a>
   );

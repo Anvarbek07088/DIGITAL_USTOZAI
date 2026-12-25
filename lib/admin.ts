@@ -2,6 +2,7 @@
 import {
   collection,
   doc,
+  documentId,
   getCount,
   getDoc,
   getDocs,
@@ -54,13 +55,14 @@ const odamlar = () => collection(baza(), 'foydalanuvchi');
 export async function sanoq() {
   const h = Timestamp.fromMillis(Date.now() - 7 * 864e5),
     c = odamlar();
-  const [a, b, d, e] = await Promise.all([
+  const [a, b, d, e, s] = await Promise.all([
     getCount(query(c)),
     getCount(query(c, where('yaratilgan', '>=', h))),
     getCount(query(c, where('faol', '>=', h))),
     getCount(query(c, where('soni', '>', 0))),
+    getCount(query(seanslar(), where('oxiri', '>=', Timestamp.fromMillis(Date.now() - SAYTDA)))),
   ]);
-  return { jami: a.data().count, yangi: b.data().count, faol: d.data().count, yechgan: e.data().count };
+  return { jami: a.data().count, yangi: b.data().count, faol: d.data().count, yechgan: e.data().count, hozir: s.data().count };
 }
 export async function odamOl(qidir: string, oxiri: QueryDocumentSnapshot | null) {
   const q = qidir.trim().toLowerCase(),
@@ -73,7 +75,71 @@ export async function odamOl(qidir: string, oxiri: QueryDocumentSnapshot | null)
   );
   return { list: r.docs.map(qil), oxiri: r.docs.length === BET ? r.docs[BET - 1] : null };
 }
+export type Seans = {
+  id: string;
+  uid: string;
+  ism: string;
+  email: string;
+  boshi: number;
+  oxiri: number;
+  chiqdi: boolean;
+  hozir: boolean;
+  qurilma: string;
+  amallar: [number, string][];
+};
+const seanslar = () => collection(baza(), 'seanslar');
+const SAYTDA = 6 * 6e4;
+export async function seansOl(uid: string | undefined, dav: QueryDocumentSnapshot | null) {
+  const N = uid ? 15 : 30,
+    d = dav ? [startAfter(dav)] : [];
+  // Hujjat nomi uid va teskari vaqtdan iborat, shuning uchun bitta odamniki tayyor tartibda keladi (qo'shimcha indeks kerak emas)
+  const r = await getDocs(
+    uid
+      ? query(seanslar(), where(documentId(), '>=', uid + '_'), where(documentId(), '<', uid + '`'), orderBy(documentId()), ...d, limit(N))
+      : query(seanslar(), orderBy('oxiri', 'desc'), ...d, limit(N)),
+  );
+  const list = r.docs.map((h): Seans => {
+    const x = h.data(),
+      oxiri: number = x.oxiri?.toMillis?.() ?? 0;
+    // Foydalanuvchi qurilmasining soati noto'g'ri bo'lsa, server vaqti bo'yicha tuzatiladi
+    const farq = Math.abs(oxiri - x.mijoz) > 12e4 ? oxiri - x.mijoz : 0;
+    let amallar: [number, string][] = [];
+    try {
+      amallar = (JSON.parse(x.amallar) as [number, string][]).map(([v, m]) => [v + farq, String(m)]);
+    } catch {
+      /* bo'sh */
+    }
+    return {
+      id: h.id,
+      uid: x.uid,
+      ism: x.ism,
+      email: x.email,
+      boshi: x.boshi + farq,
+      oxiri,
+      chiqdi: x.chiqdi,
+      hozir: !x.chiqdi && Date.now() - oxiri < SAYTDA,
+      qurilma: x.qurilma,
+      amallar,
+    };
+  });
+  return { list, oxiri: r.docs.length === N ? r.docs[N - 1] : null };
+}
+async function seansOchir(q: ReturnType<typeof query>) {
+  let n = 0;
+  for (;;) {
+    const r = await getDocs(q);
+    if (!r.docs.length) return n;
+    const b = writeBatch(baza());
+    r.docs.forEach((d) => b.delete(d.ref));
+    await b.commit();
+    n += r.docs.length;
+    if (r.docs.length < 300) return n;
+  }
+}
+export const eskiSeansOchir = () =>
+  seansOchir(query(seanslar(), where('oxiri', '<', Timestamp.fromMillis(Date.now() - 90 * 864e5)), orderBy('oxiri'), limit(300)));
 export async function odamOchir(uid: string) {
+  await seansOchir(query(seanslar(), where('uid', '==', uid), limit(300)));
   const b = writeBatch(baza());
   b.delete(doc(baza(), 'foydalanuvchi', uid));
   b.delete(doc(baza(), 'holat', uid));

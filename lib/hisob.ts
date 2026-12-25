@@ -4,6 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import type { User } from 'firebase/auth';
 import { ULANGAN } from './firebase-sozlama';
+import { egaQoy, yubor } from './faoliyat';
 import { BOSH, BOSHOB, ol, qoy, yozuvniKuzat } from './ombor';
 import type { Kun, Mavzu, Natija, Savol } from './tur';
 export type Hisob = {
@@ -21,7 +22,8 @@ let H: Hisob = YUK,
   U: User | null = null,
   boshlandi: Promise<void> | null = null,
   vaqt: ReturnType<typeof setTimeout> | undefined,
-  yangiIsm = '';
+  yangiIsm = '',
+  sabab = '';
 const tk = new Set<() => void>();
 const ozgar = (h: Hisob) => {
   H = h;
@@ -63,6 +65,7 @@ function ulan() {
         U = u;
         if (!u) {
           qoy('kirgan', null);
+          egaQoy(null);
           ozgar(MEHMON);
         } else {
           qoy('kirgan', true);
@@ -87,6 +90,8 @@ async function kirdi(u: User) {
     admin: ol<string>('adm', '') === u.uid,
   };
   ozgar(asos);
+  egaQoy({ uid: u.uid, ism: asos.ism ?? '', email: u.email ?? '', token: () => u.getIdToken() }, sabab);
+  sabab = '';
   const egasi = ol<string>('egasi', ''),
     yangi = ol('oz_yangi', false),
     bel = 'sinx_' + u.uid;
@@ -204,11 +209,13 @@ export async function royxat(ism: string, email: string, parol: string) {
   try {
     await ulan();
     const [fb, A] = await yukla();
+    sabab = 'Ro‘yxatdan o‘tdi';
     const c = await A.createUserWithEmailAndPassword(fb.auth(), email.trim(), parol);
     await A.updateProfile(c.user, { displayName: yangiIsm });
     ozgar({ ...H, ism: yangiIsm });
     await A.sendEmailVerification(c.user).catch(() => {});
   } catch (e) {
+    sabab = '';
     throw izoh(e);
   }
 }
@@ -217,8 +224,10 @@ export async function kir(email: string, parol: string) {
   try {
     await ulan();
     const [fb, A] = await yukla();
+    sabab = 'Hisobga kirdi';
     await A.signInWithEmailAndPassword(fb.auth(), email.trim(), parol);
   } catch (e) {
+    sabab = '';
     throw izoh(e);
   }
 }
@@ -271,7 +280,8 @@ function tozala(uid: string) {
 export async function chiq() {
   const u = U;
   if (!u) return;
-  if (ol('oz_yangi', false)) await saqla();
+  await Promise.all([ol('oz_yangi', false) ? saqla() : null, yubor(undefined, true)]);
+  egaQoy(null);
   const [fb, A] = await yukla();
   U = null;
   clearTimeout(vaqt);
@@ -287,6 +297,14 @@ export async function hisobOchir(parol: string) {
     await A.reauthenticateWithCredential(u, A.EmailAuthProvider.credential(u.email, parol));
     clearTimeout(vaqt);
     U = null;
+    egaQoy(null);
+    for (;;) {
+      const s = await F.getDocs(F.query(F.collection(db, 'seanslar'), F.where('uid', '==', u.uid), F.limit(300)));
+      if (!s.docs.length) break;
+      const o = F.writeBatch(db);
+      s.docs.forEach((d) => o.delete(d.ref));
+      await o.commit();
+    }
     const b = F.writeBatch(db);
     b.delete(F.doc(db, 'foydalanuvchi', u.uid));
     b.delete(F.doc(db, 'holat', u.uid));

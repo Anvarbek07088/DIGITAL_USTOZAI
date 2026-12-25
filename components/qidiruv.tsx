@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { yoz } from '@/lib/faoliyat';
 import { HAMMA } from '@/lib/menyu';
 import { MAVZULAR } from '@/lib/mavzular';
 import { useSayt } from '@/lib/sayt';
@@ -78,6 +79,7 @@ function Ichi() {
   const bor = (x?: N) => {
     if (!x) return;
     qidiruvOch(false);
+    yoz(`Qidiruvdan ochdi: ${x[0]}`);
     r.push(x[2]);
   };
   return (

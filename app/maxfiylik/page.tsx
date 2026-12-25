@@ -20,7 +20,7 @@ export default function Sahifa() {
               ],
               [
                 'Hisob ochsam, nima saqlanadi?',
-                'Ismingiz, Gmail manzilingiz, ro‘yxatdan o‘tgan va oxirgi kirgan sanangiz, test natijalari, xatolar daftari, reja, saqlangan darsliklar va sevimli kitoblar. Bular natijalaringiz barcha qurilmalarda bir xil ko‘rinishi uchun kerak.',
+                'Ismingiz, Gmail manzilingiz, ro‘yxatdan o‘tgan va oxirgi kirgan sanangiz, test natijalari, xatolar daftari, reja, saqlangan darsliklar va sevimli kitoblar. Shuningdek, faoliyat tarixi: saytga kirgan va chiqqan vaqtingiz, qurilma va brauzer turi, ochgan sahifalaringiz, yechgan testlaringiz, yuklagan darsliklaringiz va savatdagi amallaringiz. Bular natijalaringiz barcha qurilmalarda bir xil ko‘rinishi va saytni yaxshilash uchun kerak.',
               ],
               [
                 'Parolimni kimdir ko‘radimi?',
@@ -28,12 +28,13 @@ export default function Sahifa() {
               ],
               [
                 'Ma’lumotlarimni kim ko‘radi?',
-                'Siz va sayt administratori. Administrator ismingiz, Gmail manzilingiz va umumiy natijangizni ko‘radi. Ma’lumotlar sotilmaydi. Ular Google Firebase serverlarida, O‘zbekistondan tashqarida saqlanadi.',
+                'Siz va sayt administratori. Administrator ismingiz, Gmail manzilingiz, umumiy natijangiz va faoliyat tarixingizni ko‘radi. Ustoz asboblariga yozgan ismlaringiz tarixga kirmaydi. Ma’lumotlar sotilmaydi. Ular Google Firebase serverlarida, O‘zbekistondan tashqarida saqlanadi.',
               ],
               [
                 'Hammasini qanday o‘chiraman?',
                 <>
-                  Kabinetning pastidagi “Hisobni o‘chirish” tugmasini bosing. Ism, Gmail va barcha natijalar o‘chadi. Savol bo‘lsa,{' '}
+                  Kabinetning pastidagi “Hisobni o‘chirish” tugmasini bosing. Ism, Gmail, barcha natijalar va faoliyat tarixi o‘chadi. Savol
+                  bo‘lsa,{' '}
                   <Havola href="/aloqa" className="text-yashil underline">
                     bizga yozing
                   </Havola>

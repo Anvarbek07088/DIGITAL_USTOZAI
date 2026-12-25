@@ -10,6 +10,7 @@ import { havolaTozala, iso, past, som } from '@/lib/yordam';
 import { Logo } from './belgi';
 import { Muqova } from './muqova';
 import { sora, xabar } from './oyna';
+import { Seanslar } from './seanslar';
 import { foizQ } from './testlar';
 import { Bolim, Bosh, Foizlar, HTugma, Tugma, tugma } from './ui';
 const A = () => import('@/lib/admin');
@@ -25,6 +26,7 @@ const xatoM = (e: unknown) =>
 const BL = [
   ['umumiy', 'Umumiy'],
   ['odamlar', 'Foydalanuvchilar'],
+  ['faoliyat', 'Faoliyat'],
   ['kitoblar', 'Kitoblar'],
   ['savollar', 'Savollar'],
   ['elonlar', 'E’lon va fikrlar'],
@@ -96,13 +98,23 @@ export function AdminPanel() {
       </aside>
       <div className="min-w-0 p-4 pb-24 sm:p-7">
         <h1 className="mb-5 !text-[1.8rem]">{BL.find((x) => x[0] === b)![1]}</h1>
-        {b === 'umumiy' ? <Umumiy /> : b === 'odamlar' ? <Odamlar /> : b === 'savollar' ? <Savollar /> : <Tahrir key={b} b={b} />}
+        {b === 'umumiy' ? (
+          <Umumiy />
+        ) : b === 'odamlar' ? (
+          <Odamlar />
+        ) : b === 'faoliyat' ? (
+          <Seanslar xato={xatoM} />
+        ) : b === 'savollar' ? (
+          <Savollar />
+        ) : (
+          <Tahrir key={b} b={b} />
+        )}
       </div>
     </div>
   );
 }
 function Umumiy() {
-  const [s, ss] = useState<{ jami: number; yangi: number; faol: number; yechgan: number } | null>(null),
+  const [s, ss] = useState<{ jami: number; yangi: number; faol: number; yechgan: number; hozir: number } | null>(null),
     [x, sx] = useState(false);
   useEffect(() => {
     void A()
@@ -115,9 +127,10 @@ function Umumiy() {
   }, []);
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
         {(
           [
+            ['hozir', 'Oxirgi daqiqalarda saytda'],
             ['jami', 'Ro‘yxatdan o‘tganlar'],
             ['yangi', 'Oxirgi 7 kunda qo‘shilganlar'],
             ['faol', 'Oxirgi 7 kunda faol bo‘lganlar'],
@@ -218,7 +231,7 @@ function Odamlar() {
           Excel uchun yuklash (CSV)
         </Tugma>
       </form>
-      <div className={QUTI + ' overflow-x-auto px-4'}>
+      <div className={QUTI + ' relative overflow-x-auto px-4'}>
         <table className="jadval">
           <thead>
             <tr>
@@ -253,30 +266,34 @@ function Odamlar() {
               t === o.uid && (
                 <tr key={o.uid + 'b'}>
                   <td colSpan={6}>
-                    <div className="grid gap-4 py-2 md:grid-cols-[3fr_1fr]">
-                      {Object.keys(o.mavzu).length ? <Foizlar q={foizQ(o.mavzu)} /> : <p className="text-sust">Hali test yechmagan.</p>}
-                      <div className="md:text-right">
-                        <Tugma
-                          kichik
-                          tur="xavf"
-                          onClick={() =>
-                            sora(
-                              `${o.email} ning saqlangan natijalari butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.`,
-                              'O‘chirish',
-                              () =>
-                                void A()
-                                  .then((m) => m.odamOchir(o.uid))
-                                  .then(() => {
-                                    sR((a) => a.filter((x) => x.uid !== o.uid));
-                                    xabar('Ma’lumot o‘chirildi');
-                                  })
-                                  .catch(xatoM),
-                            )
-                          }
-                        >
-                          Ma’lumotini o‘chirish
-                        </Tugma>
+                    <div className="max-lg:sticky max-lg:left-0 max-lg:w-[calc(100vw-68px)] sm:max-lg:w-[calc(100vw-92px)]">
+                      <div className="grid gap-4 py-2 md:grid-cols-[3fr_1fr]">
+                        {Object.keys(o.mavzu).length ? <Foizlar q={foizQ(o.mavzu)} /> : <p className="text-sust">Hali test yechmagan.</p>}
+                        <div className="md:text-right">
+                          <Tugma
+                            kichik
+                            tur="xavf"
+                            onClick={() =>
+                              sora(
+                                `${o.email} ning natijalari va faoliyat tarixi butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.`,
+                                'O‘chirish',
+                                () =>
+                                  void A()
+                                    .then((m) => m.odamOchir(o.uid))
+                                    .then(() => {
+                                      sR((a) => a.filter((x) => x.uid !== o.uid));
+                                      xabar('Ma’lumot o‘chirildi');
+                                    })
+                                    .catch(xatoM),
+                              )
+                            }
+                          >
+                            Ma’lumotini o‘chirish
+                          </Tugma>
+                        </div>
                       </div>
+                      <h3 className="mb-2.5 mt-3">Faoliyat tarixi</h3>
+                      <Seanslar uid={o.uid} xato={xatoM} />
                     </div>
                   </td>
                 </tr>

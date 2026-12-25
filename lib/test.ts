@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useCallback, useSyncExternalStore } from 'react';
+import { yoz } from './faoliyat';
 import { BOSH, BOSHOB, ol, qoy } from './ombor';
 import { savollar } from './sayt';
 import { aralash } from './yordam';
@@ -55,6 +56,7 @@ export function useTestBoshla() {
       } catch {
         return xabar('Savollar yuklanmadi. Internetni tekshirib, qayta bosing.');
       }
+      yoz(`${o.mashq ? 'Mashqni' : 'Testni'} boshladi: ${o.nm}, ${o.n} ta savol`);
       r.push('/testlar');
       scrollTo(0, 0);
     },
@@ -109,5 +111,6 @@ export function testYakunla(T: Test) {
     ].slice(-100),
   );
   qoy('test', null);
+  yoz(`Testni tugatdi: ${T.nm}, ${ok}/${n}, ${Math.round((ok / n) * 100)}%`);
   yakunQoy({ ok, n, s: Math.round((Math.min(Date.now(), T.p ? Infinity : T.end) - T.t0) / 1000), nm: T.nm, by, w });
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { yoz } from '@/lib/faoliyat';
 import { BOSH, qoy, useOmbor } from '@/lib/ombor';
 import { useSayt } from '@/lib/sayt';
 import type { Kitob } from '@/lib/tur';
@@ -48,6 +49,7 @@ function Karta({ b, s, ixcham, fav, tanla }: { b: Kitob; s: S; ixcham?: boolean;
               aria-label={`${b.nom}: sevimlilarga`}
               onClick={() => {
                 qoy('fav', on ? fav.filter((x) => x !== b.id) : [...fav, b.id]);
+                yoz(`${on ? 'Sevimlilardan oldi' : 'Sevimlilarga qo‘shdi'}: ${b.nom}`);
                 xabar(on ? 'Sevimlilardan olindi' : 'Sevimlilarga qo‘shildi');
               }}
               className={`grid size-10 place-items-center rounded-lg hover:bg-och ${on ? 'text-yashil' : 'text-sust'}`}
