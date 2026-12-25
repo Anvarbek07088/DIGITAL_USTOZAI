@@ -16,7 +16,7 @@ export default function Sahifa() {
             q={[
               [
                 'Hisob ochmasam, nima saqlanadi?',
-                'Test natijalari, reja, savat va saqlangan darsliklar faqat o‘z brauzeringizda turadi. Biz ularni ko‘rmaymiz.',
+                'Kun savoliga javobingiz, reja, sevimlilar va asboblarga yozgan ismlaringiz faqat o‘z brauzeringizda turadi. Biz ularni ko‘rmaymiz.',
               ],
               [
                 'Hisob ochsam, nima saqlanadi?',

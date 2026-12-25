@@ -6,7 +6,8 @@ import type { Kitob } from '@/lib/tur';
 import { som, tgXabar } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { xabar } from './oyna';
-import { HTugma, Tashqi, tugma } from './ui';
+import { kirishKerak, useKirgan } from './talab';
+import { HTugma, Tashqi, Tugma, tugma } from './ui';
 type Sv = Record<string, number>;
 let O = false;
 const tk = new Set<() => void>();
@@ -16,6 +17,7 @@ export const savatOch = (o: boolean) => {
 };
 export const useSavat = () => useOmbor<Sv>('cart', BOSHOB);
 export function qosh(b: Kitob, n = 1) {
+  if (n > 0 && !kirishKerak('savat')) return;
   const c = { ...ol<Sv>('cart', BOSHOB) };
   if (n > 0 && b.format === 'PDF' && c[b.id]) return savatOch(true);
   c[b.id] = (c[b.id] ?? 0) + n;
@@ -24,6 +26,7 @@ export function qosh(b: Kitob, n = 1) {
   xabar(n > 0 ? 'Savatga qo‘shildi' : 'Savat yangilandi');
 }
 export function Savat() {
+  const kirgan = useKirgan();
   const ochiq = useSyncExternalStore(
       (f) => {
         tk.add(f);
@@ -118,9 +121,21 @@ export function Savat() {
               <span>Jami</span>
               <b className="font-serif text-[1.6rem] text-sar">{som(jami)}</b>
             </p>
-            <Tashqi href={tgXabar(s.admin, matn)} className={tugma('asosiy', false, 'w-full')}>
-              Telegramda buyurtma berish
-            </Tashqi>
+            {kirgan ? (
+              <Tashqi href={tgXabar(s.admin, matn)} className={tugma('asosiy', false, 'w-full')}>
+                Telegramda buyurtma berish
+              </Tashqi>
+            ) : (
+              <Tugma
+                className="w-full"
+                onClick={() => {
+                  savatOch(false);
+                  kirishKerak('savat');
+                }}
+              >
+                Telegramda buyurtma berish
+              </Tugma>
+            )}
             <p className="mt-2.5 text-[.9rem] text-sust">
               Admin bilan chat ochiladi, buyurtma matni tayyor turadi. Faqat “Yuborish”ni bosasiz.
             </p>

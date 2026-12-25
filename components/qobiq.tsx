@@ -10,6 +10,7 @@ import { KANAL, KANAL2 } from '@/lib/yordam';
 import { Belgi, Logo } from './belgi';
 import { Xabarlar } from './oyna';
 import { Qidiruv, qidiruvOch } from './qidiruv';
+import { TalabOyna, useKirgan } from './talab';
 import { Savat, savatOch, useSavat } from './savat';
 import { Havola, Tashqi, tugma } from './ui';
 const IB = 'relative grid size-10 shrink-0 place-items-center rounded-lg text-sar hover:bg-och';
@@ -20,6 +21,7 @@ export const rejim = () => {
   qoy('mavzu_rang', t);
 };
 export function Qobiq({ children }: { children: ReactNode }) {
+  const bor = useKirgan();
   const yol = usePathname(),
     [m, sm] = useState(false),
     h = useHisob(),
@@ -27,7 +29,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
     c = useSavat(),
     mijoz = useMijoz(),
     T = useOmbor<Test | null>('test', null);
-  const imtihon = yol === '/testlar' && !!T,
+  const imtihon = yol === '/testlar' && !!T && bor,
     n = Object.values(c).reduce((a, b) => a + b, 0),
     fest = mijoz && document.documentElement.classList.contains('fest'),
     kirgan = h.holat === 'kirgan';
@@ -158,6 +160,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
       <Savat />
       <Qidiruv />
       <Xabarlar />
+      <TalabOyna />
     </>
   );
 }

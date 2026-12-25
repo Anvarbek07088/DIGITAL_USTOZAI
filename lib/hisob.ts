@@ -261,7 +261,7 @@ export async function ismSaqla(ism: string) {
 }
 function tozala(uid: string) {
   KALIT.forEach((k) => qoy(k, null, true));
-  ['egasi', 'oz_yangi', 'adm', 'kirgan'].forEach((k) => qoy(k, null, true));
+  ['egasi', 'oz_yangi', 'adm', 'kirgan', 'test', 'cart'].forEach((k) => qoy(k, null, true));
   try {
     sessionStorage.removeItem('sinx_' + uid);
   } catch {

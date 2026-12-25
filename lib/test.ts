@@ -5,6 +5,7 @@ import { BOSH, BOSHOB, ol, qoy } from './ombor';
 import { savollar } from './sayt';
 import { aralash } from './yordam';
 import { xabar } from '@/components/oyna';
+import { kirishKerak } from '@/components/talab';
 import type { Mavzu, Natija, Reja, Savol, Test, TestSavol } from './tur';
 export type TestSoz = { n: number; sek: number; c?: number; l?: number; mashq?: boolean; nm: string; rj?: number; qs?: Savol[] };
 export type Yakun = { ok: number; n: number; s: number; nm: string; by: Mavzu; w: { q: string; u: string | null; c: string; x: string }[] };
@@ -48,6 +49,7 @@ export function useTestBoshla() {
   const r = useRouter();
   return useCallback(
     async (o: TestSoz) => {
+      if (!kirishKerak('test')) return;
       try {
         if (!(await testTuz(o))) return xabar('Bu bo‘limda savol yo‘q');
       } catch {
@@ -62,6 +64,7 @@ export function useTestBoshla() {
 export function useXatolar() {
   const b = useTestBoshla();
   return () => {
+    if (!kirishKerak('test')) return;
     const L = ol<Savol[]>('xato', BOSH);
     if (!L.length) return xabar('Xatolar daftari bo‘sh');
     void b({ n: Math.min(20, L.length), sek: 0, mashq: true, nm: 'Xatolar ustida ishlash', qs: L });

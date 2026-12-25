@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Karta } from '@/lib/fanlar';
 import { fanRang, GURUHLAR } from '@/lib/fan-rang';
 import { BOSH, qoy, useOmbor } from '@/lib/ombor';
@@ -7,7 +7,20 @@ import { past } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { FanMuqova } from './muqova';
 import { xabar } from './oyna';
+import { kirishKerak, useKirgan } from './talab';
 import { Tashqi, Tugma, tugma } from './ui';
+/** Kirmagan odamga PDF manzili berilmaydi, o'rniga hisob ochish taklifi chiqadi */
+function Fayl({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  return useKirgan() ? (
+    <Tashqi href={href} className={className}>
+      {children}
+    </Tashqi>
+  ) : (
+    <button type="button" className={className} onClick={() => kirishKerak('darslik')}>
+      {children}
+    </button>
+  );
+}
 const pdf = (g: number, s: string) => (/^https?:/.test(s) ? s : `https://static.oliygoh.uz/uploads/darsliklar/${g}/${s}.pdf`),
   oqi = (g: number, s: string) => (/^https?:/.test(s) ? s : `https://oliygoh.uz/darsliklar/oqish/${g}/${s}`);
 export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
@@ -119,16 +132,16 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                       const p = s.match(/-(\d)-qism/)?.[1];
                       return (
                         <div key={s} className="mt-1.5 flex gap-1.5">
-                          <Tashqi href={pdf(k.sinf, s)} className={tugma('chiziq', true, 'flex-1 !justify-start !px-2.5')}>
+                          <Fayl href={pdf(k.sinf, s)} className={tugma('chiziq', true, 'flex-1 !justify-start !px-2.5')}>
                             <Belgi n="yukla" className="size-[18px]" />
                             <span className="text-left leading-tight">
                               {p ? p + '-qism' : 'Yuklash'}
                               <small className="block text-[.78rem] font-normal opacity-75">PDF, {mb} MB</small>
                             </span>
-                          </Tashqi>
-                          <Tashqi href={oqi(k.sinf, s)} className={tugma('chiziq', true, '!px-2.5')}>
+                          </Fayl>
+                          <Fayl href={oqi(k.sinf, s)} className={tugma('chiziq', true, '!px-2.5')}>
                             O‘qish
-                          </Tashqi>
+                          </Fayl>
                         </div>
                       );
                     })}

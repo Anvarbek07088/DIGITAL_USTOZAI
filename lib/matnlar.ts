@@ -1,12 +1,12 @@
 export const FAQ: [string, string][] = [
   [
     'Ro‘yxatdan o‘tish shartmi?',
-    'Yo‘q, darslik va testlardan kirmasdan ham foydalanasiz. Hisob ochsangiz, natijalaringiz va rejangiz telefon va kompyuterda bir xil ko‘rinadi. Hisob bepul, Gmail va parol yetarli.',
+    'Test yechish, darslik yuklash va kitob buyurtma qilish uchun ha. Hisob bepul, Gmail va parol yetarli. Sahifalarni ko‘rish va ustoz asboblaridan foydalanish uchun ro‘yxatdan o‘tish shart emas.',
   ],
   ['Kitoblar qaysi formatda?', 'Aksariyati PDF. Format har bir kitob yonida yozilgan, yozilmaganlarini admindan so‘rang.'],
   [
     'Buyurtmani qanday beraman?',
-    'Kitobni savatga qo‘shib, “Telegramda buyurtma berish”ni bosing. Admin bilan chat tayyor matn bilan ochiladi. To‘lov usulini admin tushuntiradi.',
+    'Hisobingizga kirib, kitobni savatga qo‘shing va “Telegramda buyurtma berish”ni bosing. Admin bilan chat tayyor matn bilan ochiladi. To‘lov usulini admin tushuntiradi.',
   ],
   [
     'Dastlabki darslar rostdan bepulmi?',

@@ -10,6 +10,7 @@ import { useXatolar } from '@/lib/test';
 import { bugun } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { Oyna, sora, xabar, Yopish } from './oyna';
+import { qaytManzil } from './talab';
 import { BoshlaTugma, foizQ } from './testlar';
 import { Bolim, Bosh, Foizlar, Havola, HTugma, Tugma, tugma } from './ui';
 const L = 'block font-semibold text-sar',
@@ -77,7 +78,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
         await kir(e, p);
         xabar('Xush kelibsiz');
       }
-      r.replace('/kabinet');
+      r.replace(qaytManzil());
     } catch (q) {
       sx((q as Error).message);
       sb(false);
@@ -91,7 +92,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
         {
           {
             kirish: 'Natijalaringiz, rejangiz va saqlangan darsliklaringiz sizni kutyapti.',
-            royxat: 'Bepul. Test natijalari va rejangiz telefon va kompyuterda bir xil ko‘rinadi.',
+            royxat: 'Bepul. Shundan keyin test yechasiz, darsliklarni yuklaysiz va kitob buyurtma qilasiz.',
             tiklash: 'Gmail manzilingizni yozing, unga yangi parol qo‘yish havolasini yuboramiz.',
           }[tur]
         }
@@ -476,11 +477,11 @@ export function HisobTaklif() {
     k = h.holat === 'kirgan';
   return (
     <div>
-      <h2>{k ? 'Natijalaringiz hisobingizda' : 'Natijalaringizni yo‘qotmang'}</h2>
+      <h2>{k ? 'Natijalaringiz hisobingizda' : 'Bepul hisob oching'}</h2>
       <p className="mt-2 max-w-[56ch] text-sust">
         {k
           ? 'Test natijalari, reja va saqlangan darsliklar barcha qurilmalaringizda bir xil ko‘rinadi.'
-          : 'Gmail va parol bilan bepul hisob oching. Test natijalari, reja va saqlangan darsliklar telefon va kompyuterda bir xil ko‘rinadi.'}
+          : 'Test yechish, darslik yuklash va kitob buyurtma qilish uchun Gmail va parol bilan ro‘yxatdan o‘ting. Natijalaringiz telefon va kompyuterda bir xil ko‘rinadi.'}
       </p>
       <HTugma tur="chiziq" className="mt-4 bg-karta" href={k ? '/kabinet' : '/royxatdan-otish'}>
         {k ? 'Kabinetni ochish' : 'Hisob ochish'}

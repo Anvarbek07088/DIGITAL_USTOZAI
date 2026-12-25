@@ -8,6 +8,7 @@ import type { Kun, Mavzu, Savol, Test } from '@/lib/tur';
 import { bugun, daq, HARF, MANZIL } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { sora, xabar } from './oyna';
+import { useKirgan } from './talab';
 import { Bolim, Bosh, Foizlar, Havola, HTugma, Sarlavha, Tashqi, Tugma, tugma } from './ui';
 export const foizQ = (K: Mavzu) =>
   Object.keys(K)
@@ -152,13 +153,14 @@ export function KunSavoli() {
 export function TestSahifa({ soni, tur }: { soni: number; tur: number }) {
   const T = useOmbor<Test | null>('test', null),
     Y = useYakun(),
-    mijoz = useMijoz();
+    mijoz = useMijoz(),
+    kirgan = useKirgan();
   useEffect(() => {
     const t = ol<Test | null>('test', null);
     if (t && !t.p && t.end < Date.now() - 6e4 && !t.a.some((x) => x != null)) qoy('test', null);
     return () => yakunQoy(null);
   }, []);
-  if (mijoz && T?.o?.length) return <Yechish T={T} />;
+  if (mijoz && kirgan && T?.o?.length) return <Yechish T={T} />;
   if (Y) return <NatijaK r={Y} />;
   return <Tanlash soni={soni} tur={tur} />;
 }
