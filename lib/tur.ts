@@ -1,0 +1,32 @@
+export type Savol = [mavzu: number, daraja: number, savol: string, togri: string, x1: string, x2: string, x3: string, izoh: string];
+export type TestSavol = { c: number; l: number; q: string; k: string; v: string[]; x: string };
+export type Test = { o: TestSavol[]; i: number; a: (number | null)[]; end: number; t0: number; p: boolean; nm: string; rj?: number };
+export type Natija = { d: string; ok: number; n: number; pc: number; m: string; t?: number };
+export type Mavzu = Record<string, [togri: number, jami: number]>;
+export type Reja = { date: string; list: { d: string; c?: number; t?: number }[]; ok: number[] };
+export type Kun = { d?: number; p?: string; k?: number };
+export type Kitob = {
+  id: string;
+  nom: string;
+  tur: string;
+  tavsif: string;
+  format: string;
+  bet: number;
+  narx: number;
+  muqova: string;
+  yozuv: string[];
+  yashirin?: boolean;
+};
+export type Elon = { sana: string; matn: string; havola: string };
+export type Fikr = { ism: string; kim: string; matn: string };
+export type Sayt = {
+  chegirma: { foiz: number; tugash: string };
+  admin: string;
+  guruh: string;
+  xabar: string;
+  narx: { kurs: number; paket: number; olimpiada: number };
+  elonlar: Elon[];
+  fikrlar: Fikr[];
+  kitoblar: Kitob[];
+};
+export type Fan = [nom: string, yil: number | string, fayllar: [slug: string, mb: number | string][]];

@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function men(uid) { return request.auth != null && request.auth.uid == uid; }
+    // Admin huquqi faqat Firebase konsolida beriladi: adminlar/{uid}. Saytdan hech kim o'zini admin qila olmaydi.
+    function admin() { return request.auth != null && exists(/databases/$(db)/documents/adminlar/$(request.auth.uid)); }
+
+    match /adminlar/{uid} { allow get: if men(uid); allow list, write: if false; }
+
+    // Sayt sozlamalari va qo'shimcha savollar: hamma o'qiydi, faqat admin yozadi
+    match /ochiq/{id} {
+      allow get: if id in ['sayt', 'savollar'];
+      allow list: if false;
+      allow create, update: if id in ['sayt', 'savollar'] && admin()
+        && request.resource.data.keys().hasOnly(['json', 'vaqt'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 700000;
+      allow delete: if false;
+    }
+
+    match /foydalanuvchi/{uid} {
+      function togri() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['ism', 'email', 'faol', 'soni', 'foiz', 'mavzu', 'yaratilgan'])
+          && d.ism is string && d.ism.size() <= 60
+          && d.email == request.auth.token.email
+          && d.faol == request.time
+          && d.soni is int && d.soni >= 0 && d.soni <= 100
+          && d.foiz is int && d.foiz >= 0 && d.foiz <= 100
+          && d.mavzu is string && d.mavzu.size() < 1000;
+      }
+      allow get: if men(uid) || admin();
+      allow list: if admin();
+      allow create: if men(uid) && togri() && request.resource.data.yaratilgan == request.time;
+      allow update: if men(uid) && togri() && request.resource.data.yaratilgan == resource.data.yaratilgan;
+      allow delete: if men(uid) || admin();
+    }
+
+    match /holat/{uid} {
+      allow get: if men(uid);
+      allow create, update: if men(uid) && request.resource.data.keys().hasOnly(['json', 'vaqt'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 200000
+        && request.resource.data.vaqt == request.time;
+      allow delete: if men(uid) || admin();
+      allow list: if false;
+    }
+  }
+}

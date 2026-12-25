@@ -1,0 +1,194 @@
+[
+ {
+  "id": "b1",
+  "nom": "IC3 GS6 Level 1 — Kitob",
+  "tur": "IC3 GS6",
+  "tavsif": "O‘zbekcha kitob, Level 1",
+  "format": "PDF",
+  "bet": 89,
+  "narx": 70000,
+  "muqova": "b1",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 1",
+   "Kitob"
+  ],
+  "och": "#2F5FD0"
+ },
+ {
+  "id": "b2",
+  "nom": "IC3 GS6 Level 2 — KTB",
+  "tur": "IC3 GS6",
+  "tavsif": "Level 2 bo‘yicha qo‘llanma",
+  "format": "PDF",
+  "bet": 77,
+  "narx": 70000,
+  "muqova": "b2",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 2",
+   "KTB"
+  ],
+  "och": "#16798A"
+ },
+ {
+  "id": "b3",
+  "nom": "IC3 GS6 Level 3 (UZ–EN)",
+  "tur": "IC3 GS6",
+  "tavsif": "O‘zbek–ingliz tillarida, Level 3",
+  "format": "PDF",
+  "bet": 73,
+  "narx": 70000,
+  "muqova": "b3",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 3",
+   "UZ, EN"
+  ],
+  "och": "#3E2566"
+ },
+ {
+  "id": "b4",
+  "nom": "IC3 GS6 Level 1 — Project Workbook (RU)",
+  "tur": "IC3 GS6",
+  "tavsif": "Ruscha nashr, Level 1",
+  "format": "",
+  "bet": 0,
+  "narx": 70000,
+  "muqova": "b4",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 1",
+   "Workbook, RU"
+  ],
+  "och": "#4C7DE6"
+ },
+ {
+  "id": "b5",
+  "nom": "IC3 GS6 Level 2 — Project Workbook (EN)",
+  "tur": "IC3 GS6",
+  "tavsif": "Inglizcha nashr, Level 2",
+  "format": "",
+  "bet": 0,
+  "narx": 70000,
+  "muqova": "b5",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 2",
+   "Workbook, EN"
+  ],
+  "och": "#3399A8"
+ },
+ {
+  "id": "b6",
+  "nom": "IC3 GS6 Level 2 — Project Workbook (RU)",
+  "tur": "IC3 GS6",
+  "tavsif": "Ruscha nashr, Level 2",
+  "format": "",
+  "bet": 0,
+  "narx": 70000,
+  "muqova": "b6",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 2",
+   "Workbook, RU"
+  ],
+  "och": "#349B70"
+ },
+ {
+  "id": "b7",
+  "nom": "IC3 GS6 Level 3 — Project Workbook (EN)",
+  "tur": "IC3 GS6",
+  "tavsif": "Inglizcha nashr, Level 3",
+  "format": "",
+  "bet": 0,
+  "narx": 70000,
+  "muqova": "b7",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 3",
+   "Workbook, EN"
+  ],
+  "och": "#9670CB"
+ },
+ {
+  "id": "b8",
+  "nom": "IC3 GS6 Level 3 — Project Workbook (RU)",
+  "tur": "IC3 GS6",
+  "tavsif": "Ruscha nashr, Level 3",
+  "format": "",
+  "bet": 0,
+  "narx": 70000,
+  "muqova": "b8",
+  "yozuv": [
+   "IC3 GS6",
+   "Level 3",
+   "Workbook, RU"
+  ],
+  "och": "#59627A"
+ },
+ {
+  "id": "b9",
+  "nom": "Attestatsiya 2026 — Darslik",
+  "tur": "Attestatsiya",
+  "tavsif": "Attestatsiya uchun darslik",
+  "format": "PDF",
+  "bet": 160,
+  "narx": 80000,
+  "muqova": "b9",
+  "yozuv": [
+   "Darslik",
+   "Attestatsiya",
+   "2026"
+  ],
+  "och": "#16794F"
+ },
+ {
+  "id": "b10",
+  "nom": "Attestatsiya Level UP — 900+ testlar to‘plami",
+  "tur": "Attestatsiya",
+  "tavsif": "900 dan ortiq test",
+  "format": "PDF",
+  "bet": 0,
+  "narx": 100000,
+  "muqova": "b10",
+  "yozuv": [
+   "Level UP",
+   "900+ test",
+   "Attestatsiya"
+  ],
+  "och": "#CF4F35"
+ },
+ {
+  "id": "b11",
+  "nom": "Attestatsiya Level Up — testlar tahlili to‘liq",
+  "tur": "Attestatsiya",
+  "tavsif": "Testlar tahlili va tushuntirishlar",
+  "format": "PDF",
+  "bet": 0,
+  "narx": 169000,
+  "muqova": "b11",
+  "yozuv": [
+   "Level UP",
+   "Test tahlili",
+   "To‘liq yechimlar"
+  ],
+  "och": "#7A4FB0"
+ },
+ {
+  "id": "b12",
+  "nom": "Informatika 86+ kitobi",
+  "tur": "Informatika",
+  "tavsif": "200+ bet: nazariya, amaliy masalalar va testlar. Muallif: Anvarbek Toshmamatov",
+  "format": "PDF",
+  "bet": 200,
+  "narx": 129000,
+  "muqova": "b12",
+  "yozuv": [
+   "Nazariya, masala, test",
+   "Informatika",
+   "86+"
+  ],
+  "och": "#1B2E6B"
+ }
+]

@@ -1,0 +1,110 @@
+'use client';
+import { useRouter } from 'next/navigation';
+import { useCallback, useSyncExternalStore } from 'react';
+import { BOSH, BOSHOB, ol, qoy } from './ombor';
+import { savollar } from './sayt';
+import { aralash } from './yordam';
+import { xabar } from '@/components/oyna';
+import type { Mavzu, Natija, Reja, Savol, Test, TestSavol } from './tur';
+export type TestSoz = { n: number; sek: number; c?: number; l?: number; mashq?: boolean; nm: string; rj?: number; qs?: Savol[] };
+export type Yakun = { ok: number; n: number; s: number; nm: string; by: Mavzu; w: { q: string; u: string | null; c: string; x: string }[] };
+export const savolQil = (r: Savol): TestSavol => ({ c: r[0], l: r[1], q: r[2], k: r[3], v: aralash(r.slice(3, 7) as string[]), x: r[7] });
+let yakun: Yakun | null = null;
+const tk = new Set<() => void>();
+export const yakunQoy = (y: Yakun | null) => {
+  yakun = y;
+  tk.forEach((f) => f());
+};
+export const useYakun = () =>
+  useSyncExternalStore(
+    (f) => {
+      tk.add(f);
+      return () => {
+        tk.delete(f);
+      };
+    },
+    () => yakun,
+    () => null,
+  );
+export async function testTuz(o: TestSoz): Promise<boolean> {
+  const mos = (r: Savol) => (!o.c || r[0] === o.c) && (!o.l || r[1] === o.l);
+  const { GEN } = await import('./generator');
+  const g = o.qs
+    ? []
+    : aralash([...GEN, ...GEN])
+        .map((f) => f())
+        .filter(mos)
+        .slice(0, Math.ceil(o.n * 0.2));
+  const asos = o.qs ?? (await savollar()).filter(mos);
+  const L = aralash([...g, ...aralash(asos).slice(0, o.n - g.length)])
+    .slice(0, o.n)
+    .map(savolQil);
+  if (!L.length) return false;
+  yakunQoy(null);
+  qoy('test', { o: L, i: 0, a: [], end: Date.now() + o.sek * 1000, t0: Date.now(), p: !!o.mashq, nm: o.nm, rj: o.rj } satisfies Test);
+  return true;
+}
+export function useTestBoshla() {
+  const r = useRouter();
+  return useCallback(
+    async (o: TestSoz) => {
+      try {
+        if (!(await testTuz(o))) return xabar('Bu bo‘limda savol yo‘q');
+      } catch {
+        return xabar('Savollar yuklanmadi. Internetni tekshirib, qayta bosing.');
+      }
+      r.push('/testlar');
+      scrollTo(0, 0);
+    },
+    [r],
+  );
+}
+export function useXatolar() {
+  const b = useTestBoshla();
+  return () => {
+    const L = ol<Savol[]>('xato', BOSH);
+    if (!L.length) return xabar('Xatolar daftari bo‘sh');
+    void b({ n: Math.min(20, L.length), sek: 0, mashq: true, nm: 'Xatolar ustida ishlash', qs: L });
+  };
+}
+export function testYakunla(T: Test) {
+  const by: Mavzu = {},
+    w: Yakun['w'] = [];
+  let ok = 0,
+    X = ol<Savol[]>('xato', BOSH) as Savol[];
+  T.o.forEach((q, i) => {
+    const j = T.a[i],
+      u = j == null ? null : q.v[j],
+      t = u === q.k;
+    by[q.c] ??= [0, 0];
+    by[q.c][1]++;
+    if (t) {
+      ok++;
+      by[q.c][0]++;
+    } else w.push({ q: q.q, u, c: q.k, x: q.x });
+    X = X.filter((r) => r[2] !== q.q);
+    if (!t) X.push([q.c, q.l, q.q, q.k, ...(q.v.filter((v) => v !== q.k) as [string, string, string]), q.x]);
+  });
+  qoy('xato', X.slice(-100));
+  if (T.rj != null) {
+    const R = ol<Reja | null>('reja', null);
+    if (R?.list[T.rj]) qoy('reja', { ...R, ok: R.ok.map((x, i) => (i === T.rj ? 1 : x)) });
+  }
+  const K = structuredClone(ol<Mavzu>('mavzu', BOSHOB));
+  for (const c in by) {
+    K[c] ??= [0, 0];
+    K[c][0] += by[c][0];
+    K[c][1] += by[c][1];
+  }
+  qoy('mavzu', K);
+  const n = T.o.length;
+  qoy(
+    'his',
+    [
+      ...ol<Natija[]>('his', BOSH),
+      { d: new Date().toLocaleDateString('ru-RU'), ok, n, pc: Math.round((ok / n) * 100), m: T.nm, t: Date.now() },
+    ].slice(-100),
+  );
+  qoy('test', null);
+  yakunQoy({ ok, n, s: Math.round((Math.min(Date.now(), T.p ? Infinity : T.end) - T.t0) / 1000), nm: T.nm, by, w });
+}
