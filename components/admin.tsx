@@ -1,7 +1,5 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
-import type { QueryDocumentSnapshot } from 'firebase/firestore/lite';
-import type { Odam } from '@/lib/admin';
 import { useHisob } from '@/lib/hisob';
 import { MAVZULAR, mavzuNom } from '@/lib/mavzular';
 import { ASOS, type SavolBaza } from '@/lib/sayt';
@@ -10,9 +8,9 @@ import { havolaTozala, iso, past, som } from '@/lib/yordam';
 import { Logo } from './belgi';
 import { Muqova } from './muqova';
 import { sora, xabar } from './oyna';
+import { Odamlar } from './odamlar';
 import { Seanslar } from './seanslar';
-import { foizQ } from './testlar';
-import { Bolim, Bosh, Foizlar, HTugma, Tugma, tugma } from './ui';
+import { Bolim, Bosh, HTugma, Tugma, tugma } from './ui';
 const A = () => import('@/lib/admin');
 const L = 'block font-semibold text-sar',
   M = 'maydon mt-1.5 font-normal',
@@ -35,11 +33,14 @@ const BL = [
 type B = (typeof BL)[number][0];
 export function AdminPanel() {
   const h = useHisob(),
-    [b, sb] = useState<B>('umumiy');
+    [b, sb] = useState<B>('umumiy'),
+    [odam, so] = useState('');
   useEffect(() => {
     const f = () => {
-      const x = location.hash.slice(1) as B;
-      if (BL.some((y) => y[0] === x)) sb(x);
+      const [x, id = ''] = location.hash.slice(1).split('/');
+      if (BL.some((y) => y[0] === x)) sb(x as B);
+      so(id);
+      scrollTo(0, 0);
     };
     f();
     addEventListener('hashchange', f);
@@ -97,11 +98,11 @@ export function AdminPanel() {
         </nav>
       </aside>
       <div className="min-w-0 p-4 pb-24 sm:p-7">
-        <h1 className="mb-5 !text-[1.8rem]">{BL.find((x) => x[0] === b)![1]}</h1>
+        {!(b === 'odamlar' && odam) && <h1 className="mb-5 !text-[1.8rem]">{BL.find((x) => x[0] === b)![1]}</h1>}
         {b === 'umumiy' ? (
           <Umumiy />
         ) : b === 'odamlar' ? (
-          <Odamlar />
+          <Odamlar uid={odam} men={h.uid!} xato={xatoM} />
         ) : b === 'faoliyat' ? (
           <Seanslar xato={xatoM} />
         ) : b === 'savollar' ? (
@@ -162,158 +163,6 @@ function Umumiy() {
           kamaytiradi.
         </p>
       </div>
-    </>
-  );
-}
-const sana = (d: Date | null) => (d ? d.toLocaleDateString('ru-RU') : '');
-function Odamlar() {
-  const [R, sR] = useState<Odam[]>([]),
-    [ox, so] = useState<QueryDocumentSnapshot | null>(null),
-    [q, sq] = useState(''),
-    [qq, sqq] = useState(''),
-    [y, sy] = useState(true),
-    [t, st] = useState('');
-  const yukla = async (s: string, dav: QueryDocumentSnapshot | null) => {
-    sy(true);
-    try {
-      const r = await (await A()).odamOl(s, dav);
-      sR((a) => (dav ? [...a, ...r.list] : r.list));
-      so(r.oxiri);
-      sqq(s);
-    } catch (e) {
-      xatoM(e);
-    }
-    sy(false);
-  };
-  useEffect(() => {
-    void yukla('', null);
-  }, []);
-  const csv = () => {
-    const b = new Blob(
-        [
-          '\ufeffIsm;Gmail;Ro‘yxatdan o‘tgan;Oxirgi faollik;Testlar;O‘rtacha foiz\n' +
-            R.map((o) =>
-              [o.ism, o.email, sana(o.yaratilgan), sana(o.faol), o.soni, o.foiz]
-                .map((x) => {
-                  const v = String(x);
-                  return `"${(/^[=+\-@]/.test(v) ? "'" + v : v).replace(/"/g, '""')}"`;
-                })
-                .join(';'),
-            ).join('\n'),
-        ],
-        { type: 'text/csv' },
-      ),
-      a = document.createElement('a');
-    a.href = URL.createObjectURL(b);
-    a.download = 'foydalanuvchilar.csv';
-    a.click();
-    URL.revokeObjectURL(a.href);
-  };
-  return (
-    <>
-      <form
-        className="mb-4 flex flex-wrap gap-2.5"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void yukla(q, null);
-        }}
-      >
-        <input
-          className="maydon min-w-0 flex-[1_1_220px] sm:!max-w-[380px]"
-          type="search"
-          placeholder="Gmail bo‘yicha qidirish"
-          aria-label="Gmail bo‘yicha qidirish"
-          value={q}
-          onChange={(e) => sq(e.target.value)}
-        />
-        <button className={tugma()}>Qidirish</button>
-        <Tugma tur="chiziq" disabled={!R.length} onClick={csv}>
-          Excel uchun yuklash (CSV)
-        </Tugma>
-      </form>
-      <div className={QUTI + ' relative overflow-x-auto px-4'}>
-        <table className="jadval">
-          <thead>
-            <tr>
-              <th>Ism</th>
-              <th>Ro‘yxatdan o‘tgan</th>
-              <th>Oxirgi faollik</th>
-              <th>Testlar</th>
-              <th>O‘rtacha</th>
-              <th>
-                <span className="sr-only">Amal</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {R.map((o) => [
-              <tr key={o.uid}>
-                <td>
-                  <b className="text-sar">{o.ism}</b>
-                  <br />
-                  <span className="text-sust">{o.email}</span>
-                </td>
-                <td>{sana(o.yaratilgan)}</td>
-                <td>{sana(o.faol)}</td>
-                <td>{o.soni}</td>
-                <td>{o.soni ? o.foiz + '%' : ''}</td>
-                <td className="!text-right">
-                  <Tugma kichik tur="chiziq" aria-expanded={t === o.uid} onClick={() => st(t === o.uid ? '' : o.uid)}>
-                    {t === o.uid ? 'Yopish' : 'Batafsil'}
-                  </Tugma>
-                </td>
-              </tr>,
-              t === o.uid && (
-                <tr key={o.uid + 'b'}>
-                  <td colSpan={6}>
-                    <div className="max-lg:sticky max-lg:left-0 max-lg:w-[calc(100vw-68px)] sm:max-lg:w-[calc(100vw-92px)]">
-                      <div className="grid gap-4 py-2 md:grid-cols-[3fr_1fr]">
-                        {Object.keys(o.mavzu).length ? <Foizlar q={foizQ(o.mavzu)} /> : <p className="text-sust">Hali test yechmagan.</p>}
-                        <div className="md:text-right">
-                          <Tugma
-                            kichik
-                            tur="xavf"
-                            onClick={() =>
-                              sora(
-                                `${o.email} ning natijalari va faoliyat tarixi butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.`,
-                                'O‘chirish',
-                                () =>
-                                  void A()
-                                    .then((m) => m.odamOchir(o.uid))
-                                    .then(() => {
-                                      sR((a) => a.filter((x) => x.uid !== o.uid));
-                                      xabar('Ma’lumot o‘chirildi');
-                                    })
-                                    .catch(xatoM),
-                              )
-                            }
-                          >
-                            Ma’lumotini o‘chirish
-                          </Tugma>
-                        </div>
-                      </div>
-                      <h3 className="mb-2.5 mt-3">Faoliyat tarixi</h3>
-                      <Seanslar uid={o.uid} xato={xatoM} />
-                    </div>
-                  </td>
-                </tr>
-              ),
-            ])}
-            {!R.length && (
-              <tr>
-                <td colSpan={6} className="text-sust">
-                  {y ? 'Yuklanmoqda…' : qq ? 'Bunday Gmail topilmadi.' : 'Hali hech kim ro‘yxatdan o‘tmagan.'}
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      {ox && (
-        <Tugma tur="chiziq" className="mt-4" disabled={y} onClick={() => void yukla(qq, ox)}>
-          Yana 25 ta
-        </Tugma>
-      )}
     </>
   );
 }

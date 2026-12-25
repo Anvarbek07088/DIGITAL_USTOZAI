@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { qoy, useOmbor } from '@/lib/ombor';
 import { Belgi } from './belgi';
 import { Tugma } from './ui';
 type S = { t: string; ha: string; fn: () => void } | null;
@@ -72,6 +73,20 @@ export function Yopish({ yop }: { yop: () => void }) {
     </button>
   );
 }
+/** Hisob bloklanganda chiqadigan oyna, foydalanuvchi yopguncha turadi */
+function BlokOyna() {
+  const m = useOmbor<string>('blok', ''),
+    yop = () => qoy('blok', null);
+  return (
+    <Oyna ochiq={!!m} yop={yop}>
+      <h2 className="pr-8">Hisob bloklangan</h2>
+      <p className="mt-2.5">{m}</p>
+      <Tugma className="mt-5" onClick={yop}>
+        Tushunarli
+      </Tugma>
+    </Oyna>
+  );
+}
 export function Xabarlar() {
   const x = useSyncExternalStore(
       ob,
@@ -89,6 +104,7 @@ export function Xabarlar() {
     };
   return (
     <>
+      <BlokOyna />
       <div
         role="status"
         className={`pointer-events-none fixed bottom-20 left-1/2 z-[99] w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-sar px-5 py-3 font-semibold text-fon transition-all sm:bottom-7 ${x ? 'opacity-100' : 'translate-y-4 opacity-0'}`}

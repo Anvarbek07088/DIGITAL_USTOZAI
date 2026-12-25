@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import type { User } from 'firebase/auth';
 import { ULANGAN } from './firebase-sozlama';
-import { egaQoy, yubor } from './faoliyat';
+import { egaQoy, radKuzat, yubor } from './faoliyat';
 import { BOSH, BOSHOB, ol, qoy, yozuvniKuzat } from './ombor';
 import type { Kun, Mavzu, Natija, Savol } from './tur';
 export type Hisob = {
@@ -79,6 +79,30 @@ function ulan() {
     throw e;
   }));
 }
+/** Bloklangan bo'lsa sababini qaytaradi, aks holda null */
+async function blokOl(uid: string) {
+  const [fb, , F] = await yukla();
+  const d = await F.getDoc(F.doc(fb.baza(), 'bloklangan', uid));
+  return d.exists() ? String(d.data().sabab ?? '') : null;
+}
+const blokMatn = (s: string) =>
+  `Hisobingiz bloklangan.${s ? ` Sabab: ${s.replace(/[.!?]*$/, '')}.` : ''} Savol bo‘lsa, Aloqa sahifasi orqali adminga yozing.`;
+async function chiqar(u: User, sabab?: string) {
+  const [fb, A] = await yukla();
+  U = null;
+  clearTimeout(vaqt);
+  egaQoy(null);
+  tozala(u.uid);
+  if (sabab != null) qoy('blok', blokMatn(sabab));
+  await A.signOut(fb.auth());
+}
+radKuzat(() => {
+  const u = U;
+  if (u)
+    void blokOl(u.uid)
+      .then((b) => (b != null && U?.uid === u.uid ? chiqar(u, b) : undefined))
+      .catch(() => {});
+});
 const birlash = <T>(a: T[], b: T[], k: (x: T) => string) => [...new Map([...a, ...b].map((x) => [k(x), x])).values()];
 async function kirdi(u: User) {
   const asos: Hisob = {
@@ -105,8 +129,13 @@ async function kirdi(u: User) {
   }
   try {
     const [fb, , F] = await yukla();
-    const [h, a] = await Promise.all([F.getDoc(F.doc(fb.baza(), 'holat', u.uid)), F.getDoc(F.doc(fb.baza(), 'adminlar', u.uid))]);
+    const [h, a, bl] = await Promise.all([
+      F.getDoc(F.doc(fb.baza(), 'holat', u.uid)),
+      F.getDoc(F.doc(fb.baza(), 'adminlar', u.uid)),
+      blokOl(u.uid),
+    ]);
     if (U?.uid !== u.uid) return;
+    if (bl != null) return void (await chiqar(u, bl));
     const adm = a.exists();
     qoy('adm', adm ? u.uid : null);
     ozgar({ ...H, admin: adm });
@@ -225,9 +254,15 @@ export async function kir(email: string, parol: string) {
     await ulan();
     const [fb, A] = await yukla();
     sabab = 'Hisobga kirdi';
-    await A.signInWithEmailAndPassword(fb.auth(), email.trim(), parol);
+    const c = await A.signInWithEmailAndPassword(fb.auth(), email.trim(), parol);
+    const b = await blokOl(c.user.uid).catch(() => null);
+    if (b != null) {
+      if (U) await chiqar(c.user, b);
+      throw new Error('blok');
+    }
   } catch (e) {
     sabab = '';
+    if ((e as Error).message === 'blok') throw new Error('Bu hisob bloklangan.');
     throw izoh(e);
   }
 }
@@ -281,12 +316,7 @@ export async function chiq() {
   const u = U;
   if (!u) return;
   await Promise.all([ol('oz_yangi', false) ? saqla() : null, yubor(undefined, true)]);
-  egaQoy(null);
-  const [fb, A] = await yukla();
-  U = null;
-  clearTimeout(vaqt);
-  tozala(u.uid);
-  await A.signOut(fb.auth());
+  if (U) await chiqar(u);
 }
 export async function hisobOchir(parol: string) {
   const u = U;

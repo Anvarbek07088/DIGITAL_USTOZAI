@@ -1,6 +1,7 @@
 'use client';
 import {
   collection,
+  deleteDoc,
   doc,
   documentId,
   getCount,
@@ -138,6 +139,21 @@ async function seansOchir(q: ReturnType<typeof query>) {
 }
 export const eskiSeansOchir = () =>
   seansOchir(query(seanslar(), where('oxiri', '<', Timestamp.fromMillis(Date.now() - 90 * 864e5)), orderBy('oxiri'), limit(300)));
+export async function odamBitta(uid: string): Promise<Odam | null> {
+  const d = await getDoc(doc(baza(), 'foydalanuvchi', uid));
+  return d.exists() ? qil(d as QueryDocumentSnapshot) : null;
+}
+export type Blok = { uid: string; sabab: string; vaqt: Date | null };
+const blokQil = (d: QueryDocumentSnapshot): Blok => ({ uid: d.id, sabab: d.data().sabab ?? '', vaqt: d.data().vaqt?.toDate?.() ?? null });
+export async function bloklar() {
+  return (await getDocs(query(collection(baza(), 'bloklangan'), orderBy('vaqt', 'desc'), limit(200)))).docs.map(blokQil);
+}
+export async function blokBitta(uid: string) {
+  const d = await getDoc(doc(baza(), 'bloklangan', uid));
+  return d.exists() ? blokQil(d as QueryDocumentSnapshot) : null;
+}
+export const blokla = (uid: string, sabab: string) => setDoc(doc(baza(), 'bloklangan', uid), { sabab, vaqt: serverTimestamp() });
+export const blokdanOl = (uid: string) => deleteDoc(doc(baza(), 'bloklangan', uid));
 export async function odamOchir(uid: string) {
   await seansOchir(query(seanslar(), where('uid', '==', uid), limit(300)));
   const b = writeBatch(baza());

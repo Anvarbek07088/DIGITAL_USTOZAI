@@ -10,6 +10,11 @@ const TANAFFUS = 30 * 6e4,
   URISH = 5 * 6e4;
 let ega: Ega | null = null,
   soat: ReturnType<typeof setTimeout> | undefined;
+/** Server yozuvni rad etsa (masalan, hisob bloklangan) chaqiriladi */
+let rad: (() => void) | undefined;
+export const radKuzat = (f: () => void) => {
+  rad = f;
+};
 const hozir = () => Date.now();
 const olS = () => ol<Seans | null>('seans', null);
 const saqla = (s: Seans | null) => qoy('seans', s, true);
@@ -107,6 +112,7 @@ export async function yubor(eski?: Seans, chiqdi = false) {
         updateTransforms: vaqt('oxiri'),
       },
     ]);
+    if (r.status === 403) rad?.();
     if (!r.ok) throw new Error(String(r.status));
     if (birinchi)
       void jonat([

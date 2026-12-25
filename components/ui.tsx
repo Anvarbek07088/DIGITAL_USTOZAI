@@ -70,15 +70,15 @@ export function Savollar({ q }: { q: [string, ReactNode][] }) {
     </div>
   );
 }
-export function Foizlar({ q }: { q: { nom: string; pc: number; rang: string }[] }) {
+export function Foizlar({ q, tor }: { q: { nom: string; pc: number; rang: string }[]; tor?: boolean }) {
   return (
     <div>
       {q.map((x) => (
         <div
           key={x.nom}
-          className="grid grid-cols-[1fr_48px] items-center gap-x-4 gap-y-1.5 py-2 sm:grid-cols-[minmax(110px,220px)_1fr_48px]"
+          className={`grid grid-cols-[1fr_48px] items-center gap-x-4 gap-y-1.5 py-2 ${tor ? '' : 'sm:grid-cols-[minmax(110px,220px)_1fr_48px]'}`}
         >
-          <span className="col-span-2 sm:col-span-1">{x.nom}</span>
+          <span className={`col-span-2 ${tor ? '' : 'sm:col-span-1'}`}>{x.nom}</span>
           <div className="h-2.5 overflow-hidden rounded-full bg-och">
             <i className="block h-full rounded-full" style={{ width: `${x.pc}%`, background: x.rang }} />
           </div>
