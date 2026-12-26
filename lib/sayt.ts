@@ -7,6 +7,8 @@ import { FB, FS_URL, ULANGAN } from './firebase-sozlama';
 import { ol, qoy, useMijoz, useOmbor } from './ombor';
 import type { Kitob, Savol, Sayt } from './tur';
 export const ASOS: Sayt = { ...asos, kitoblar: kitob as Kitob[] };
+/** Eski saqlangan sozlamada yangi maydon bo'lmasa, asosiy qiymat olinadi */
+export const toldir = (q: Partial<Sayt> | null): Sayt => ({ ...ASOS, ...(q ?? {}), narx: { ...ASOS.narx, ...(q?.narx ?? {}) } });
 type Kesh<T> = { t: number; q: T | null };
 const BOSH_KESH: Kesh<never> = { t: 0, q: null };
 const yolda = new Map<string, Promise<unknown>>();
@@ -38,7 +40,7 @@ export function useSayt() {
     void ochiqOl('sayt', 9e5);
   }, []);
   return useMemo(() => {
-    const s: Sayt = { ...ASOS, ...(k.q ?? {}) },
+    const s = toldir(k.q),
       tugash = s.chegirma.tugash ? new Date(s.chegirma.tugash + 'T23:59:59+05:00').getTime() : 0;
     const foiz = s.chegirma.foiz > 0 && (!tugash || !mijoz || Date.now() < tugash) ? s.chegirma.foiz : 0;
     return {

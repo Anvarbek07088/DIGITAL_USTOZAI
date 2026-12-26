@@ -15,7 +15,7 @@ export type Hisob = {
   tasdiq?: boolean;
   admin?: boolean;
 };
-const KALIT = ['his', 'mavzu', 'xato', 'reja', 'dars', 'fav', 'kun'];
+const KALIT = ['his', 'mavzu', 'xato', 'reja', 'dars', 'fav', 'kun', 'k86'];
 const MEHMON: Hisob = { holat: 'mehmon' },
   YUK: Hisob = { holat: 'yuklanmoqda' };
 let H: Hisob = YUK,
@@ -23,7 +23,8 @@ let H: Hisob = YUK,
   boshlandi: Promise<void> | null = null,
   vaqt: ReturnType<typeof setTimeout> | undefined,
   yangiIsm = '',
-  sabab = '';
+  sabab = '',
+  ozgardi = false;
 const tk = new Set<() => void>();
 const ozgar = (h: Hisob) => {
   H = h;
@@ -53,6 +54,7 @@ function ulan() {
     const [fb, A] = await yukla();
     yozuvniKuzat((k) => {
       if (U && KALIT.includes(k)) {
+        ozgardi = true;
         qoy('oz_yangi', true, true);
         rejala();
       }
@@ -189,7 +191,7 @@ async function saqla(birinchi = false) {
   if (!u) return;
   const S = Object.fromEntries(KALIT.map((k) => [k, ol<unknown>(k, null)])),
     his = ol<Natija[]>('his', BOSH);
-  qoy('oz_yangi', null, true);
+  ozgardi = false;
   try {
     const [fb, , F] = await yukla(),
       db = fb.baza(),
@@ -209,6 +211,8 @@ async function saqla(birinchi = false) {
     );
     b.set(F.doc(db, 'holat', u.uid), { json: JSON.stringify(S), vaqt: F.serverTimestamp() });
     await b.commit();
+    // Belgi faqat server qabul qilgach olinadi: sahifa yopilib qolsa, keyingi kirishda qayta yuboriladi
+    if (!ozgardi) qoy('oz_yangi', null, true);
   } catch (e) {
     qoy('oz_yangi', true, true);
     console.warn('Natija hozircha faqat shu qurilmada saqlandi', e);
@@ -305,7 +309,7 @@ export async function ismSaqla(ism: string) {
 }
 function tozala(uid: string) {
   KALIT.forEach((k) => qoy(k, null, true));
-  ['egasi', 'oz_yangi', 'adm', 'kirgan', 'test', 'cart'].forEach((k) => qoy(k, null, true));
+  ['egasi', 'oz_yangi', 'adm', 'kirgan', 'test', 'cart', 'ruxsat', 'ruxsat_yoq'].forEach((k) => qoy(k, null, true));
   try {
     sessionStorage.removeItem('sinx_' + uid);
   } catch {
@@ -338,6 +342,7 @@ export async function hisobOchir(parol: string) {
     const b = F.writeBatch(db);
     b.delete(F.doc(db, 'foydalanuvchi', u.uid));
     b.delete(F.doc(db, 'holat', u.uid));
+    b.delete(F.doc(db, 'ruxsat', u.uid));
     await b.commit();
     tozala(u.uid);
     await A.deleteUser(u);

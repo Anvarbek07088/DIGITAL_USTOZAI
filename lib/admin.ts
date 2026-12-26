@@ -169,3 +169,48 @@ export async function ochiqSaqla(id: string, q: unknown) {
   await setDoc(doc(baza(), 'ochiq', id), { json: JSON.stringify(q), vaqt: serverTimestamp() });
   keshQoy(id, q);
 }
+
+// ---- Informatika 86+ kodlari ----
+export type Kod = { kod: string; izoh: string; vaqt: Date | null; uid: string; olgan: Date | null; email: string; faol: boolean };
+const HARFLAR = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+/** Taxmin qilib bo'lmaydigan tasodifiy kod, adashtiradigan belgilarsiz (0 va O, 1 va I) */
+function tasodifKod() {
+  let s = '';
+  while (s.length < 10) for (const x of crypto.getRandomValues(new Uint8Array(20))) if (x < 248 && s.length < 10) s += HARFLAR[x % 31];
+  return `86-${s.slice(0, 5)}-${s.slice(5)}`;
+}
+export async function kodYarat(izoh: string, soni: number) {
+  const b = writeBatch(baza()),
+    K = Array.from({ length: soni }, tasodifKod);
+  K.forEach((k) => b.set(doc(baza(), 'kodlar', k), { izoh, vaqt: serverTimestamp(), uid: '', olgan: null }));
+  await b.commit();
+  return K;
+}
+export async function kodlar(): Promise<Kod[]> {
+  const [k, r] = await Promise.all([
+      getDocs(query(collection(baza(), 'kodlar'), orderBy('vaqt', 'desc'), limit(300))),
+      getDocs(query(collection(baza(), 'ruxsat'), orderBy('vaqt', 'desc'), limit(300))),
+    ]),
+    R = new Map(r.docs.map((d) => [d.id, d.data()]));
+  return k.docs.map((d) => {
+    const x = d.data(),
+      y = R.get(x.uid);
+    return {
+      kod: d.id,
+      izoh: x.izoh,
+      vaqt: x.vaqt?.toDate?.() ?? null,
+      uid: x.uid,
+      olgan: x.olgan?.toDate?.() ?? null,
+      email: y?.email ?? '',
+      faol: y?.kod === d.id,
+    };
+  });
+}
+export const kodOchir = (k: string) => deleteDoc(doc(baza(), 'kodlar', k));
+export const ruxsatBormi = async (uid: string) => (await getDoc(doc(baza(), 'ruxsat', uid))).exists();
+export const ruxsatBer = (uid: string, email: string) =>
+  setDoc(doc(baza(), 'ruxsat', uid), { kod: 'admin', email, vaqt: serverTimestamp() });
+export const ruxsatOl = (uid: string) => deleteDoc(doc(baza(), 'ruxsat', uid));
+export const bolimSoni = async () => (await getCount(query(collection(baza(), 'kitob')))).data().count;
+export const bolimSaqla = (id: string, q: unknown) =>
+  setDoc(doc(baza(), 'kitob', id), { json: JSON.stringify(q), vaqt: serverTimestamp() });

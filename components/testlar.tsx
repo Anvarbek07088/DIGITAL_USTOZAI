@@ -5,12 +5,14 @@ import { yoz } from '@/lib/faoliyat';
 import { BOSH, BOSHOB, ol, qoy, useMijoz, useOmbor } from '@/lib/ombor';
 import { testYakunla, useTestBoshla, useXatolar, useYakun, yakunQoy, type TestSoz, type Yakun } from '@/lib/test';
 import { useHisob } from '@/lib/hisob';
-import type { Kun, Mavzu, Savol, Test } from '@/lib/tur';
+import type { Kun, Mavzu, Natija, Savol, Test } from '@/lib/tur';
 import { bugun, daq, HARF, MANZIL } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { sora, xabar } from './oyna';
+import { Karta86 } from './kitob86';
 import { useKirgan } from './talab';
-import { Bolim, Bosh, Foizlar, Havola, HTugma, Sarlavha, Tashqi, Tugma, tugma } from './ui';
+import { YOL86 } from '@/lib/kitob86';
+import { Bolim, Foizlar, Havola, HTugma, Sarlavha, Tashqi, Tugma, tugma } from './ui';
 export const foizQ = (K: Mavzu) =>
   Object.keys(K)
     .filter(mavzuNom)
@@ -167,96 +169,186 @@ export function TestSahifa({ soni, tur }: { soni: number; tur: number }) {
   if (Y) return <NatijaK r={Y} />;
   return <Tanlash soni={soni} tur={tur} />;
 }
+const VAQT: Record<number, number> = { 10: 10, 15: 15, 20: 25, 30: 40, 50: 75 };
 function Tanlash({ soni, tur }: { soni: number; tur: number }) {
   const b = useTestBoshla(),
     xk = useXatolar(),
-    X = useOmbor<Savol[]>('xato', BOSH).length;
-  const m = (n: number, t: string, sek: number, nm: string, rang: string, mashq = false) => (
-    <button
-      type="button"
-      onClick={() => void b({ n, sek, nm, mashq })}
-      className={`flex flex-col gap-1.5 rounded-xl border-[1.5px] p-4 text-left transition-colors sm:p-5 ${mashq ? 'border-tun bg-tun text-[#c3c8d2]' : 'border-chiz bg-karta text-sust hover:border-sar'}`}
-    >
-      <b
-        className={`font-serif text-[2.3rem] font-semibold leading-none ${mashq ? 'text-sariq' : 'dark:!text-sar'}`}
-        style={mashq ? undefined : { color: rang }}
-      >
-        {n}
-      </b>
-      {t}
-    </button>
-  );
+    mijoz = useMijoz(),
+    X = useOmbor<Savol[]>('xato', BOSH).length,
+    H = useOmbor<Natija[]>('his', BOSH);
+  const [n, sn] = useState(10),
+    [c, sc] = useState(0),
+    [l, sl] = useState(0),
+    [mashq, sm] = useState(false);
+  const ort = H.length ? Math.round(H.reduce((a, x) => a + x.pc, 0) / H.length) : 0,
+    D = ['Barcha darajalar', 'Boshlang‘ich', 'O‘rta', 'Yuqori'];
+  const chip =
+      'min-h-11 rounded-lg border-[1.5px] border-chiz px-4 font-semibold text-sar transition-colors hover:border-sar aria-pressed:border-sar aria-pressed:bg-sar aria-pressed:text-fon',
+    L = 'mb-2 font-semibold text-sar';
   return (
     <>
-      <Bosh
-        nom="Onlayn testlar"
-        matn={`Bazada ${soni} ta savol va har safar yangi sonlar bilan tuziladigan ${tur} xil masala bor. Har bir javobga izoh berilgan.`}
-      />
-      <Bolim>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {m(10, 'Tezkor test, 10 daqiqa', 600, 'Tezkor test', '#2F5FD0')}
-          {m(30, 'To‘liq sinov, 40 daqiqa', 2400, 'To‘liq sinov', '#C8452E')}
-          {m(50, 'Katta sinov, 75 daqiqa', 4500, 'Katta sinov', '#7A4FB0')}
-          {m(15, 'Mashq: vaqtsiz, izoh darhol chiqadi', 0, 'Mashq', '', true)}
-        </div>
-        {X > 0 && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border-[1.5px] border-chiz px-5 py-4">
-            <p>
-              <b className="text-sar">Xatolar daftarida {X} ta savol bor</b>
-              <br />
-              <span className="text-sust">To‘g‘ri javob bersangiz, savol daftardan o‘chadi.</span>
-            </p>
-            <Tugma onClick={xk}>Xatolar ustida ishlash</Tugma>
+      <div className="bg-och">
+        <div className="ich pb-9 pt-8 sm:pb-11 sm:pt-10">
+          <h1>Testlar</h1>
+          <p className="mt-2 max-w-[62ch] text-[1.06rem] text-sust">
+            {mijoz && H.length
+              ? `${H.length} ta test yechdingiz, o‘rtacha natija ${ort}%. Bugun qaysi mavzudan boshlaymiz?`
+              : 'Mavzu va savollar sonini tanlang yoki “Informatika 86+” testlaridan boshlang.'}
+          </p>
+          <div className="mt-6 grid gap-5 lg:grid-cols-[1.25fr_1fr]">
+            <form
+              className="rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-30px_rgb(25_27_33/.5)] sm:p-7"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void b({
+                  n,
+                  sek: mashq ? 0 : VAQT[n] * 60,
+                  c: c || undefined,
+                  l: l || undefined,
+                  mashq,
+                  nm: [c ? mavzuNom(c) : mashq ? 'Mashq' : n >= 30 ? 'To‘liq sinov' : 'Tezkor test', l ? D[l].toLowerCase() : '']
+                    .filter(Boolean)
+                    .join(', '),
+                });
+              }}
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                <h2>Bepul test tuzing</h2>
+                <span className="text-sust">
+                  {soni} ta savol, {tur} xil masala
+                </span>
+              </div>
+              <fieldset className="mt-4">
+                <legend className={L}>Nechta savol</legend>
+                <div className="flex flex-wrap gap-2">
+                  {[10, 15, 20, 30, 50].map((x) => (
+                    <button key={x} type="button" aria-pressed={n === x} onClick={() => sn(x)} className={chip}>
+                      {x}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <label className="font-semibold text-sar">
+                  Mavzu
+                  <select className="maydon mt-2 font-normal" value={c} onChange={(e) => sc(+e.target.value)}>
+                    <option value={0}>Barcha mavzular</option>
+                    {MAVZULAR.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.nom}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="font-semibold text-sar">
+                  Daraja
+                  <select className="maydon mt-2 font-normal" value={l} onChange={(e) => sl(+e.target.value)}>
+                    {D.map((d, i) => (
+                      <option key={d} value={i}>
+                        {d}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <fieldset className="mt-4">
+                <legend className={L}>Qanday yechasiz</legend>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {(
+                    [
+                      [false, 'Test', `${VAQT[n]} daqiqa, natija oxirida`],
+                      [true, 'Mashq', 'Vaqtsiz, izoh darhol chiqadi'],
+                    ] as const
+                  ).map(([v, t, m]) => (
+                    <button
+                      key={t}
+                      type="button"
+                      aria-pressed={mashq === v}
+                      onClick={() => sm(v)}
+                      className="rounded-lg border-[1.5px] border-chiz px-4 py-2.5 text-left transition-colors hover:border-sar aria-pressed:border-yashil aria-pressed:bg-yal"
+                    >
+                      <b className="text-sar">{t}</b>
+                      <span className="block text-[.92rem] text-sust">{m}</span>
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <button className={tugma('asosiy', false, 'mt-5 w-full sm:w-auto sm:min-w-48')}>Boshlash</button>
+            </form>
+            <Karta86 />
           </div>
-        )}
-      </Bolim>
-      <Bolim className="!pt-0">
-        <Sarlavha>Mavzu bo‘yicha</Sarlavha>
+          {X > 0 && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-karta px-5 py-4">
+              <p>
+                <b className="text-sar">Xatolar daftarida {X} ta savol bor</b>
+                <br />
+                <span className="text-sust">To‘g‘ri javob bersangiz, savol daftardan o‘chadi.</span>
+              </p>
+              <Tugma tur="chiziq" onClick={xk}>
+                Xatolar ustida ishlash
+              </Tugma>
+            </div>
+          )}
+        </div>
+      </div>
+      <Bolim>
+        <Sarlavha>Mavzular bo‘yicha natijangiz</Sarlavha>
         <Mavzular />
       </Bolim>
       <Bolim className="!pt-0">
-        <div className="grid gap-x-14 gap-y-5 md:grid-cols-2">
-          <div>
-            <h2>Daraja bo‘yicha</h2>
-            <p className="mt-2 text-sust">15 tadan savol, 15 daqiqa.</p>
-          </div>
-          <div>
-            {['Boshlang‘ich', 'O‘rta', 'Yuqori'].map((x, i) => (
-              <div key={x} className="flex items-center justify-between border-b border-chiz py-2.5">
-                <span>{x}</span>
-                <Tugma kichik onClick={() => void b({ n: 15, sek: 900, l: i + 1, nm: x + ' daraja' })}>
-                  Test
-                </Tugma>
-              </div>
-            ))}
-          </div>
+        <h2>Boshqa test platformalarimiz</h2>
+        <div className="mt-2 grid gap-x-14 sm:grid-cols-2">
+          {[
+            ['Attestatsiya Level UP', '900+ savol, 28 ta variant, birinchisi bepul', 'https://level-up-ebon-six.vercel.app/'],
+            ['Mock Exam', 'Attestatsiya formatidagi sinov imtihoni', 'https://attestatsiya-mock50.vercel.app/'],
+          ].map((x) => (
+            <div key={x[0]} className="flex items-center justify-between gap-3 border-b border-chiz py-3">
+              <span>
+                <b className="text-sar">{x[0]}</b>
+                <br />
+                {x[1]}
+              </span>
+              <Tashqi href={x[2]} className={tugma('chiziq', true)}>
+                Ochish
+              </Tashqi>
+            </div>
+          ))}
         </div>
       </Bolim>
-      <Bolim och>
-        <div className="grid gap-x-14 gap-y-5 md:grid-cols-2">
-          <div>
-            <h2>Kengroq baza kerakmi?</h2>
-            <p className="mt-2 text-sust">Boshqa test platformalarimiz alohida sahifada ochiladi.</p>
-          </div>
-          <div>
-            {[
-              ['Attestatsiya Level UP', '900+ savol, 28 ta variant, birinchisi bepul', 'https://level-up-ebon-six.vercel.app/'],
-              ['Mock Exam', 'Attestatsiya formatidagi sinov imtihoni', 'https://attestatsiya-mock50.vercel.app/'],
-            ].map((x) => (
-              <div key={x[0]} className="flex items-center justify-between gap-3 border-b border-chiz py-2.5">
-                <span>
-                  <b className="text-sar">{x[0]}</b>
-                  <br />
-                  {x[1]}
-                </span>
-                <Tashqi href={x[2]} className={tugma('asosiy', true)}>
-                  Ochish
-                </Tashqi>
-              </div>
-            ))}
-          </div>
+    </>
+  );
+}
+/** Savoldagi dastur kodi va jadval */
+function KodJadval({ kod, jad, className = '' }: { kod?: string; jad?: string[][]; className?: string }) {
+  return (
+    <>
+      {kod && (
+        <pre
+          className={`overflow-x-auto rounded-lg bg-[#0b1538] px-4 py-3 font-mono text-[.92rem] leading-relaxed text-[#e6edf6] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
+        >
+          {kod}
+        </pre>
+      )}
+      {jad && (
+        <div className={`overflow-x-auto ${className}`}>
+          <table className="border-collapse text-[.93rem]">
+            <tbody>
+              {jad.map((r, i) => (
+                <tr key={i}>
+                  {r.map((x, j) => (
+                    <td
+                      key={j}
+                      className={`min-w-11 border border-chiz px-3 py-1.5 ${i ? 'bg-karta' : 'bg-och font-semibold text-sar'} ${!j && !jad[0][0] ? 'bg-och font-semibold text-sar' : ''}`}
+                    >
+                      {x}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </Bolim>
+      )}
     </>
   );
 }
@@ -326,10 +418,14 @@ function Yechish({ T }: { T: Test }) {
         </div>
         <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_264px]">
           <div className="rounded-2xl bg-karta p-5 sm:p-7">
-            <p className="inline-block rounded-full px-3 py-0.5 font-semibold text-white" style={{ background: mavzuRang(q.c) }}>
-              {mavzuNom(q.c)}
+            <p
+              className="inline-block rounded-full px-3 py-0.5 font-semibold text-white"
+              style={{ background: q.b ? '#0b1538' : mavzuRang(q.c) }}
+            >
+              {q.b ? T.nm.replace('86+: ', '') : mavzuNom(q.c)}
             </p>
-            <h1 className="mb-4 mt-3 !text-[1.35rem] !leading-snug">{q.q}</h1>
+            <h1 className="mb-4 mt-3 !text-[1.35rem] !leading-snug [overflow-wrap:anywhere]">{q.q}</h1>
+            <KodJadval kod={q.kod} jad={q.jad} className="mb-4" />
             <div className="grid gap-2">
               {q.v.map((x, j) => (
                 <button
@@ -351,7 +447,7 @@ function Yechish({ T }: { T: Test }) {
                 </button>
               ))}
             </div>
-            {kor && <p className="mt-3 rounded-lg bg-och px-3.5 py-3">{q.x}</p>}
+            {kor && q.x && <p className="mt-3 rounded-lg bg-och px-3.5 py-3">{q.x}</p>}
             <div className="mt-5 flex justify-between">
               <Tugma tur="chiziq" disabled={!T.i} onClick={() => bor(T.i - 1)}>
                 Oldingi
@@ -441,8 +537,8 @@ function NatijaK({ r }: { r: Yakun }) {
               </p>
             )}
             <div className="mt-5 flex flex-wrap gap-2.5">
-              <Tugma onClick={() => yakunQoy(null)}>Yangi test</Tugma>
-              {r.w.length > 0 && (
+              {r.b ? <HTugma href={YOL86}>86+ testlariga qaytish</HTugma> : <Tugma onClick={() => yakunQoy(null)}>Yangi test</Tugma>}
+              {r.w.length > 0 && !r.b && (
                 <Tugma tur="chiziq" onClick={xk}>
                   Xatolarni qayta yechish
                 </Tugma>
@@ -462,20 +558,23 @@ function NatijaK({ r }: { r: Yakun }) {
           </div>
         </div>
       </Bolim>
-      <Bolim className="!pt-0">
-        <h2 className="mb-3">Mavzular bo‘yicha</h2>
-        <Foizlar q={foizQ(r.by)} />
-      </Bolim>
+      {!r.b && (
+        <Bolim className="!pt-0">
+          <h2 className="mb-3">Mavzular bo‘yicha</h2>
+          <Foizlar q={foizQ(r.by)} />
+        </Bolim>
+      )}
       <Bolim className="!pt-0">
         <h2>{r.w.length ? 'Xatolar ustida ishlash' : 'Birorta ham xato yo‘q'}</h2>
         <ol className="mt-4 grid gap-2.5">
           {r.w.map((w, i) => (
             <li key={i} className="rounded-xl bg-och px-5 py-4">
               <b className="text-sar">{w.q}</b>
+              <KodJadval kod={w.kod} jad={w.jad} className="mt-2.5" />
               <p className="mt-1.5">
                 {w.u == null ? 'Javob berilmagan' : <s className="text-xato">{w.u}</s>} <strong className="ml-2 text-yashil">{w.c}</strong>
               </p>
-              <p className="mt-1.5 text-sust">{w.x}</p>
+              {w.x && <p className="mt-1.5 text-sust">{w.x}</p>}
             </li>
           ))}
         </ol>

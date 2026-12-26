@@ -2,12 +2,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { useHisob } from '@/lib/hisob';
 import { MAVZULAR, mavzuNom } from '@/lib/mavzular';
-import { ASOS, type SavolBaza } from '@/lib/sayt';
+import { ASOS, toldir, type SavolBaza } from '@/lib/sayt';
 import type { Elon, Fikr, Kitob, Savol, Sayt } from '@/lib/tur';
 import { havolaTozala, iso, past, som } from '@/lib/yordam';
 import { Logo } from './belgi';
 import { Muqova } from './muqova';
 import { sora, xabar } from './oyna';
+import { Kodlar } from './kodlar';
 import { Odamlar } from './odamlar';
 import { Seanslar } from './seanslar';
 import { Bolim, Bosh, HTugma, Tugma, tugma } from './ui';
@@ -25,6 +26,7 @@ const BL = [
   ['umumiy', 'Umumiy'],
   ['odamlar', 'Foydalanuvchilar'],
   ['faoliyat', 'Faoliyat'],
+  ['kodlar', '86+ kodlari'],
   ['kitoblar', 'Kitoblar'],
   ['savollar', 'Savollar'],
   ['elonlar', 'E’lon va fikrlar'],
@@ -103,6 +105,8 @@ export function AdminPanel() {
           <Umumiy />
         ) : b === 'odamlar' ? (
           <Odamlar uid={odam} men={h.uid!} xato={xatoM} />
+        ) : b === 'kodlar' ? (
+          <Kodlar xato={xatoM} />
         ) : b === 'faoliyat' ? (
           <Seanslar xato={xatoM} />
         ) : b === 'savollar' ? (
@@ -190,7 +194,7 @@ function Tahrir({ b }: { b: 'kitoblar' | 'elonlar' | 'sozlama' }) {
   useEffect(() => {
     void A()
       .then((m) => m.ochiqYukla<Partial<Sayt>>('sayt'))
-      .then((x) => ss({ ...structuredClone(ASOS), ...(x ?? {}) }))
+      .then((x) => ss(structuredClone(toldir(x))))
       .catch(xatoM);
   }, []);
   if (!s) return <p className="text-sust">Yuklanmoqda…</p>;
@@ -484,6 +488,7 @@ function Sozlama({ s, y }: Q) {
             {N('kurs', 'Attestatsiya kursi, oyiga')}
             {N('paket', 'Maxsus paket')}
             {N('olimpiada', 'Olimpiada kursi, oyiga')}
+            {N('test86', 'Informatika 86+ testlari (kod narxi)')}
           </>
         ),
       })}

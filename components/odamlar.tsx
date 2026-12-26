@@ -163,11 +163,13 @@ function Profil({ uid, men, xato }: X & { uid: string; men: string }) {
     [b, sb] = useState<Blok | null>(null),
     [d, sd] = useState(false),
     [s, ss] = useState(''),
-    [ish, si] = useState(false);
+    [ish, si] = useState(false),
+    [r86, sr] = useState<boolean | null>(null);
   useEffect(() => {
     void A()
-      .then((m) => Promise.all([m.odamBitta(uid), m.blokBitta(uid)]))
-      .then(([x, k]) => {
+      .then((m) => Promise.all([m.odamBitta(uid), m.blokBitta(uid), m.ruxsatBormi(uid)]))
+      .then(([x, k, z]) => {
+        sr(z);
         so(x);
         sb(k);
       })
@@ -260,6 +262,33 @@ function Profil({ uid, men, xato }: X & { uid: string; men: string }) {
           <section className={QUTI + ' p-5'}>
             <h2 className="mb-2 !text-[1.15rem]">Mavzular bo‘yicha</h2>
             {Object.keys(o.mavzu).length ? <Foizlar tor q={foizQ(o.mavzu)} /> : <p className="text-sust">Hali test yechmagan.</p>}
+          </section>
+          <section className={QUTI + ' p-5'}>
+            <h2 className="!text-[1.15rem]">Informatika 86+ testlari</h2>
+            <p className="mb-3 mt-1.5 text-[.93rem] text-sust">
+              {r86 ? 'Bu foydalanuvchi uchun ochiq.' : 'Yopiq. Kodsiz ham shu yerdan ochib berasiz.'}
+            </p>
+            <Tugma
+              kichik
+              tur={r86 ? 'xavf' : 'chiziq'}
+              disabled={ish}
+              onClick={() =>
+                sora(
+                  r86 ? `${o.email} uchun 86+ testlari yopilsinmi?` : `${o.email} uchun 86+ testlari ochilsinmi?`,
+                  r86 ? 'Yopish' : 'Ochish',
+                  () =>
+                    void A()
+                      .then((m) => (r86 ? m.ruxsatOl(uid) : m.ruxsatBer(uid, o.email)))
+                      .then(() => {
+                        sr(!r86);
+                        xabar(r86 ? 'Testlar yopildi' : 'Testlar ochildi');
+                      })
+                      .catch(xato),
+                )
+              }
+            >
+              {r86 ? 'Ruxsatni bekor qilish' : 'Testlarni ochish'}
+            </Tugma>
           </section>
           <section className={QUTI + ' p-5'}>
             <h2 className="!text-[1.15rem]">Ma’lumotni o‘chirish</h2>

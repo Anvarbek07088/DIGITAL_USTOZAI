@@ -64,6 +64,44 @@ service cloud.firestore {
       allow create, update: if request.auth != null && faolmi() && togriS();
     }
 
+    // Informatika 86+: pullik savollar. Faqat ruxsati bor hisob o'qiydi
+    function pullik() { return request.auth != null && (admin() || (faolmi() && exists(/databases/$(db)/documents/ruxsat/$(request.auth.uid)))); }
+    match /kitob/{id} {
+      allow get: if pullik();
+      allow list, delete: if admin();
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['json', 'vaqt'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 900000;
+    }
+
+    // Maxsus kodlar: ro'yxatini faqat admin ko'radi. Kod bir marta, bitta hisobga ishlaydi
+    match /kodlar/{kod} {
+      allow get, list, delete: if admin();
+      allow create: if admin() && kod.matches('86-[A-Z0-9]{5}-[A-Z0-9]{5}')
+        && request.resource.data.keys().hasOnly(['izoh', 'vaqt', 'uid', 'olgan'])
+        && request.resource.data.uid == '' && request.resource.data.izoh is string && request.resource.data.izoh.size() <= 100
+        && request.resource.data.vaqt == request.time;
+      allow update: if request.auth != null && faolmi() && resource.data.uid == ''
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uid', 'olgan'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.olgan == request.time
+        && getAfter(/databases/$(db)/documents/ruxsat/$(request.auth.uid)).data.kod == kod;
+    }
+
+    // Ruxsat faqat shu so'rovning o'zida bo'sh kod band qilinsa yoki admin bersa ochiladi
+    match /ruxsat/{uid} {
+      function ruxsatTogri() {
+        return request.resource.data.keys().hasOnly(['kod', 'email', 'vaqt'])
+          && request.resource.data.kod is string && request.resource.data.vaqt == request.time;
+      }
+      allow get: if men(uid) || admin();
+      allow list: if admin();
+      allow delete: if men(uid) || admin();
+      allow create, update: if ruxsatTogri() && (admin() || (men(uid) && faolmi()
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.kod.matches('86-[A-Z0-9]{5}-[A-Z0-9]{5}')
+        && get(/databases/$(db)/documents/kodlar/$(request.resource.data.kod)).data.uid == ''
+        && getAfter(/databases/$(db)/documents/kodlar/$(request.resource.data.kod)).data.uid == uid));
+    }
+
     match /holat/{uid} {
       allow get: if men(uid);
       allow create, update: if men(uid) && faolmi() && request.resource.data.keys().hasOnly(['json', 'vaqt'])

@@ -1,5 +1,16 @@
 export type Savol = [mavzu: number, daraja: number, savol: string, togri: string, x1: string, x2: string, x3: string, izoh: string];
-export type TestSavol = { c: number; l: number; q: string; k: string; v: string[]; x: string };
+export type TestSavol = {
+  c: number;
+  l: number;
+  q: string;
+  k: string;
+  v: string[];
+  x: string;
+  kod?: string;
+  jad?: string[][];
+  b?: string;
+  i?: number;
+};
 export type Test = { o: TestSavol[]; i: number; a: (number | null)[]; end: number; t0: number; p: boolean; nm: string; rj?: number };
 export type Natija = { d: string; ok: number; n: number; pc: number; m: string; t?: number };
 export type Mavzu = Record<string, [togri: number, jami: number]>;
@@ -24,7 +35,7 @@ export type Sayt = {
   admin: string;
   guruh: string;
   xabar: string;
-  narx: { kurs: number; paket: number; olimpiada: number };
+  narx: { kurs: number; paket: number; olimpiada: number; test86: number };
   elonlar: Elon[];
   fikrlar: Fikr[];
   kitoblar: Kitob[];

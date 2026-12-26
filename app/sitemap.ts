@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/darsliklar/informatika',
     '/kitoblar',
     '/testlar',
+    '/testlar/informatika-86',
     ...MAVZULAR.map((m) => '/testlar/' + m.slug),
     '/asboblar',
     '/tayyorgarlik-rejasi',

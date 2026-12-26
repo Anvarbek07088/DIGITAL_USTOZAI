@@ -4,8 +4,9 @@ import { useSyncExternalStore } from 'react';
 import { ol, useOmbor } from '@/lib/ombor';
 import { Oyna, Yopish } from './oyna';
 import { HTugma } from './ui';
-export type Ish = 'test' | 'darslik' | 'savat';
+export type Ish = 'test' | 'darslik' | 'savat' | 'kod';
 const MATN: Record<Ish, [string, string]> = {
+  kod: ['Kodni yoqish uchun hisob oching', 'Maxsus kod hisobingizga biriktiriladi. Keyin 86+ testlarini istalgan qurilmangizda yechasiz.'],
   test: ['Test yechish uchun hisob oching', 'Natijangiz saqlanadi, xatolaringiz daftarga yoziladi va qaysi mavzu sustligi ko‘rinadi.'],
   darslik: ['Darslikni olish uchun hisob oching', 'Barcha darsliklar bepul. Kerakli kitoblarni saqlab, keyin tez topasiz.'],
   savat: ['Kitob buyurtma qilish uchun hisob oching', 'Hisobga kirgach, kitobni savatga qo‘shib, buyurtmani Telegram orqali yuborasiz.'],
