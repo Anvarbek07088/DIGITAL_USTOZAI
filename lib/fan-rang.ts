@@ -9,15 +9,15 @@ const QOIDA: [RegExp, string][] = [
   [/Biologiya|Botanika/, 'hayot'],
 ];
 const RANG: Record<string, string> = {
-  mat: '#2F5FD0',
+  mat: '#946000',
   inf: '#0F6B43',
   fan: '#7A4FB0',
   til: '#B23A24',
-  tarix: '#8A5A1E',
+  tarix: '#6B4A34',
   yer: '#126978',
   sanat: '#A53069',
   hayot: '#3D7222',
-  ish: '#59627A',
+  ish: '#5A665F',
 };
 export const fanBelgi = (nom: string) => QOIDA.find((q) => q[0].test(nom))?.[1] ?? 'ish';
 export const fanRang = (nom: string) => RANG[fanBelgi(nom)];

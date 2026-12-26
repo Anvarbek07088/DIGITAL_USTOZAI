@@ -86,7 +86,7 @@ function Ichi() {
   };
   return (
     <div
-      className="fixed inset-0 z-[90] bg-[rgb(8_14_36/.62)] px-4 pt-[10vh]"
+      className="fixed inset-0 z-[90] bg-[rgb(4_24_16/.62)] px-4 pt-[10vh]"
       onClick={(e) => {
         if (e.target === e.currentTarget) qidiruvOch(false);
       }}

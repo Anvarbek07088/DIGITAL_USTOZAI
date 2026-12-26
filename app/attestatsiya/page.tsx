@@ -20,7 +20,7 @@ export default function Sahifa() {
   return (
     <>
       <Yol y={[['Attestatsiya', '/attestatsiya']]} />
-      <section className="bg-[#dce7fd] dark:bg-och">
+      <section className="bg-[#dcefe4] dark:bg-och">
         <div className="ich grid items-center gap-8 py-6 sm:grid-cols-[1.3fr_.7fr] sm:py-9">
           <div>
             <h1>Attestatsiyaga ishonch bilan kiring</h1>

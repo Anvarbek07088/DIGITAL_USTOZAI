@@ -7,7 +7,7 @@ const ASK = 'Assalomu alaykum! BAHORGI ATTESTATSIYA kursiga yozilmoqchiman.';
 export function KursBlok() {
   const s = useSayt();
   return (
-    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-tun p-6 text-[#dbe3f8] max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
+    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-tun p-6 text-[#d3eadd] max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
       <div>
         <h2 className="text-white">Bahorgi attestatsiya kursi</h2>
         <p className="mt-3">Avval 3 ta darsga bepul qatnashasiz. Yoqsa, davom etasiz va shundan keyin to‘laysiz.</p>
@@ -55,8 +55,8 @@ export function Variantlar() {
         ['Haftada 3 kun jonli dars', 'Yakshanbalik mock test', 'Natijalar tahlili', 'Dastlabki 3 ta dars bepul'],
         'Kursga yozilish',
         ASK,
-        'bg-[#e6edfd] dark:bg-[#1d2b60]',
-        'bg-[#1f45b5]',
+        'bg-[#e1f1e8] dark:bg-[#0f4633]',
+        'bg-[#0b6b47]',
       ],
       [
         'Maxsus paket',
@@ -153,7 +153,7 @@ const G = {
 };
 const LEVEL = [
   ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#0f6b43'],
-  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#1f45b5'],
+  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#8a5a00'],
   ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#7a3fa8'],
 ] as const;
 /** Bayroqlar rasm qilib chizilgan: Windows bayroq emojilarini ko'rsatmaydi */
@@ -206,11 +206,11 @@ export function Levellar() {
                     key={t}
                     href={G[t][i]}
                     amal={`IC3 GS6 Level ${i + 1} guruhiga o‘tdi (${m.toLowerCase()})`}
-                    className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-[#1d86c9] hover:bg-[#e8f4fc] dark:hover:bg-[#1b3346]"
+                    className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-[#0b6b47] hover:bg-[#e4f3ea] dark:hover:bg-[#17402f]"
                   >
                     <Bayroq t={t} />
                     <span className="flex-1">{m}</span>
-                    <span className="flex items-center gap-1.5 text-[#0f6ea8] dark:text-[#7cc4ef]">
+                    <span className="flex items-center gap-1.5 text-[#0b6b47] dark:text-[#8fe0ba]">
                       <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
                         <path d="M21.500 3.600 2.900 10.900c-1 .4-1 1.700.1 2l4.600 1.400 1.800 5.500c.3.9 1.400 1.100 2 .4l2.500-2.600 4.700 3.500c.7.5 1.700.1 1.900-.8l2.800-15.300c.2-1-.8-1.800-1.800-1.400zM9.600 14l8.300-6.600-6.700 7.600-.4 2.700z" />
                       </svg>

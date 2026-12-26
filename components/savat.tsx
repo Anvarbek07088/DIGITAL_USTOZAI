@@ -55,7 +55,7 @@ export function Savat() {
   const kv = 'grid size-10 place-items-center rounded-lg text-sar hover:bg-och';
   return (
     <div
-      className="fixed inset-0 z-[80] bg-[rgb(8_14_36/.6)]"
+      className="fixed inset-0 z-[80] bg-[rgb(4_24_16/.6)]"
       onClick={(e) => {
         if (e.target === e.currentTarget) savatOch(false);
       }}

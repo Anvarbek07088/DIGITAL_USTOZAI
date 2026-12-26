@@ -11,7 +11,7 @@ import { Muqova } from './muqova';
 import { Oyna, xabar, Yopish } from './oyna';
 import { kirishKerak } from './talab';
 import { Bolim, HTugma, Savollar, Tashqi, tugma } from './ui';
-const TUN = 'bg-tun text-[#dbe3f8]';
+const TUN = 'bg-tun text-[#d3eadd]';
 const jamiHisob = (h: Holat86) =>
   BOLIM86.reduce(
     (a, b) => {

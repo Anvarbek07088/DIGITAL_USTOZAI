@@ -42,7 +42,7 @@ export function Videolar() {
     };
   const daqiqa = Math.round(D.reduce((a, x) => a + sek(x.vaqt), 0) / 60);
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#e6edfd] dark:bg-[#1d2b60] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
+    <div className="overflow-hidden rounded-2xl bg-[#e1f1e8] dark:bg-[#0f4633] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
       <div ref={r}>
         <div className="relative aspect-video bg-black">
           {yur ? (
@@ -87,9 +87,9 @@ export function Videolar() {
           )}
         </div>
       </div>
-      <div className="relative border-[#c9d6f7] dark:border-white/15 max-lg:border-t lg:border-l">
+      <div className="relative border-[#c2dfd0] dark:border-white/15 max-lg:border-t lg:border-l">
         <div className="flex flex-col lg:absolute lg:inset-0">
-          <div className="flex items-center gap-3 border-b border-[#c9d6f7] dark:border-white/15 px-4 py-3.5">
+          <div className="flex items-center gap-3 border-b border-[#c2dfd0] dark:border-white/15 px-4 py-3.5">
             <span className="grid h-8 w-11 shrink-0 place-items-center rounded-lg bg-[#e02f2f] text-white">
               <Ijro className="size-4" />
             </span>
@@ -144,7 +144,7 @@ export function Videolar() {
           </ol>
           <Tashqi
             href={YOUTUBE}
-            className="block border-t border-[#c9d6f7] dark:border-white/15 px-4 py-3 text-center font-semibold text-sar hover:bg-white/60 dark:hover:bg-white/8"
+            className="block border-t border-[#c2dfd0] dark:border-white/15 px-4 py-3 text-center font-semibold text-sar hover:bg-white/60 dark:hover:bg-white/8"
           >
             YouTube kanalimizga obuna bo‘lish
           </Tashqi>

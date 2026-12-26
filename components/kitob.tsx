@@ -193,7 +193,7 @@ const KAT = 'gap-4 md:grid-cols-2 lg:grid-cols-3',
 /** Muallifning asosiy kitobi sahifa boshida */
 function Asosiy({ b, s }: { b: Kitob; s: S }) {
   return (
-    <section className="grid items-center grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-2xl bg-tun p-4 sm:gap-x-10 sm:gap-y-6 text-[#dbe3f8] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
+    <section className="grid items-center grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-2xl bg-tun p-4 sm:gap-x-10 sm:gap-y-6 text-[#d3eadd] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
       <div>
         <Muqova b={b} />
       </div>

@@ -192,7 +192,7 @@ function KodJadval({ kod, jad, className = '' }: { kod?: string; jad?: string[][
     <>
       {kod && (
         <pre
-          className={`overflow-x-auto rounded-lg bg-tun px-4 py-3 font-mono text-[.95rem] leading-relaxed text-[#e6edf6] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
+          className={`overflow-x-auto rounded-lg bg-tun px-4 py-3 font-mono text-[.95rem] leading-relaxed text-[#e4f1ea] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
         >
           {kod}
         </pre>
@@ -309,7 +309,7 @@ function Yechish({ T }: { T: Test }) {
           <div className="rounded-2xl bg-karta p-5 sm:p-7">
             <p
               className="inline-block rounded-full px-3 py-0.5 font-semibold text-white"
-              style={{ background: q.b ? '#0b1538' : mavzuRang(q.c) }}
+              style={{ background: q.b ? '#062418' : mavzuRang(q.c) }}
             >
               {q.b ? T.nm.replace('86+: ', '') : mavzuNom(q.c)}
             </p>

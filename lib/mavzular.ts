@@ -5,7 +5,7 @@ export const MAVZULAR: MavzuT[] = [
     slug: 'kompyuter-va-axborot',
     nom: 'Kompyuter va axborot',
     qidiruv: 'Kompyuter va axborot',
-    rang: '#2F5FD0',
+    rang: '#946000',
     tavsif: 'Protsessor, xotira, axborot o‘lchov birliklari, fayllar va operatsion tizim bo‘yicha savollar.',
   },
   {
@@ -50,4 +50,4 @@ export const MAVZULAR: MavzuT[] = [
   },
 ];
 export const mavzuNom = (c: number | string) => MAVZULAR[+c - 1]?.nom ?? '';
-export const mavzuRang = (c: number | string) => MAVZULAR[+c - 1]?.rang ?? '#2F5FD0';
+export const mavzuRang = (c: number | string) => MAVZULAR[+c - 1]?.rang ?? '#946000';

@@ -83,7 +83,7 @@ export function Manzara() {
         aria-hidden
         className="absolute -bottom-px left-0 h-[66px] w-full overflow-visible sm:h-[84px]"
       >
-        <path className="fill-[#eaf2fb] dark:fill-[#22334f]" d="M0 74C190 22 380 30 610 72S1080 112 1440 44V130H0Z" />
+        <path className="fill-[#edf7f1] dark:fill-[#1d4433]" d="M0 74C190 22 380 30 610 72S1080 112 1440 44V130H0Z" />
         <Archa x={70} y={72} k={0.8} />
         <Archa x={142} y={64} k={0.56} />
         <Archa x={1322} y={72} k={0.62} />

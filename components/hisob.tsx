@@ -252,7 +252,7 @@ export function Kabinet() {
       />
       <Bolim>
         {h.holat === 'mehmon' && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#dbe3f8] sm:px-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#d3eadd] sm:px-6">
             <p className="max-w-[56ch]">
               <b className="text-white">Natijalaringiz hozir faqat shu qurilmada.</b> Hisob ochsangiz, ular yo‘qolmaydi va boshqa qurilmada
               ham ko‘rinadi.

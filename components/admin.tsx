@@ -89,7 +89,7 @@ export function AdminPanel() {
     );
   return (
     <div className="min-h-screen bg-och lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
-      <aside className="bg-tun p-3 text-[#dbe3f8] lg:p-4">
+      <aside className="bg-tun p-3 text-[#d3eadd] lg:p-4">
         <p className="mb-4 hidden items-center gap-2.5 px-2 font-serif text-[1.1rem] font-semibold text-white lg:flex">
           <Logo className="size-7" />
           Admin panel

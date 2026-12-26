@@ -26,16 +26,16 @@ const kunNom = (t: number) => {
 /** Amal turiga qarab belgi va rang */
 const turi = (m: string): [string, string] =>
   /^(Testni|Mashqni|Kun savoli|Test varaqasi)/.test(m)
-    ? ['test', '#2F5FD0']
+    ? ['test', '#0b6b47']
     : /^(Darslik|Saqlanganlardan)/.test(m)
       ? ['kitob', '#16794F']
       : /^(Savat|Buyurtma|Sevimli)/.test(m)
         ? ['savat', '#C8452E']
         : /^(Saytga|Hisob|Ro‘yxat)/.test(m)
-          ? ['odam', '#3B4254']
+          ? ['odam', '#33483e']
           : /^Qidiruv/.test(m)
             ? ['qidir', '#7A4FB0']
-            : ['uy', '#59627A'];
+            : ['uy', '#5a665f'];
 /** uid berilsa bitta odamniki, berilmasa hammaniki */
 export function Seanslar({ uid, xato }: { uid?: string; xato: (e: unknown) => void }) {
   const [R, sR] = useState<Seans[] | null>(null),

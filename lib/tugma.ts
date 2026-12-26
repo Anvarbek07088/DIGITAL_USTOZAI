@@ -3,7 +3,7 @@ const T: Record<Tur, string> = {
   asosiy: 'bg-asos text-white border-asos hover:bg-asosh hover:border-asosh',
   chiziq: 'border-chiq text-sar hover:border-asos hover:text-asosm',
   sariq: 'bg-sariq border-sariq text-[#2b1d00] hover:bg-white hover:border-white',
-  oq: 'border-white/45 text-white hover:bg-white hover:text-[#101a38]',
+  oq: 'border-white/45 text-white hover:bg-white hover:text-[#0c2a1e]',
   xavf: 'border-xato text-xato hover:bg-xatof',
 };
 export const tugma = (t: Tur = 'asosiy', kichik = false, q = '') =>
