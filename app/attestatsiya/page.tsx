@@ -20,16 +20,16 @@ export default function Sahifa() {
   return (
     <>
       <Yol y={[['Attestatsiya', '/attestatsiya']]} />
-      <section className="bg-[#2449b8]">
+      <section className="bg-[#dce7fd] dark:bg-och">
         <div className="ich grid items-center gap-8 py-8 sm:grid-cols-[1.3fr_.7fr] sm:py-9">
           <div>
-            <h1 className="text-white">Attestatsiyaga ishonch bilan kiring</h1>
-            <p className="mt-3 max-w-[52ch] text-[1.08rem] text-[#dce6ff]">
+            <h1>Attestatsiyaga ishonch bilan kiring</h1>
+            <p className="mt-3 max-w-[52ch] text-[1.08rem]">
               Bepul videodarslardan boshlang. Ustoz bilan birga tayyorlanmoqchi bo‘lsangiz, jonli kursga qo‘shiling.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5">
               <AttTugma />
-              <HTugma tur="oq" href="#kurslar">
+              <HTugma tur="chiziq" className="!border-sar/35 hover:!border-sar" href="#kurslar">
                 Kurs va narxlar
               </HTugma>
             </div>
