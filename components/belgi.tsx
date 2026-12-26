@@ -36,19 +36,19 @@ export function Belgi({ n, className = 'size-[22px]', tola }: { n: string; class
     </svg>
   );
 }
-export function Logo({ className = 'size-8' }: { className?: string }) {
+/** Belgi: "U" (Ustoz) bitiruvchi qalpog'ida, popugi piksel (Digital). Rangli yoki to'q fon ustida ishlatiladi */
+export function Logo({ className = 'size-9' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 48" aria-hidden className={`overflow-visible ${className}`}>
-      <rect width="48" height="48" rx="12" fill="#16794F" />
-      <path d="M14 25v6.500c0 2.600 4.500 4.600 10 4.600s10-2 10-4.600V25l-10 4.600z" fill="#fff" />
-      <path d="M24 12 43 20.500 24 29 5 20.500z" fill="#fff" />
-      <path d="M39.500 22v9" stroke="#FFC857" strokeWidth="2.400" strokeLinecap="round" />
-      <circle cx="39.500" cy="33.500" r="2.800" fill="#FFC857" />
-      <g data-qalpoq transform="translate(1 1) rotate(-14 11 4)">
-        <path d="M-2 4C-1-7 8-13 18-10 23-8 26-4 26 1V4Z" fill="#D3271F" />
-        <rect x="-5" y="2" width="33" height="7.500" rx="3.700" fill="#fff" stroke="#D5DAE4" />
-        <circle cx="26" cy="-1" r="4.500" fill="#fff" stroke="#D5DAE4" />
-      </g>
+    <svg viewBox="0 0 46 45" aria-hidden className={`shrink-0 overflow-visible ${className}`}>
+      <path d="M9.500 21.200l7 3.100V30a6.500 6.500 0 0 0 13 0v-5.700l7-3.100V30a13.500 13.500 0 0 1-27 0z" fill="#fff" />
+      <path d="M23 5.200 44.500 14.500 23 23.800 1.500 14.500z" fill="#ffc857" stroke="#ffc857" strokeWidth="1.600" strokeLinejoin="round" />
+      <path d="M41.500 16v11" stroke="#ffc857" strokeWidth="2.200" />
+      <rect x="38.300" y="26.500" width="6.400" height="6.400" rx="1.300" fill="#ffc857" />
+      <path
+        data-qalpoq
+        d="M23 3.600 6.500 10.800c-1.800.9-1.300 3.300.8 3 1.500-.2 2.100-1.400 3.600-1.300 1.900.1 2 2.500 4.200 2.500 1.900 0 2.300-1.900 4.200-1.800 1.900.1 2 3.100 4.200 3.100 2.100 0 2.300-2.700 4.300-2.900 1.800-.1 2.400 1.600 4.200 1.500 2-.1 2.100-2.300 4-2.300 1.500 0 2.200 1.100 3.500 1.100 2 0 2.300-2.200.5-3z"
+        fill="#fff"
+      />
     </svg>
   );
 }

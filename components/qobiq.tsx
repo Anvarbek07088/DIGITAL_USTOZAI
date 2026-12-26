@@ -14,7 +14,7 @@ import { Kuzat } from './kuzat';
 import { TalabOyna, useKirgan } from './talab';
 import { Savat, savatOch, useSavat } from './savat';
 import { Havola, Tashqi, tugma } from './ui';
-const IB = 'relative grid size-10 shrink-0 place-items-center rounded-lg text-sar hover:bg-och';
+const IB = 'relative grid size-9 shrink-0 place-items-center rounded-full sm:size-10 text-white transition-colors hover:bg-white/15';
 export const rejim = () => {
   const d = document.documentElement,
     t = d.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -51,24 +51,27 @@ export function Qobiq({ children }: { children: ReactNode }) {
           {tepa}
         </Havola>
       )}
-      <header className="sticky top-0 z-50 border-b border-chiz bg-fon pt-[env(safe-area-inset-top,0)]">
-        <div className="ich flex h-15 items-center gap-0.5">
+      <header className="sticky top-0 z-50 bg-[#1f3fa6] pt-[env(safe-area-inset-top,0)] text-white shadow-[0_6px_20px_-12px_rgb(10_20_60/.7)] dark:bg-[#1a2b63]">
+        <div className="ich flex h-[68px] items-center gap-0.5">
           <Havola
             href="/"
             onClick={() => sm(false)}
             aria-label="Digital Ustoz, bosh sahifa"
-            className="mr-auto flex items-center gap-2.5 whitespace-nowrap font-serif text-[1.25rem] font-semibold tracking-tight text-sar"
+            className="mr-auto flex items-center gap-2 whitespace-nowrap sm:gap-3"
           >
-            <Logo />
-            Digital Ustoz
+            <Logo className="size-8 min-[400px]:size-9 sm:size-[42px]" />
+            <span>
+              <b className="block font-serif text-[1.08rem] font-semibold leading-[1.1] min-[400px]:text-[1.2rem] tracking-tight sm:text-[1.4rem]">Digital Ustoz</b>
+              <span className="block text-[.66rem] leading-tight text-[#cdd8fb] min-[400px]:text-[.72rem] sm:text-[.8rem]">Informatika platformasi</span>
+            </span>
           </Havola>
-          <nav aria-label="Asosiy menyu" className="mr-2 hidden lg:flex">
+          <nav aria-label="Asosiy menyu" className="mr-1 hidden xl:mr-2 xl:gap-0.5 lg:flex">
             {MENYU.map(([x, t]) => (
               <Havola
                 key={x}
                 href={x}
                 aria-current={joriy(x) ? 'page' : undefined}
-                className="whitespace-nowrap px-2.5 py-2 font-medium hover:text-yashil aria-[current]:font-semibold aria-[current]:text-sar aria-[current]:shadow-[inset_0_-2px_var(--yashil)]"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-[.95rem] font-medium text-[#e8eeff] transition-colors hover:bg-white/12 hover:text-white aria-[current]:bg-white aria-[current]:font-semibold aria-[current]:text-[#1f3fa6] xl:px-3.5 xl:text-[1em]"
               >
                 {t}
               </Havola>
@@ -83,7 +86,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
           <button type="button" className={IB} title="Savat" aria-label={`Savat, ${n} ta kitob`} onClick={() => savatOch(true)}>
             <Belgi n="savat" />
             {n > 0 && (
-              <span className="absolute right-0 top-0.5 min-w-[18px] rounded-full bg-xato px-1 text-center text-[.7rem] font-bold leading-[18px] text-fon">
+              <span className="absolute right-0 top-0.5 min-w-[18px] rounded-full bg-[#ffc857] px-1 text-center text-[.7rem] font-bold leading-[18px] text-[#1b2140]">
                 {n}
               </span>
             )}
@@ -93,12 +96,12 @@ export function Qobiq({ children }: { children: ReactNode }) {
               href="/kabinet"
               title={h.ism}
               aria-label="Shaxsiy kabinet"
-              className="ml-1 grid size-9 shrink-0 place-items-center rounded-full bg-moviy font-bold uppercase text-fon"
+              className="ml-1 grid size-9 shrink-0 place-items-center rounded-full bg-[#ffc857] text-[1.05rem] font-bold uppercase text-[#1b2140] transition-colors hover:bg-white"
             >
               {h.ism?.[0]}
             </Havola>
           ) : (
-            <Havola href="/kirish" className={tugma('asosiy', true, 'ml-1.5 whitespace-nowrap')}>
+            <Havola href="/kirish" className={tugma('sariq', true, 'ml-1 whitespace-nowrap !rounded-full max-sm:!px-3 sm:ml-1.5')}>
               Kirish
             </Havola>
           )}
