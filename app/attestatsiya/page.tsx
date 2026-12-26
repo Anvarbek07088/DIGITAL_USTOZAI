@@ -14,7 +14,7 @@ const MUSTAQIL = [
   ['/testlar', 'Bepul test', `${baza.length} ta savol, javob va izohi bilan`],
   [YOL86, 'Informatika 86+ testlari', `${JAMI86} ta savol, ichida 8 ta namunaviy imtihon`],
   ['/tayyorgarlik-rejasi', 'Shaxsiy reja', 'Imtihon kunigacha mavzular jadvali'],
-  ['/kitoblar?tur=Informatika', 'Attestatsiya kitoblari', 'Nazariya, masala va testlar'],
+  ['/kitoblar?tur=Attestatsiya', 'Attestatsiya kitoblari', 'Nazariya, masala va testlar'],
 ];
 export default function Sahifa() {
   return (
