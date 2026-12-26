@@ -86,12 +86,12 @@ function Ichi() {
   };
   return (
     <div
-      className="fixed inset-0 z-[90] bg-[rgb(16_18_24/.6)] px-4 pt-[10vh]"
+      className="fixed inset-0 z-[90] bg-[rgb(8_14_36/.62)] px-4 pt-[10vh]"
       onClick={(e) => {
         if (e.target === e.currentTarget) qidiruvOch(false);
       }}
     >
-      <div role="dialog" aria-label="Qidiruv" className="mx-auto flex max-h-[76vh] max-w-[640px] flex-col rounded-2xl bg-fon p-4">
+      <div role="dialog" aria-label="Qidiruv" className="mx-auto flex max-h-[76vh] max-w-[640px] flex-col rounded-2xl bg-fon p-4 shadow-2xl dark:bg-karta dark:ring-1 dark:ring-chiq">
         <input
           autoFocus
           className="maydon"
@@ -121,7 +121,7 @@ function Ichi() {
               type="button"
               onClick={() => bor(x)}
               onPointerMove={() => st(i)}
-              className={`flex w-full justify-between gap-4 rounded-lg px-3 py-2.5 text-left font-medium ${i === t ? 'bg-och' : ''}`}
+              className={`flex w-full justify-between gap-4 rounded-lg px-3 py-2.5 text-left font-medium ${i === t ? 'bg-och dark:bg-asos dark:text-white dark:[&_small]:text-white' : ''}`}
             >
               {x[0]}
               <small className="text-right font-normal text-sust">{x[1]}</small>

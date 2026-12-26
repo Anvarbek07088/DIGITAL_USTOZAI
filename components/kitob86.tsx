@@ -11,7 +11,7 @@ import { Muqova } from './muqova';
 import { Oyna, xabar, Yopish } from './oyna';
 import { kirishKerak } from './talab';
 import { Bolim, HTugma, Savollar, Tashqi, tugma } from './ui';
-const TUN = 'bg-[#0b1538] text-[#c5cee6]';
+const TUN = 'bg-tun text-[#dbe3f8]';
 const jamiHisob = (h: Holat86) =>
   BOLIM86.reduce(
     (a, b) => {
@@ -88,7 +88,7 @@ export function Karta86() {
     { narx } = useSotib(),
     j = jamiHisob(H);
   return (
-    <section className={`flex flex-col rounded-2xl p-6 sm:p-7 ${TUN}`}>
+    <section className={`flex flex-col rounded-2xl p-5 sm:p-7 ${TUN}`}>
       <p className="flex items-baseline gap-3 font-serif font-semibold text-white">
         <span className="text-[3.4rem] leading-none text-[#ffb400]">86+</span>
         <span className="text-[1.25rem] leading-tight">Informatika 86+ kitobi testlari</span>
@@ -180,7 +180,7 @@ export function Sahifa86() {
   return (
     <>
       <section className={TUN}>
-        <div className="ich grid items-center gap-8 py-9 lg:grid-cols-[1.15fr_.85fr] lg:gap-14 lg:py-12">
+        <div className="ich grid items-center gap-6 py-7 lg:grid-cols-[1.15fr_.85fr] lg:gap-14 lg:py-12">
           <div className="flex items-start gap-6">
             <div className="min-w-0 flex-1">
               <h1 className="text-white">
@@ -221,7 +221,7 @@ export function Sahifa86() {
                 <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-och">
                   <i className="block h-full rounded-full bg-yashil" style={{ width: `${(j.yechgan / JAMI86) * 100}%` }} />
                 </div>
-                {h.admin && <p className="mt-3 text-[.93rem] text-sust">Siz adminsiz, shuning uchun kod kerak emas.</p>}
+                {h.admin && <p className="mt-3 text-[.95rem] text-sust">Siz adminsiz, shuning uchun kod kerak emas.</p>}
               </>
             ) : r === undefined ? (
               <p className="min-h-40 text-sust">Tekshirilmoqda…</p>
@@ -244,7 +244,7 @@ export function Sahifa86() {
       </section>
       <Bolim>
         <h2>Mavzular bo‘yicha testlar</h2>
-        <ol className="mt-5 grid gap-3 md:grid-cols-2">
+        <ol className="mt-5 grid gap-2.5 md:grid-cols-2">
           {MAVZU86.map((b, i) => {
             const q = hisob86(H, b.id);
             return (
@@ -252,12 +252,12 @@ export function Sahifa86() {
                 <button
                   type="button"
                   onClick={() => bos(b)}
-                  className="flex h-full w-full items-center gap-4 rounded-xl border-[1.5px] border-chiz bg-karta p-4 text-left transition-colors hover:border-sar"
+                  className="flex h-full w-full items-center gap-4 rounded-xl border-[1.5px] border-chiz bg-karta px-4 py-3 text-left transition-colors hover:border-sar sm:py-4"
                 >
                   <span className="w-9 shrink-0 text-center font-serif text-[1.7rem] font-semibold leading-none text-moviy">{i + 1}</span>
                   <span className="min-w-0 flex-1">
                     <b className="block font-serif text-[1.08rem] font-semibold leading-snug text-sar">{b.nom}</b>
-                    <span className="text-[.92rem] text-sust">
+                    <span className="text-[.95rem] text-sust">
                       {b.soni} ta savol
                       {r && q.yechgan ? `, ${q.yechgan} tasi yechilgan, natija ${Math.round((q.ok / q.yechgan) * 100)}%` : ''}
                     </span>
@@ -301,7 +301,7 @@ export function Sahifa86() {
                     )}
                   </span>
                   <span className="font-medium text-sar">{i + 1}-imtihon</span>
-                  <span className="text-[.92rem] text-sust">
+                  <span className="text-[.95rem] text-sust">
                     {y === b.id + 'imtihon'
                       ? 'Ochilmoqda…'
                       : r && q.yechgan
@@ -326,7 +326,7 @@ export function Sahifa86() {
                   ['Kodni kiriting', 'To‘lovdan keyin admin maxsus kod yuboradi. Uni shu sahifaga yozsangiz, testlar darhol ochiladi.'],
                 ].map(([a, b], i) => (
                   <li key={a} className="flex gap-4">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sar font-serif font-semibold text-fon">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-asos font-serif font-semibold text-white">
                       {i + 1}
                     </span>
                     <div>
@@ -384,10 +384,10 @@ export function Sahifa86() {
                     type="button"
                     disabled={!!y}
                     onClick={() => void och(t, k)}
-                    className={`rounded-xl border-[1.5px] px-4 py-3 text-left transition-colors ${i ? 'border-chiz hover:border-sar' : 'border-sar bg-sar text-fon hover:bg-yashil'}`}
+                    className={`rounded-xl border-[1.5px] px-4 py-3 text-left transition-colors ${i ? 'border-chiz hover:border-sar' : 'border-sar bg-asos text-white hover:bg-yashil'}`}
                   >
                     <b className={i ? 'text-sar' : ''}>{y === t.id + k ? 'Ochilmoqda…' : n}</b>
-                    <span className={`block text-[.93rem] ${i ? 'text-sust' : 'opacity-85'}`}>{m}</span>
+                    <span className={`block text-[.95rem] ${i ? 'text-sust' : 'opacity-85'}`}>{m}</span>
                   </button>
                 ))}
             </div>

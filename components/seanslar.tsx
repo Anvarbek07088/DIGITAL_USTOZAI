@@ -111,7 +111,7 @@ export function Seanslar({ uid, xato }: { uid?: string; xato: (e: unknown) => vo
                 >
                   <span className="flex items-center gap-2 font-serif text-[1.15rem] font-semibold tabular-nums text-sar">
                     {soat(s.boshi)}
-                    <span className="font-sans text-[.9rem] font-normal text-sust">dan</span>
+                    <span className="font-sans text-[.94rem] font-normal text-sust">dan</span>
                     {s.hozir ? (
                       <span className="flex items-center gap-1.5 font-sans text-[.95rem] text-yashil">
                         <i aria-hidden className="size-2 rounded-full bg-yashil" />
@@ -120,11 +120,11 @@ export function Seanslar({ uid, xato }: { uid?: string; xato: (e: unknown) => vo
                     ) : (
                       <>
                         {kunNom(s.oxiri) !== k && kun(s.oxiri)} {soat(s.oxiri)}
-                        <span className="font-sans text-[.9rem] font-normal text-sust">gacha</span>
+                        <span className="font-sans text-[.94rem] font-normal text-sust">gacha</span>
                       </>
                     )}
                   </span>
-                  <span className="flex-1 text-[.93rem] text-sust max-sm:order-3 max-sm:basis-full">
+                  <span className="flex-1 text-[.95rem] text-sust max-sm:order-3 max-sm:basis-full">
                     {davom(s.oxiri - s.boshi)}, {s.amallar.length} ta amal, {s.qurilma}
                   </span>
                   <span className="font-semibold text-yashil underline underline-offset-4">{och ? 'Yopish' : 'Nima qildi'}</span>
@@ -140,7 +140,7 @@ export function Seanslar({ uid, xato }: { uid?: string; xato: (e: unknown) => vo
                             <Belgi n={n} className="size-[17px]" />
                           </span>
                           <span className="min-w-0 flex-1 pt-1 [overflow-wrap:anywhere]">{m}</span>
-                          <time className="pt-1 text-[.9rem] tabular-nums text-sust">{soat(v, true)}</time>
+                          <time className="pt-1 text-[.94rem] tabular-nums text-sust">{soat(v, true)}</time>
                         </li>
                       );
                     })}

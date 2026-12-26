@@ -45,13 +45,13 @@ export function Qobiq({ children }: { children: ReactNode }) {
       {!imtihon && !yol.startsWith('/admin') && tepa && (
         <Havola
           href={s.xabar ? '/' : '/kitoblar'}
-          className="block bg-[#fff1d2] px-4 py-1.5 text-center text-[.9rem] font-medium text-[#4a3204] hover:underline fest:bg-[#c4211a] fest:text-white dark:bg-[#3a2e12] dark:text-[#ffe2a0] fest:dark:bg-[#c4211a] fest:dark:text-white"
+          className="block bg-[#fff1d2] px-4 py-1.5 text-center text-[.94rem] font-medium text-[#4a3204] hover:underline fest:bg-[#c4211a] fest:text-white dark:bg-[#3a2e12] dark:text-[#ffe2a0] fest:dark:bg-[#c4211a] fest:dark:text-white"
         >
           {fest && 'Yangi yilingiz muborak! '}
           {tepa}
         </Havola>
       )}
-      <header className="sticky top-0 z-50 bg-[#1f3fa6] pt-[env(safe-area-inset-top,0)] text-white shadow-[0_6px_20px_-12px_rgb(10_20_60/.7)] dark:bg-[#1a2b63]">
+      <header className="sticky top-0 z-50 bg-[#1f3fa6] pt-[env(safe-area-inset-top,0)] text-white shadow-[0_6px_20px_-12px_rgb(10_20_60/.7)] dark:bg-[#2742a3]">
         <div className="ich flex h-[68px] items-center gap-0.5">
           <Havola
             href="/"
@@ -62,7 +62,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
             <Logo className="size-8 min-[400px]:size-9 sm:size-[42px]" />
             <span>
               <b className="block font-serif text-[1.08rem] font-semibold leading-[1.1] min-[400px]:text-[1.2rem] tracking-tight sm:text-[1.4rem]">Digital Ustoz</b>
-              <span className="block text-[.66rem] leading-tight text-[#cdd8fb] min-[400px]:text-[.72rem] sm:text-[.8rem]">Informatika platformasi</span>
+              <span className="hidden text-[.76rem] leading-tight text-[#dfe7ff] min-[375px]:block sm:text-[.84rem]">Informatika platformasi</span>
             </span>
           </Havola>
           <nav aria-label="Asosiy menyu" className="mr-1 hidden xl:mr-2 xl:gap-0.5 lg:flex">
@@ -71,7 +71,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
                 key={x}
                 href={x}
                 aria-current={joriy(x) ? 'page' : undefined}
-                className="whitespace-nowrap rounded-full px-2 py-2 text-[.95rem] font-medium text-[#e8eeff] transition-colors hover:bg-white/12 hover:text-white aria-[current]:bg-white aria-[current]:font-semibold aria-[current]:text-[#1f3fa6] xl:px-3.5 xl:text-[1em]"
+                className="whitespace-nowrap rounded-full px-2 py-2 text-[.95rem] font-medium text-white transition-colors hover:bg-white/12 hover:text-white aria-[current]:bg-white aria-[current]:font-semibold aria-[current]:text-[#1f3fa6] xl:px-3.5 xl:text-[1em]"
               >
                 {t}
               </Havola>
@@ -86,7 +86,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
           <button type="button" className={IB} title="Savat" aria-label={`Savat, ${n} ta kitob`} onClick={() => savatOch(true)}>
             <Belgi n="savat" />
             {n > 0 && (
-              <span className="absolute right-0 top-0.5 min-w-[18px] rounded-full bg-[#ffc857] px-1 text-center text-[.7rem] font-bold leading-[18px] text-[#1b2140]">
+              <span className="absolute right-0 top-0.5 min-w-[18px] rounded-full bg-[#ffc857] px-1 text-center text-[.78rem] font-bold leading-[18px] text-[#1b2140]">
                 {n}
               </span>
             )}
@@ -111,27 +111,29 @@ export function Qobiq({ children }: { children: ReactNode }) {
         </div>
       </header>
       {m && (
-        <div className="fixed inset-0 z-[49] overflow-auto bg-fon px-6 pb-24 pt-24 lg:hidden">
+        <div className="fixed inset-0 z-[49] grid content-start grid-cols-2 gap-2.5 overflow-auto bg-fon px-4 pb-28 pt-28 lg:hidden">
           {[...HAMMA, ...(h.admin ? [['/admin', 'Admin panel'] as const] : [])].map(([x, t]) => (
             <Havola
               key={x}
               href={x}
               onClick={() => sm(false)}
               aria-current={joriy(x) ? 'page' : undefined}
-              className="block border-b border-chiz py-2.5 font-serif text-[1.12rem] font-semibold text-sar aria-[current]:text-yashil"
+              className="flex min-h-14 items-center rounded-xl bg-och px-4 py-2 font-semibold leading-snug text-sar aria-[current]:bg-asos aria-[current]:text-white"
             >
               {t}
             </Havola>
           ))}
           <button
             type="button"
-            className="block w-full py-2.5 text-left font-serif text-[1.12rem] font-semibold text-sar"
+            className="flex min-h-14 items-center gap-2.5 rounded-xl border-[1.5px] border-chiq px-4 py-2 text-left font-semibold leading-snug text-sar"
             onClick={() => {
               rejim();
               sm(false);
             }}
           >
-            Tungi rejim
+            <Belgi n="oy" />
+            <span className="dark:hidden">Tungi rejim</span>
+            <span className="hidden dark:inline">Yorug‘ rejim</span>
           </button>
         </div>
       )}
@@ -153,7 +155,7 @@ export function Qobiq({ children }: { children: ReactNode }) {
               key={x}
               href={x}
               aria-current={joriy(x) ? 'page' : undefined}
-              className="grid justify-items-center gap-px py-1 text-[.78rem] font-semibold text-sust aria-[current]:text-yashil"
+              className="grid justify-items-center gap-px py-1 text-[.84rem] font-semibold text-sust aria-[current]:text-asosm"
             >
               <Belgi n={i} />
               {t}
@@ -170,16 +172,16 @@ export function Qobiq({ children }: { children: ReactNode }) {
   );
 }
 function Pastki() {
-  const u = (t: string, L: readonly (readonly [string, string])[]) => (
-    <div>
-      <b className="mb-1.5 block font-medium text-[#b6bcc8]">{t}</b>
+  const u = (t: string, L: readonly (readonly [string, string])[], keng?: boolean) => (
+    <div className={keng ? 'max-sm:col-span-2 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-6' : ''}>
+      <b className="mb-1 block font-medium max-sm:col-span-2 text-[#c6d0ec]">{t}</b>
       {L.map(([h, n]) =>
         h.startsWith('/') ? (
-          <Havola key={h} href={h} className="block py-1 hover:underline">
+          <Havola key={h} href={h} className="block py-2 leading-snug hover:underline sm:py-1">
             {n}
           </Havola>
         ) : (
-          <Tashqi key={h} href={h} className="block py-1 hover:underline">
+          <Tashqi key={h} href={h} className="block py-2 leading-snug hover:underline sm:py-1">
             {n}
           </Tashqi>
         ),
@@ -187,15 +189,15 @@ function Pastki() {
     </div>
   );
   return (
-    <footer className="bg-[#191b21] pb-6 pt-10 text-white max-sm:pointer-coarse:pb-24 dark:bg-[#0e1013]">
+    <footer className="bg-[#0e1b4a] pb-6 pt-8 text-white max-sm:pointer-coarse:pb-24 sm:pt-10 dark:bg-[#090e1f]">
       <div className="ich">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-[2fr_1fr_1fr_1.3fr]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-5 sm:gap-8 sm:grid-cols-[2fr_1fr_1fr_1.3fr]">
           <div className="max-sm:col-span-2">
             <span className="flex items-center gap-2.5 font-serif text-[1.35rem] font-semibold">
               <Logo />
               Digital Ustoz
             </span>
-            <p className="mt-3 max-w-[34ch] text-[#b6bcc8]">
+            <p className="mt-3 max-w-[34ch] text-[#c6d0ec] max-sm:hidden">
               Attestatsiya, IC3 GS6, darsliklar va testlar bir joyda. Sertifikat sari birgalikda!
             </p>
           </div>
@@ -218,9 +220,9 @@ function Pastki() {
             ['/aloqa', 'Savol berish'],
             ['/muallif', 'Muallif'],
             ['/maxfiylik', 'Maxfiylik'],
-          ])}
+          ], true)}
         </div>
-        <p className="mt-7 border-t border-white/20 pt-4 text-[.93rem] text-[#b6bcc8]">
+        <p className="mt-5 border-t border-white/20 pt-4 text-[.95rem] text-[#c6d0ec]">
           © 2026 Digital Ustoz Informatika, Anvarbek Toshmamatov
         </p>
       </div>

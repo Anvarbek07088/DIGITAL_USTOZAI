@@ -7,7 +7,7 @@ const ASK = 'Assalomu alaykum! BAHORGI ATTESTATSIYA kursiga yozilmoqchiman.';
 export function KursBlok() {
   const s = useSayt();
   return (
-    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-tun p-6 text-[#c3c8d2] max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
+    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-tun p-6 text-[#dbe3f8] max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
       <div>
         <h2 className="text-white">Bahorgi attestatsiya kursi</h2>
         <p className="mt-3">Avval 3 ta darsga bepul qatnashasiz. Yoqsa, davom etasiz va shundan keyin to‘laysiz.</p>
@@ -29,7 +29,7 @@ export function KursBlok() {
         ].map(([a, b], i) => (
           <div key={a} className="grid grid-cols-[2fr_3fr] items-baseline gap-4 border-b border-white/15 py-2.5 last:border-0">
             <dt className="font-serif font-semibold text-white">{a}</dt>
-            <dd className={i === 3 ? 'font-serif text-[1.45rem] font-semibold text-sariq' : ''}>{b}</dd>
+            <dd className={i === 3 ? 'font-serif text-[1.45rem] font-semibold text-[#ffc857]' : ''}>{b}</dd>
           </div>
         ))}
       </dl>
@@ -55,8 +55,8 @@ export function Variantlar() {
         ['Haftada 3 kun jonli dars', 'Yakshanbalik mock test', 'Natijalar tahlili', 'Dastlabki 3 ta dars bepul'],
         'Kursga yozilish',
         ASK,
-        'bg-[#e6edfd] dark:bg-[#1c2b57]',
-        'bg-[#2449b8]',
+        'bg-[#e6edfd] dark:bg-[#1d2b60]',
+        'bg-[#1f45b5]',
       ],
       [
         'Maxsus paket',
@@ -71,7 +71,7 @@ export function Variantlar() {
         ],
         'Paketni buyurtma qilish',
         `Assalomu alaykum! Attestatsiya maxsus paketini (${som(s.narx.paket)}) buyurtma qilmoqchiman.`,
-        'bg-[#fff0cc] dark:bg-[#46340f]',
+        'bg-[#fff0cc] dark:bg-[#4a3710]',
         'bg-[#6a4303]',
       ],
     ] as const;
@@ -109,7 +109,7 @@ export function Elonlar() {
           c = 'font-medium hover:underline';
         return (
           <li key={e.sana + e.matn} className="border-b border-chiz py-2.5">
-            <time dateTime={e.sana} className="block text-[.9rem] text-sust">
+            <time dateTime={e.sana} className="block text-[.94rem] text-sust">
               {sanaKor(e.sana)}
             </time>
             {h.startsWith('/') ? (
@@ -152,8 +152,8 @@ const G = {
   RU: ['https://t.me/+EtRS5qFYymo1M2Zi', 'https://t.me/+RkeHzLg9StJiNmQy', 'https://t.me/+eUTrWI2szvA2Nzhi'],
 };
 const LEVEL = [
-  ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#16794f'],
-  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#2449b8'],
+  ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#0f6b43'],
+  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#1f45b5'],
   ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#7a3fa8'],
 ] as const;
 /** Bayroqlar rasm qilib chizilgan: Windows bayroq emojilarini ko'rsatmaydi */

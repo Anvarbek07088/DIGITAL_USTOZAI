@@ -41,8 +41,8 @@ const SS: [string, string][] = [
   bir = <T>(a: T[]) => a[t(0, a.length - 1)],
   SOZ = ['SALOM', 'MAKTAB', 'KITOB', 'DARS', 'USTOZ', 'KOMPYUTER', 'AXBOROT', 'BILIM', 'DASTUR', 'TARMOQ'],
   KALIT = ['KALIT', 'NUR', 'OLMA', 'BAHOR', 'ILM'];
-const YASHIL = '#16794f',
-  KOK = '#2449b8',
+const YASHIL = '#0f6b43',
+  KOK = '#1f45b5',
   SIYOH = '#7a3fa8',
   QIZIL = '#b03a1e';
 export const MASALALAR: Masala[] = [

@@ -34,17 +34,17 @@ export default function Sahifa() {
           },
         ]}
       />
-      <section className="relative overflow-hidden bg-och fest:bg-[#cfe0f3] fest:dark:bg-[#17243a]">
+      <section className="relative overflow-hidden bg-och fest:bg-[#cfe0f3] fest:dark:bg-[#16214a]">
         <Manzara />
-        <div className="ich relative z-[1] grid items-center gap-8 pb-9 pt-8 fest:pb-[84px] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pt-10 lg:fest:pb-24">
+        <div className="ich relative z-[1] grid items-center gap-6 pb-9 pt-6 sm:pt-8 fest:pb-[84px] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pt-10 lg:fest:pb-24">
           <div>
-            <h1 className="!text-[clamp(2.1rem,4.4vw,3.3rem)]">Bugun nimani o‘rganamiz?</h1>
+            <h1 className="!text-[clamp(1.85rem,4.4vw,3.3rem)]">Bugun nimani o‘rganamiz?</h1>
             <p className="mt-3.5 max-w-[30em] text-[1.1rem] text-matn">
               Informatika attestatsiyasi va IC3 GS6 ga tayyorgarlik, <span className="whitespace-nowrap">5–11-sinf</span> darsliklari va
               masalalar yechimi.
             </p>
             <QidiruvMaydon />
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] sm:flex-wrap">
               {[
                 ['/darsliklar/9-sinf', '9-sinf darsliklari'],
                 ['/testlar/algoritm-va-python', 'Python testi'],
@@ -54,7 +54,7 @@ export default function Sahifa() {
                 <Havola
                   key={h}
                   href={h}
-                  className="flex min-h-9 items-center rounded-full bg-karta px-3.5 text-[.93rem] font-medium transition-colors hover:bg-sar hover:text-fon"
+                  className="flex min-h-10 shrink-0 items-center rounded-full bg-karta px-3.5 text-[.95rem] font-medium transition-colors hover:bg-asos hover:text-white"
                 >
                   {t}
                 </Havola>
@@ -93,7 +93,7 @@ export default function Sahifa() {
             <Havola
               key={g}
               href={`/darsliklar/${g}-sinf`}
-              className="rounded-xl border-[1.5px] border-chiz bg-karta px-2 py-3.5 text-center text-[.92rem] text-sust transition-colors hover:border-sar"
+              className="rounded-xl border-[1.5px] border-chiz bg-karta px-2 py-2.5 text-center sm:py-3.5 text-[.95rem] text-sust transition-colors hover:border-sar"
             >
               <b className="mb-1 block font-serif text-[1.7rem] font-semibold leading-none text-sar">{g}</b>
               {DARSLIK[g].length} ta fan

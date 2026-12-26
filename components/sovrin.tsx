@@ -48,7 +48,7 @@ export function Aylanma({ n, aylan, katta }: { n: string; aylan: boolean; katta?
         <b
           key={i}
           aria-hidden
-          className={`grid place-items-center rounded-lg bg-white font-serif font-semibold tabular-nums text-[#a81b15] ${katta ? 'h-[clamp(84px,17vw,190px)] w-[clamp(62px,13vw,146px)] text-[clamp(3.4rem,11vw,8rem)]' : 'h-[58px] w-[46px] text-[2.2rem]'}`}
+          className={`grid place-items-center rounded-lg bg-white font-serif font-semibold tabular-nums text-[#a81b15] ${katta ? 'h-[clamp(84px,17vw,190px)] w-[clamp(62px,13vw,146px)] text-[clamp(3.4rem,11vw,8rem)]' : 'h-[50px] w-[38px] text-[1.9rem] sm:h-[58px] sm:w-[46px] sm:text-[2.2rem]'}`}
         >
           {!aylan && !n ? '?' : !aylan && i < qot ? n[i] : x[i]}
         </b>
@@ -99,16 +99,16 @@ function Sovrin() {
               ? 'Sovg‘a egalari aniqlandi'
               : 'Sovg‘a egalari hozir aniqlanmoqda'}
         </h2>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-4">
           <div>
-            <p className="mb-1.5 text-[.93rem] text-[#ffe4e0]">Sizning raqamingiz</p>
+            <p className="mb-1.5 text-[.95rem] text-[#ffe4e0]">Sizning raqamingiz</p>
             <Aylanma n={mijoz ? (r ?? '') : ''} aylan={b} />
           </div>
           {kutish && (
-            <p role="timer" className="flex gap-4 tabular-nums">
+            <p role="timer" className="flex gap-2.5 tabular-nums sm:gap-4">
               {S.map(([n, t]) => (
-                <span key={t} className="text-center text-[.85rem] text-[#ffe4e0]">
-                  <b className="block min-w-[2ch] font-serif text-[1.5rem] font-semibold leading-tight text-white">
+                <span key={t} className="text-center text-[.9rem] text-[#ffe4e0]">
+                  <b className="block min-w-[2ch] font-serif text-[1.35rem] sm:text-[1.5rem] font-semibold leading-tight text-white">
                     {mijoz ? String(n).padStart(2, '0') : '00'}
                   </b>
                   {t}
@@ -141,7 +141,7 @@ function Sovrin() {
             >
               {b ? 'Raqam tanlanmoqda…' : 'Tasodifiy raqam olish'}
             </button>
-            <p className="mt-2.5 text-[.93rem] text-[#ffe4e0]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
+            <p className="mt-2.5 text-[.95rem] text-[#ffe4e0]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
           </>
         ) : (
           mijoz && r === '' && <p className="mt-4 text-[#ffe4e0]">Raqam olish 18:00 da tugadi.</p>
@@ -166,7 +166,7 @@ function Sovrin() {
       </div>
       <div className="px-5 py-4 sm:px-6">
         <h3>{g.length ? 'G‘olib raqamlar' : `🏆 Nimalar o‘ynaladi?`}</h3>
-        <ul className="mt-1">
+        <ul className="mt-1 text-[.97rem]">
           {SOVGALAR.map((s, i) => {
             const G = g.filter((x) => x[0] === i);
             return (

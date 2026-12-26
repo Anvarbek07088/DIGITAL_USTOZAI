@@ -25,7 +25,7 @@ export default function Sahifa() {
         <ol className="mt-4 grid gap-x-10 gap-y-5 sm:grid-cols-3">
           {QADAM.map(([a, b], i) => (
             <li key={a} className="flex gap-3.5">
-              <b className="grid size-9 shrink-0 place-items-center rounded-full bg-sar font-serif text-fon">{i + 1}</b>
+              <b className="grid size-9 shrink-0 place-items-center rounded-full bg-asos font-serif text-white">{i + 1}</b>
               <span>
                 <b className="text-sar">{a}</b>
                 <span className="block text-sust">{b}</span>

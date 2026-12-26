@@ -50,7 +50,7 @@ export function MasalaYechuvchi() {
             className="group flex min-h-[78px] flex-col justify-center rounded-xl border-[1.5px] border-chiz bg-karta px-3.5 py-2.5 text-left transition-colors hover:border-sar aria-pressed:text-white"
           >
             <b className="leading-snug text-sar group-aria-pressed:text-white">{x.nom}</b>
-            <span className="mt-0.5 text-[.88rem] leading-snug text-sust [overflow-wrap:anywhere] group-aria-pressed:text-white/85">
+            <span className="mt-0.5 text-[.92rem] leading-snug text-sust [overflow-wrap:anywhere] group-aria-pressed:text-white">
               {x.misol}
             </span>
           </button>

@@ -93,7 +93,7 @@ export function Manzara() {
       <button
         type="button"
         onClick={() => qoy('qor', !ishla)}
-        className="absolute bottom-0 right-4 z-[3] min-h-8 px-2 text-[.8rem] text-sust underline underline-offset-2"
+        className="absolute bottom-0 right-4 z-[3] min-h-8 px-2 text-[.84rem] text-sust underline underline-offset-2"
       >
         {ishla ? 'Qorni to‘xtatish' : 'Qor yog‘dirish'}
       </button>
@@ -115,7 +115,7 @@ export function Tabrik() {
   return (
     <section className="pt-5">
       <div className="ich">
-        <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-4 overflow-hidden rounded-2xl bg-[#c4211a] px-5 py-5 text-white sm:px-7">
+        <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 overflow-hidden rounded-2xl bg-[#c4211a] px-5 py-4 sm:py-5 text-white sm:px-7">
           <svg
             viewBox="0 0 200 200"
             aria-hidden
@@ -129,7 +129,7 @@ export function Tabrik() {
           </svg>
           <div className="relative flex-[1_1_300px]">
             <h2 className="text-white">Yangi {yil()}-yil muborak!</h2>
-            <p className="mt-1 text-[#ffe4e0]">Aziz ustozlar, yangi yil sizga sog‘lik, xotirjamlik va yuksak natijalar olib kelsin.</p>
+            <p className="mt-1 text-white max-sm:hidden">Aziz ustozlar, yangi yil sizga sog‘lik, xotirjamlik va yuksak natijalar olib kelsin.</p>
           </div>
           {l > 0 && (
             <div role="timer" aria-label="Yangi yilgacha qolgan vaqt" className="relative flex flex-1 gap-1.5 sm:flex-none">
@@ -143,7 +143,7 @@ export function Tabrik() {
               ).map(([n, t]) => (
                 <span
                   key={t}
-                  className="grid min-w-14 flex-1 justify-items-center rounded-lg bg-white px-1.5 pb-1.5 pt-2 text-[.78rem] text-[#7a1510]"
+                  className="grid min-w-14 flex-1 justify-items-center rounded-lg bg-white px-1.5 pb-1.5 pt-2 text-[.84rem] text-[#7a1510]"
                 >
                   <b className="font-serif text-[1.35rem] leading-tight tabular-nums text-[#c4211a]">{n}</b>
                   {t}

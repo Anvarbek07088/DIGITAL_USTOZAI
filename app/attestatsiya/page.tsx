@@ -21,13 +21,13 @@ export default function Sahifa() {
     <>
       <Yol y={[['Attestatsiya', '/attestatsiya']]} />
       <section className="bg-[#dce7fd] dark:bg-och">
-        <div className="ich grid items-center gap-8 py-8 sm:grid-cols-[1.3fr_.7fr] sm:py-9">
+        <div className="ich grid items-center gap-8 py-6 sm:grid-cols-[1.3fr_.7fr] sm:py-9">
           <div>
             <h1>Attestatsiyaga ishonch bilan kiring</h1>
             <p className="mt-3 max-w-[52ch] text-[1.08rem]">
               Bepul videodarslardan boshlang. Ustoz bilan birga tayyorlanmoqchi bo‘lsangiz, jonli kursga qo‘shiling.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2.5 max-sm:[&>*]:flex-1 max-sm:[&>*]:whitespace-nowrap">
               <AttTugma />
               <HTugma tur="chiziq" className="!border-sar/35 hover:!border-sar" href="#kurslar">
                 Kurs va narxlar
@@ -50,7 +50,7 @@ export default function Sahifa() {
         <ul className="mt-3 grid gap-x-14 sm:grid-cols-2">
           {MUSTAQIL.map(([h, n, m]) => (
             <li key={h} className="border-b border-chiz">
-              <Havola href={h} className="group block py-3.5">
+              <Havola href={h} className="group block py-2.5 sm:py-3.5">
                 <b className="text-sar group-hover:underline">{n}</b>
                 <span className="block text-sust">{m}</span>
               </Havola>

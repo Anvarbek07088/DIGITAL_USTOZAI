@@ -55,7 +55,7 @@ export function Savat() {
   const kv = 'grid size-10 place-items-center rounded-lg text-sar hover:bg-och';
   return (
     <div
-      className="fixed inset-0 z-[80] bg-[rgb(16_18_24/.5)]"
+      className="fixed inset-0 z-[80] bg-[rgb(8_14_36/.6)]"
       onClick={(e) => {
         if (e.target === e.currentTarget) savatOch(false);
       }}
@@ -63,7 +63,7 @@ export function Savat() {
         if (e.key === 'Escape') savatOch(false);
       }}
     >
-      <aside role="dialog" aria-label="Savat" className="ml-auto flex h-full w-[min(430px,100%)] flex-col bg-fon p-5 sm:p-7">
+      <aside role="dialog" aria-label="Savat" className="ml-auto flex h-full w-[min(430px,100%)] flex-col bg-fon p-5 dark:bg-karta sm:p-7">
         <div className="flex items-center justify-between">
           <h2>Savat</h2>
           <button type="button" autoFocus aria-label="Yopish" className={kv} onClick={() => savatOch(false)}>
@@ -142,7 +142,7 @@ export function Savat() {
                 Telegramda buyurtma berish
               </Tugma>
             )}
-            <p className="mt-2.5 text-[.9rem] text-sust">
+            <p className="mt-2.5 text-[.94rem] text-sust">
               Admin bilan chat ochiladi, buyurtma matni tayyor turadi. Faqat “Yuborish”ni bosasiz.
             </p>
           </div>

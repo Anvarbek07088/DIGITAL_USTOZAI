@@ -42,7 +42,7 @@ export function Videolar() {
     };
   const daqiqa = Math.round(D.reduce((a, x) => a + sek(x.vaqt), 0) / 60);
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#e6edfd] dark:bg-[#1c2b57] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
+    <div className="overflow-hidden rounded-2xl bg-[#e6edfd] dark:bg-[#1d2b60] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
       <div ref={r}>
         <div className="relative aspect-video bg-black">
           {yur ? (
@@ -74,7 +74,7 @@ export function Videolar() {
             </h3>
             <Tashqi
               href={`https://www.youtube.com/watch?v=${id}`}
-              className="mt-1 inline-block text-[.93rem] underline underline-offset-4 hover:text-sar"
+              className="mt-1 inline-block py-1 text-[.95rem] underline underline-offset-4 hover:text-sar"
             >
               YouTube’da ochish
             </Tashqi>
@@ -95,12 +95,12 @@ export function Videolar() {
             </span>
             <p className="leading-snug">
               <b className="font-semibold text-sar">{D.length} ta video dars</b>
-              {daqiqa > 0 && <span className="block text-[.9rem]">Jami {daqiqa} daqiqa, bepul</span>}
+              {daqiqa > 0 && <span className="block text-[.94rem]">Jami {daqiqa} daqiqa, bepul</span>}
             </p>
           </div>
           <ol
             ref={rk}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#9db3ea_transparent] [scrollbar-width:thin] max-lg:max-h-[460px]">
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#9db3ea_transparent] [scrollbar-width:thin] max-lg:max-h-[390px]">
             {D.map((x, j) => (
               <li key={x.havola}>
                 <button
@@ -110,7 +110,7 @@ export function Videolar() {
                   aria-label={`${j + 1}-dars: ${x.nom}, video ${x.vaqt}`}
                   className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-white/60 aria-[current]:bg-white dark:hover:bg-white/8 dark:aria-[current]:bg-white/14"
                 >
-                  <span className="relative aspect-video w-[118px] shrink-0 overflow-hidden rounded-lg bg-[#0b1538]">
+                  <span className="relative aspect-video w-[104px] sm:w-[118px] shrink-0 overflow-hidden rounded-lg bg-tun">
                     <img
                       src={`https://i.ytimg.com/vi/${videoId(x.havola)}/mqdefault.jpg`}
                       alt=""
@@ -127,13 +127,13 @@ export function Videolar() {
                       </span>
                     </span>
                     {x.vaqt && (
-                      <span className="absolute bottom-1 right-1 rounded bg-black/85 px-1.5 text-[.76rem] font-semibold leading-[1.45] tabular-nums text-white">
+                      <span className="absolute bottom-1 right-1 rounded bg-black/85 px-1.5 text-[.8rem] font-semibold leading-[1.45] tabular-nums text-white">
                         {x.vaqt}
                       </span>
                     )}
                   </span>
                   <span className="min-w-0 flex-1 leading-snug">
-                    <span className={`block text-[.87rem] ${i === j && yur ? 'font-semibold text-[#c4211a] dark:text-[#ff9a85]' : ''}`}>
+                    <span className={`block text-[.9rem] ${i === j && yur ? 'font-semibold text-[#c4211a] dark:text-[#ff9a85]' : ''}`}>
                       {j + 1}-dars{i === j && yur ? ', hozir ochiq' : ''}
                     </span>
                     <b className="font-medium text-sar">{x.nom}</b>

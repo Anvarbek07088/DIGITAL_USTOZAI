@@ -73,7 +73,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
           Saqlanganlar{S.length ? ` (${S.length})` : ''}
         </Tugma>
         <input
-          className="maydon min-w-0 flex-[1_1_240px]"
+          className="maydon min-w-0 flex-[1_1_180px]"
           placeholder="Barcha sinflardan fan qidirish"
           aria-label="Fan qidirish"
           value={q}
@@ -90,7 +90,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2>{sq1 ? 'Saqlangan darsliklar' : w ? `“${q.trim()}” bo‘yicha` : nom}</h2>
-            <p className="text-[.93rem] text-sust">{L.length} ta darslik</p>
+            <p className="text-[.95rem] text-sust">{L.length} ta darslik</p>
           </div>
           <div role="group" aria-label="Fanlar guruhi" className="flex gap-1.5 overflow-x-auto max-sm:w-full sm:flex-wrap">
             {GURUHLAR.map(
@@ -101,7 +101,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                     type="button"
                     aria-pressed={i === gr}
                     onClick={() => sg(i)}
-                    className="min-h-9 shrink-0 rounded-full bg-karta px-3.5 text-[.91rem] font-medium aria-pressed:bg-sar aria-pressed:text-fon"
+                    className="min-h-9 shrink-0 rounded-full bg-karta px-3.5 text-[.95rem] font-medium aria-pressed:bg-asos aria-pressed:text-white"
                   >
                     {x[0]}
                   </button>
@@ -126,7 +126,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                   </div>
                   <div className="p-3.5">
                     <h3 className="pr-7">{n}</h3>
-                    <p className="mb-2 mt-0.5 text-[.86rem] text-sust">
+                    <p className="mb-2 mt-0.5 text-[.9rem] text-sust">
                       {k.sinf}-sinf, {yil}-yil nashri
                     </p>
                     {F.map(([s, mb]) => {
@@ -141,7 +141,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                             <Belgi n="yukla" className="size-[18px]" />
                             <span className="text-left leading-tight">
                               {p ? p + '-qism' : 'Yuklash'}
-                              <small className="block text-[.78rem] font-normal opacity-75">PDF, {mb} MB</small>
+                              <small className="block text-[.84rem] font-normal text-sust">PDF, {mb} MB</small>
                             </span>
                           </Fayl>
                           <Fayl

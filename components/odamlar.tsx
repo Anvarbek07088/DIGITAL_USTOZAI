@@ -31,7 +31,7 @@ const Bosh = ({ ism, katta, blok }: { ism: string; katta?: boolean; blok?: boole
   </span>
 );
 const BlokBelgi = () => (
-  <span className="whitespace-nowrap rounded-full bg-xatof px-2.5 py-0.5 text-[.82rem] font-semibold text-xato">Bloklangan</span>
+  <span className="whitespace-nowrap rounded-full bg-xatof px-2.5 py-0.5 text-[.88rem] font-semibold text-xato">Bloklangan</span>
 );
 function Royxat({ uid, xato }: X & { uid: string }) {
   const [R, sR] = useState<Odam[]>([]),
@@ -247,7 +247,7 @@ function Profil({ uid, men, xato }: X & { uid: string; men: string }) {
             ['Oxirgi faollik', sana(o.faol)],
           ].map(([a, v]) => (
             <div key={a} className="border-chiz px-5 py-3.5 max-sm:[&:nth-child(-n+2)]:border-b sm:border-r sm:last:border-r-0">
-              <dt className="text-[.9rem] text-sust">{a}</dt>
+              <dt className="text-[.94rem] text-sust">{a}</dt>
               <dd className="font-serif text-[1.25rem] font-semibold text-sar">{v}</dd>
             </div>
           ))}
@@ -265,7 +265,7 @@ function Profil({ uid, men, xato }: X & { uid: string; men: string }) {
           </section>
           <section className={QUTI + ' p-5'}>
             <h2 className="!text-[1.15rem]">Informatika 86+ testlari</h2>
-            <p className="mb-3 mt-1.5 text-[.93rem] text-sust">
+            <p className="mb-3 mt-1.5 text-[.95rem] text-sust">
               {r86 ? 'Bu foydalanuvchi uchun ochiq.' : 'Yopiq. Kodsiz ham shu yerdan ochib berasiz.'}
             </p>
             <Tugma
@@ -292,7 +292,7 @@ function Profil({ uid, men, xato }: X & { uid: string; men: string }) {
           </section>
           <section className={QUTI + ' p-5'}>
             <h2 className="!text-[1.15rem]">Ma’lumotni o‘chirish</h2>
-            <p className="mb-3 mt-1.5 text-[.93rem] text-sust">Natijalar va faoliyat tarixi butunlay o‘chadi. Hisobning o‘zi qoladi.</p>
+            <p className="mb-3 mt-1.5 text-[.95rem] text-sust">Natijalar va faoliyat tarixi butunlay o‘chadi. Hisobning o‘zi qoladi.</p>
             <Tugma
               kichik
               tur="xavf"

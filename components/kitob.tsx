@@ -15,7 +15,7 @@ type S = ReturnType<typeof useSayt>;
 function Narx({ b, s }: { b: Kitob; s: S }) {
   return (
     <>
-      {s.foiz > 0 && <s className="block whitespace-nowrap text-[.88rem] text-sust">{som(b.narx)}</s>}
+      {s.foiz > 0 && <s className="block whitespace-nowrap text-[.92rem] text-sust">{som(b.narx)}</s>}
       <b className="whitespace-nowrap text-[1.08rem] font-semibold text-sar">{som(s.yangiNarx(b.narx))}</b>
     </>
   );
@@ -56,11 +56,11 @@ function Qolip({ b, s, tur, fav, tanla }: { b: Kitob; s: S; tur: QolipT; fav: st
       </button>
       <div className="flex min-w-0 flex-1 flex-col">
         <h3 className={katta ? '!text-[1.05rem] leading-snug' : '!text-[.97rem] leading-snug'}>
-          <button type="button" onClick={() => tanla(b)} className="text-left hover:underline">
+          <button type="button" onClick={() => tanla(b)} className="py-0.5 text-left hover:underline max-sm:py-1.5">
             {nom}
           </button>
         </h3>
-        {katta && <p className="mt-1 line-clamp-2 text-[.9rem] text-sust">{izoh(b)}</p>}
+        {katta && <p className="mt-1 line-clamp-2 text-[.94rem] text-sust">{izoh(b)}</p>}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 leading-snug">
           <span>
             <Narx b={b} s={s} />
@@ -89,7 +89,7 @@ function Karta({ b, s, ixcham, fav, tanla }: { b: Kitob; s: S; ixcham?: boolean;
       </button>
       <div className="flex flex-1 flex-col pt-3">
         <h3 className={ixcham ? 'text-[.95rem]' : 'text-[1rem]'}>{b.nom}</h3>
-        {!ixcham && <p className="mt-1 line-clamp-2 text-[.88rem] text-sust max-sm:hidden">{izoh(b)}</p>}
+        {!ixcham && <p className="mt-1 line-clamp-2 text-[.92rem] text-sust max-sm:hidden">{izoh(b)}</p>}
         <div className="mt-auto pt-2 leading-snug">
           <Narx b={b} s={s} />
         </div>
@@ -168,7 +168,7 @@ export function BoshKitoblar() {
       <Royxat
         ixcham
         list={top(s, ['b12', 'b9', 'b10', 'b11', 'b1', 'b3'])}
-        className="grid-cols-2 gap-x-4 gap-y-6 min-[480px]:grid-cols-3 lg:grid-cols-6"
+        className="gap-x-4 gap-y-6 max-sm:-mx-4 max-sm:auto-cols-[38%] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-2 max-sm:pt-1 max-sm:[scrollbar-width:none] sm:grid-cols-3 lg:grid-cols-6"
       />
     </>
   );
@@ -193,24 +193,24 @@ const KAT = 'gap-4 md:grid-cols-2 lg:grid-cols-3',
 /** Muallifning asosiy kitobi sahifa boshida */
 function Asosiy({ b, s }: { b: Kitob; s: S }) {
   return (
-    <section className="grid items-center gap-x-10 gap-y-6 rounded-2xl bg-[#0b1538] p-6 text-[#c9d3ea] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
-      <div className="w-36 sm:w-auto">
+    <section className="grid items-center grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-2xl bg-tun p-4 sm:gap-x-10 sm:gap-y-6 text-[#dbe3f8] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
+      <div>
         <Muqova b={b} />
       </div>
       <div>
-        <h2 className="!text-[clamp(1.6rem,2.6vw,2.1rem)] text-white">{b.nom}</h2>
-        <p className="mt-2.5 max-w-[52ch] text-[1.05rem]">{b.tavsif}.</p>
-        <Havola href={YOL86} className="mt-4 inline-block font-semibold text-[#ffc857] underline underline-offset-4">
+        <h2 className="!text-[clamp(1.3rem,2.6vw,2.1rem)] text-white">{b.nom}</h2>
+        <p className="mt-1.5 max-w-[52ch] sm:mt-2.5 sm:text-[1.05rem]">{b.tavsif}.</p>
+        <Havola href={YOL86} className="mt-2 inline-block py-1 font-semibold text-[#ffc857] sm:mt-3 underline underline-offset-4">
           Kitobdagi testlarni onlayn yechish
         </Havola>
       </div>
-      <div className="sm:col-start-2 lg:col-start-auto lg:min-w-[210px]">
+      <div className="max-sm:col-span-2 sm:col-start-2 lg:col-start-auto lg:min-w-[210px]">
         <p className="leading-tight">
           {s.foiz > 0 && <s className="mr-3 whitespace-nowrap">{som(b.narx)}</s>}
           {s.foiz > 0 && <span className="whitespace-nowrap font-semibold text-[#ffc857]">{s.foiz}% arzon</span>}
           <b className="mt-1 block whitespace-nowrap font-serif text-[2rem] font-semibold text-white">{som(s.yangiNarx(b.narx))}</b>
         </p>
-        <div className="mt-4 flex flex-wrap gap-2.5 lg:grid">
+        <div className="mt-3 flex gap-2.5 max-sm:[&>*]:flex-1 sm:mt-4 lg:grid">
           <Tugma tur="sariq" onClick={() => qosh(b)}>
             Savatga
           </Tugma>
@@ -260,9 +260,9 @@ export function Dokon() {
               type="button"
               aria-pressed={x === t}
               onClick={() => st(x)}
-              className="group min-h-[44px] shrink-0 whitespace-nowrap rounded-full bg-och px-4 font-semibold text-sar transition-colors hover:bg-chiz aria-pressed:bg-sar aria-pressed:text-fon"
+              className="group min-h-[44px] shrink-0 whitespace-nowrap rounded-full bg-och px-4 font-semibold text-sar transition-colors hover:bg-chiz aria-pressed:bg-asos aria-pressed:text-white"
             >
-              {x} <span className="font-normal text-sust group-aria-pressed:text-fon/75">{n}</span>
+              {x} <span className="font-normal text-sust group-aria-pressed:text-white">{n}</span>
             </button>
           ))}
         </div>

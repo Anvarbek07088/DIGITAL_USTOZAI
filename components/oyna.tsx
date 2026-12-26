@@ -55,7 +55,7 @@ export function Oyna({
       onClick={(e) => {
         if (e.target === r.current) yop();
       }}
-      className={`max-h-[92vh] overflow-auto rounded-2xl bg-fon p-0 ${className}`}
+      className={`max-h-[92vh] overflow-auto rounded-2xl bg-fon p-0 shadow-2xl dark:bg-karta dark:ring-1 dark:ring-chiq ${className}`}
     >
       {ochiq && <div className="relative p-6 sm:p-7">{children}</div>}
     </dialog>
@@ -107,7 +107,7 @@ export function Xabarlar() {
       <BlokOyna />
       <div
         role="status"
-        className={`pointer-events-none fixed bottom-20 left-1/2 z-[99] w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-sar px-5 py-3 font-semibold text-fon transition-all sm:bottom-7 ${x ? 'opacity-100' : 'translate-y-4 opacity-0'}`}
+        className={`pointer-events-none fixed left-1/2 top-[84px] z-[99] w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-sar px-5 py-3 font-semibold text-fon transition-all shadow-lg sm:bottom-7 sm:top-auto ${x ? 'opacity-100' : '-translate-y-4 opacity-0 sm:translate-y-4'}`}
       >
         {x}
       </div>

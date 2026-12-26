@@ -10,13 +10,13 @@ const QOIDA: [RegExp, string][] = [
 ];
 const RANG: Record<string, string> = {
   mat: '#2F5FD0',
-  inf: '#16794F',
+  inf: '#0F6B43',
   fan: '#7A4FB0',
-  til: '#C8452E',
+  til: '#B23A24',
   tarix: '#8A5A1E',
-  yer: '#16798A',
-  sanat: '#B23A78',
-  hayot: '#4E8A2E',
+  yer: '#126978',
+  sanat: '#A53069',
+  hayot: '#3D7222',
   ish: '#59627A',
 };
 export const fanBelgi = (nom: string) => QOIDA.find((q) => q[0].test(nom))?.[1] ?? 'ish';

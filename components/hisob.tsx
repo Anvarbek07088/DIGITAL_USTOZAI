@@ -44,7 +44,7 @@ function Parol({ q, s, yangi, nom = 'Parol' }: { q: string; s: (x: string) => vo
           <Belgi n="koz" />
         </button>
       </div>
-      {yangi && <p className="mt-1.5 text-[.9rem] text-sust">Kamida 8 ta belgi. Gmail parolingizni emas, yangi parol o‘ylab toping.</p>}
+      {yangi && <p className="mt-1.5 text-[.94rem] text-sust">Kamida 8 ta belgi. Gmail parolingizni emas, yangi parol o‘ylab toping.</p>}
     </div>
   );
 }
@@ -98,7 +98,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
         }
       </p>
       {!ULANGAN && (
-        <p className="mt-4 rounded-lg bg-[#fff1d2] px-3.5 py-2.5 text-[#4a3204]">
+        <p className="mt-4 rounded-lg bg-[#fff1d2] px-3.5 py-2.5 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]">
           Hisoblar tez orada ishga tushadi. Hozircha saytdan kirmasdan foydalanavering.
         </p>
       )}
@@ -175,7 +175,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
         </p>
       )}
       {tur === 'royxat' && (
-        <p className="mt-3 text-[.9rem] text-sust">
+        <p className="mt-3 text-[.94rem] text-sust">
           Hisob ochish orqali{' '}
           <Havola href="/maxfiylik" className="underline">
             maxfiylik qoidalariga
@@ -188,14 +188,14 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
 }
 function Grafik({ a }: { a: number[] }) {
   const W = 640,
-    x = (i: number) => (a.length < 2 ? W / 2 : 46 + (i * (W - 66)) / (a.length - 1)),
+    x = (i: number) => (a.length < 2 ? W / 2 : 72 + (i * (W - 92)) / (a.length - 1)),
     y = (v: number) => 190 - v * 1.7;
   return (
     <svg viewBox={`0 0 ${W} 210`} role="img" aria-label={`Test natijalari: ${a.join(', ')} foiz`} className="w-full">
       {[0, 50, 100].map((v) => (
         <g key={v}>
-          <path d={`M46 ${y(v)}H${W - 10}`} className="stroke-chiz" />
-          <text x="0" y={y(v) + 5} fontSize="14" className="fill-sust">
+          <path d={`M72 ${y(v)}H${W - 10}`} className="stroke-chiz" />
+          <text x="0" y={y(v) + 5} fontSize="14" className="fill-sust font-medium max-sm:[font-size:26px]">
             {v}%
           </text>
         </g>
@@ -252,7 +252,7 @@ export function Kabinet() {
       />
       <Bolim>
         {h.holat === 'mehmon' && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#c3c8d2] sm:px-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#dbe3f8] sm:px-6">
             <p className="max-w-[56ch]">
               <b className="text-white">Natijalaringiz hozir faqat shu qurilmada.</b> Hisob ochsangiz, ular yo‘qolmaydi va boshqa qurilmada
               ham ko‘rinadi.
@@ -268,7 +268,7 @@ export function Kabinet() {
           </div>
         )}
         {kirgan && !h.tasdiq && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#fff1d2] px-5 py-4 text-[#4a3204]">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#fff1d2] px-5 py-4 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]">
             <p className="max-w-[60ch]">
               {h.email} manziliga tasdiqlash xati yuborildi. Havolani bosing: parolni unutsangiz, hisobni shu Gmail orqali tiklaysiz.
             </p>

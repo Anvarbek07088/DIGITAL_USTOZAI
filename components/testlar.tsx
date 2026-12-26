@@ -49,13 +49,13 @@ export function BepulTest({ soni }: { soni: number }) {
     o = H[H.length - 1],
     davom = mijoz && kirgan && !!T?.o?.length;
   return (
-    <section className="flex flex-col rounded-2xl bg-karta p-6 shadow-[0_18px_44px_-30px_rgb(25_27_33/.5)] sm:p-7">
+    <section className="flex flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-30px_rgb(25_27_33/.5)] sm:p-7">
       <h2 className="!text-[1.7rem]">Bepul test</h2>
       <p className="mt-3">
-        {soni} ta savol bitta testda. Vaqt cheklanmagan, javob va izoh darhol chiqadi. Istagan payt yakunlaysiz, natija yechgan
+        {soni} ta savol, {MAVZULAR.length} ta mavzu, hammasi bitta testda. Vaqt cheklanmagan, javob va izoh darhol chiqadi. Istagan payt yakunlaysiz, natija yechgan
         savollaringizdan hisoblanadi.
       </p>
-      <ul className="belgili mt-3 grid gap-x-6 sm:grid-cols-2">
+      <ul className="belgili mt-3 grid grid-cols-2 gap-x-6 max-sm:hidden">
         {MAVZULAR.map((m) => (
           <li key={m.id}>{m.nom}</li>
         ))}
@@ -113,7 +113,7 @@ export function KunSavoli() {
   };
   return (
     <div className="flex min-h-[372px] flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-26px_rgb(25_27_33/.55)] sm:p-6">
-      <div className="flex justify-between gap-3 text-[.93rem]">
+      <div className="flex justify-between gap-3 text-[.95rem]">
         <b className="font-semibold text-moviy">Kun savoli</b>
         <span className="text-sust">{ketma ? `${ketma} kun ketma-ket` : 'Har kuni yangi savol'}</span>
       </div>
@@ -192,14 +192,14 @@ function KodJadval({ kod, jad, className = '' }: { kod?: string; jad?: string[][
     <>
       {kod && (
         <pre
-          className={`overflow-x-auto rounded-lg bg-[#0b1538] px-4 py-3 font-mono text-[.92rem] leading-relaxed text-[#e6edf6] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
+          className={`overflow-x-auto rounded-lg bg-tun px-4 py-3 font-mono text-[.95rem] leading-relaxed text-[#e6edf6] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
         >
           {kod}
         </pre>
       )}
       {jad && (
         <div className={`overflow-x-auto ${className}`}>
-          <table className="border-collapse text-[.93rem]">
+          <table className="border-collapse text-[.95rem]">
             <tbody>
               {jad.map((r, i) => (
                 <tr key={i}>
@@ -369,7 +369,7 @@ function Yechish({ T }: { T: Test }) {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[.9rem] text-sust pointer-coarse:hidden">
+            <p className="mt-3 text-[.94rem] text-sust pointer-coarse:hidden">
               Klaviatura: A, B, C, D javob tanlaydi, o‘q tugmalari savolni almashtiradi.
             </p>
           </aside>

@@ -31,7 +31,7 @@ export function FanMuqova({ sinf, fan }: { sinf: number; fan: string }) {
     >
       <span className="absolute left-[10%] top-[6%] font-serif text-[1.35rem] font-semibold leading-none text-white">
         {sinf}
-        <small className="ml-1 font-sans text-[.55rem] font-normal opacity-85">sinf</small>
+        <small className="ml-1 font-sans text-[.68rem] font-medium">sinf</small>
       </span>
       <img
         src={`/muqova/fan-${fanBelgi(fan)}.svg`}

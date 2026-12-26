@@ -80,7 +80,7 @@ function Forma() {
               type="button"
               aria-pressed={K.includes(i)}
               onClick={() => sk(K.includes(i) ? K.filter((x) => x !== i) : [...K, i])}
-              className="h-12 min-w-14 rounded-lg border-[1.5px] border-chiz font-semibold aria-pressed:border-sar aria-pressed:bg-sar aria-pressed:text-fon"
+              className="h-12 min-w-14 rounded-lg border-[1.5px] border-chiz font-semibold aria-pressed:border-asos aria-pressed:bg-asos aria-pressed:text-white"
             >
               {HAFTA[i]}
             </button>
@@ -123,7 +123,7 @@ function Jadval({ R }: { R: Reja }) {
                   />
                   <span>
                     <b className={R.ok[i] ? 'font-medium text-sust' : 'text-sar'}>{x.t ? 'To‘liq sinov, 30 savol' : mavzuNom(x.c!)}</b>
-                    <small className="block text-[.92rem] text-sust">
+                    <small className="block text-[.95rem] text-sust">
                       {HAFTA[kunOl(x.d).getDay()]}, {kunYoz(x.d)}
                       {!R.ok[i] && x.d < bg ? ', kechikdi' : ''}
                     </small>

@@ -99,7 +99,7 @@ export function Kodlar({ xato }: { xato: (e: unknown) => void }) {
               type="button"
               aria-pressed={f === k}
               onClick={() => sf(k)}
-              className="min-h-10 rounded-full bg-karta px-4 font-medium aria-pressed:bg-sar aria-pressed:text-fon"
+              className="min-h-10 rounded-full bg-karta px-4 font-medium aria-pressed:bg-asos aria-pressed:text-white"
             >
               {m}
             </button>
@@ -121,12 +121,12 @@ export function Kodlar({ xato }: { xato: (e: unknown) => void }) {
               <p className="flex flex-wrap items-center gap-x-3">
                 <b className="select-all font-semibold tracking-wide text-sar">{k.kod}</b>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 text-[.82rem] font-semibold ${k.uid ? (k.faol ? 'bg-yal text-yashil' : 'bg-xatof text-xato') : 'bg-och text-sust'}`}
+                  className={`rounded-full px-2.5 py-0.5 text-[.88rem] font-semibold ${k.uid ? (k.faol ? 'bg-yal text-yashil' : 'bg-xatof text-xato') : 'bg-och text-sust'}`}
                 >
                   {k.uid ? (k.faol ? 'Ishlatilgan' : 'Bekor qilingan') : 'Ishlatilmagan'}
                 </span>
               </p>
-              <p className="text-[.93rem] text-sust [overflow-wrap:anywhere]">
+              <p className="text-[.95rem] text-sust [overflow-wrap:anywhere]">
                 {k.izoh || 'Izohsiz'}, {sana(k.vaqt)}
                 {k.uid && (
                   <>
@@ -246,8 +246,8 @@ function Yuklash({ soni, xato, tugadi, ichki }: { soni: number; xato: (e: unknow
     sh('');
   };
   return (
-    <section className={ichki ? '' : 'mb-5 rounded-xl bg-[#fff1d2] p-5 text-[#4a3204]'}>
-      {!ichki && <h2 className="!text-[1.2rem] !text-[#4a3204]">Savollar bazasi hali yuklanmagan</h2>}
+    <section className={ichki ? '' : 'mb-5 rounded-xl bg-[#fff1d2] p-5 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]'}>
+      {!ichki && <h2 className="!text-[1.2rem] !text-[#4a3204] dark:!text-[#ffe9bd]">Savollar bazasi hali yuklanmagan</h2>}
       <p className="mb-3.5 mt-1 max-w-[70ch]">
         {ichki
           ? 'Yangi fayl tanlasangiz, serverdagi savollar almashtiriladi.'

@@ -25,7 +25,7 @@ export function Tashqi({ href, className, children, amal }: { href: string; clas
 }
 export function Bosh({ nom, matn }: { nom: ReactNode; matn?: ReactNode }) {
   return (
-    <div className="bg-och py-9 sm:py-11">
+    <div className="bg-och py-6 sm:py-11">
       <div className="ich">
         <h1>{nom}</h1>
         {matn && <p className="mt-2.5 max-w-[62ch] text-[1.06rem] text-sust">{matn}</p>}
@@ -35,7 +35,7 @@ export function Bosh({ nom, matn }: { nom: ReactNode; matn?: ReactNode }) {
 }
 export function Bolim({ children, och, className = '', id }: { children: ReactNode; och?: boolean; className?: string; id?: string }) {
   return (
-    <section id={id} className={`py-9 sm:py-12 ${och ? 'bg-och' : ''} ${className}`}>
+    <section id={id} className={`py-7 sm:py-12 ${och ? 'bg-och' : ''} ${className}`}>
       <div className="ich">{children}</div>
     </section>
   );
@@ -45,7 +45,7 @@ export function Sarlavha({ children, href, h }: { children: ReactNode; href?: st
     <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
       <h2>{children}</h2>
       {href && (
-        <Havola href={href} className="font-semibold text-yashil underline underline-offset-[.2em]">
+        <Havola href={href} className="py-1 font-semibold text-yashil underline underline-offset-[.2em]">
           {h}
         </Havola>
       )}
