@@ -41,7 +41,7 @@ export default function Sahifa() {
             <h1 className="!text-[clamp(2.1rem,4.4vw,3.3rem)]">Bugun nimani o‘rganamiz?</h1>
             <p className="mt-3.5 max-w-[30em] text-[1.1rem] text-matn">
               Informatika attestatsiyasi va IC3 GS6 ga tayyorgarlik, <span className="whitespace-nowrap">5–11-sinf</span> darsliklari va
-              dars uchun asboblar.
+              masalalar yechimi.
             </p>
             <QidiruvMaydon />
             <div className="mt-3 flex flex-wrap gap-2">

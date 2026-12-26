@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/',
     '/attestatsiya',
     '/ic3-gs6',
+    '/ic3-gs6/lugat',
     '/darsliklar',
     ...SINFLAR.map((g) => `/darsliklar/${g}-sinf`),
     '/darsliklar/informatika',

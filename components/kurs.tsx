@@ -224,7 +224,11 @@ export function Levellar() {
         ))}
       </div>
       <p className="mt-5">
-        Qaysi level mosligini bilmayapsizmi? <Tashqi href="https://t.me/IC3_masterUz">IC3 bo‘yicha adminga yozing</Tashqi>, yordam beradi.
+        Qaysi level mosligini bilmayapsizmi? <Tashqi href="https://t.me/IC3_masterUz">IC3 bo‘yicha adminga yozing</Tashqi>, yordam beradi. Atamalar tushunarsiz bo‘lsa,{' '}
+        <Havola href="/ic3-gs6/lugat" className="text-yashil underline underline-offset-[.2em]">
+          IC3 lug‘ati
+        </Havola>{' '}
+        bor.
       </p>
     </>
   );

@@ -16,7 +16,7 @@ export default function Sahifa() {
             q={[
               [
                 'Hisob ochmasam, nima saqlanadi?',
-                'Kun savoliga javobingiz, reja, sevimlilar va asboblarga yozgan ismlaringiz faqat o‘z brauzeringizda turadi. Biz ularni ko‘rmaymiz.',
+                'Kun savoliga javobingiz, reja va sevimlilar faqat o‘z brauzeringizda turadi. Biz ularni ko‘rmaymiz.',
               ],
               [
                 'Hisob ochsam, nima saqlanadi?',
@@ -28,7 +28,7 @@ export default function Sahifa() {
               ],
               [
                 'Ma’lumotlarimni kim ko‘radi?',
-                'Siz va sayt administratori. Administrator ismingiz, Gmail manzilingiz, umumiy natijangiz va faoliyat tarixingizni ko‘radi. Ustoz asboblariga yozgan ismlaringiz tarixga kirmaydi. Ma’lumotlar sotilmaydi. Ular Google Firebase serverlarida, O‘zbekistondan tashqarida saqlanadi.',
+                'Siz va sayt administratori. Administrator ismingiz, Gmail manzilingiz, umumiy natijangiz va faoliyat tarixingizni ko‘radi. Ma’lumotlar sotilmaydi. Ular Google Firebase serverlarida, O‘zbekistondan tashqarida saqlanadi.',
               ],
               [
                 'Hammasini qanday o‘chiraman?',

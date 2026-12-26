@@ -205,7 +205,8 @@ function Pastki() {
           {u('Manbalar', [
             ['/darsliklar', 'Darsliklar'],
             ['/kitoblar', 'Kitoblar'],
-            ['/asboblar', 'Asboblar'],
+            ['/asboblar', 'Masala yechish'],
+            ['/ic3-gs6/lugat', 'IC3 lug‘ati'],
           ])}
           {u('Aloqa', [
             [KANAL, 'Asosiy Telegram kanal'],

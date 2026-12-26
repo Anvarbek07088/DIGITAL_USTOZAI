@@ -1,7 +1,7 @@
 export const FAQ: [string, string][] = [
   [
     'Ro‘yxatdan o‘tish shartmi?',
-    'Test yechish, darslik yuklash va kitob buyurtma qilish uchun ha. Hisob bepul, Gmail va parol yetarli. Sahifalarni ko‘rish va ustoz asboblaridan foydalanish uchun ro‘yxatdan o‘tish shart emas.',
+    'Test yechish, darslik yuklash va kitob buyurtma qilish uchun ha. Hisob bepul, Gmail va parol yetarli. Sahifalarni ko‘rish va masala yechuvchidan foydalanish uchun ro‘yxatdan o‘tish shart emas.',
   ],
   ['Kitoblar qaysi formatda?', 'Aksariyati PDF. Format har bir kitob yonida yozilgan, yozilmaganlarini admindan so‘rang.'],
   [

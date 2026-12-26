@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { yoz } from '@/lib/faoliyat';
 import { HAMMA } from '@/lib/menyu';
+import { MASALALAR } from '@/lib/masalalar';
 import { MAVZULAR } from '@/lib/mavzular';
 import { useSayt } from '@/lib/sayt';
 import type { Fan } from '@/lib/tur';
@@ -70,8 +71,9 @@ function Ichi() {
       if (m) {
         for (const g in m.d)
           m.d[g].forEach((f) => a.push([`${g}-sinf ${f[0]}`, 'darslik', `/darsliklar/${g}-sinf?fan=${encodeURIComponent(f[0])}`]));
-        m.l.forEach((x) => a.push([x[0], x[2], '/asboblar?atama=' + encodeURIComponent(x[0]) + '#lugat']));
+        m.l.forEach((x) => a.push([x[0], x[2], '/ic3-gs6/lugat?atama=' + encodeURIComponent(x[0])]));
       }
+      MASALALAR.forEach((x) => a.push([x.nom, 'masala yechish', '/asboblar#' + x.id]));
       MAVZULAR.forEach((x) => a.push([x.nom, 'test', '/testlar/' + x.slug]));
     }
     return a.filter((x) => w.every((y) => past(x[0] + ' ' + x[1]).includes(y))).slice(0, 30);
