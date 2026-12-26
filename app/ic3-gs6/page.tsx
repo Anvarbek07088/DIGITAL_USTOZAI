@@ -17,7 +17,7 @@ export default function Sahifa() {
       </Bolim>
       <Bolim och>
         <h2 className="mb-5">IC3 GS6 kitoblari</h2>
-        <TurKitoblar tur="IC3 GS6" />
+        <TurKitoblar tur="IC3 GS6" qolip className="gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
       </Bolim>
     </>
   );

@@ -156,6 +156,28 @@ const LEVEL = [
   ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#2449b8'],
   ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#7a3fa8'],
 ] as const;
+/** Bayroqlar rasm qilib chizilgan: Windows bayroq emojilarini ko'rsatmaydi */
+function Bayroq({ t }: { t: 'EN' | 'RU' }) {
+  return (
+    <svg viewBox="0 0 60 40" aria-hidden className="h-[26px] w-[39px] shrink-0 rounded-[4px] ring-1 ring-black/15">
+      {t === 'EN' ? (
+        <>
+          <path fill="#012169" d="M0 0h60v40H0z" />
+          <path stroke="#fff" strokeWidth="8" d="M0 0l60 40M60 0L0 40" />
+          <path stroke="#c8102e" strokeWidth="3" d="M0 0l60 40M60 0L0 40" />
+          <path stroke="#fff" strokeWidth="13" d="M30 0v40M0 20h60" />
+          <path stroke="#c8102e" strokeWidth="8" d="M30 0v40M0 20h60" />
+        </>
+      ) : (
+        <>
+          <path fill="#fff" d="M0 0h60v14H0z" />
+          <path fill="#0039a6" d="M0 13.300h60v13.400H0z" />
+          <path fill="#d52b1e" d="M0 26.700h60V40H0z" />
+        </>
+      )}
+    </svg>
+  );
+}
 export function Levellar() {
   return (
     <>
@@ -186,9 +208,7 @@ export function Levellar() {
                     amal={`IC3 GS6 Level ${i + 1} guruhiga o‘tdi (${m.toLowerCase()})`}
                     className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-[#1d86c9] hover:bg-[#e8f4fc] dark:hover:bg-[#1b3346]"
                   >
-                    <span className="grid h-8 w-10 shrink-0 place-items-center rounded-md text-[.9rem] text-white" style={{ background: rang }}>
-                      {t}
-                    </span>
+                    <Bayroq t={t} />
                     <span className="flex-1">{m}</span>
                     <span className="flex items-center gap-1.5 text-[#0f6ea8] dark:text-[#7cc4ef]">
                       <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">

@@ -20,6 +20,32 @@ function Narx({ b, s }: { b: Kitob; s: S }) {
   );
 }
 const izoh = (b: Kitob) => `${b.tavsif}${b.format ? `. ${b.format}${b.bet && !/bet/.test(b.tavsif) ? `, ${b.bet} bet` : ''}` : ''}`;
+/** Ixcham qolip: chapda kichik muqova, o'ngda nomi, narxi va tugma. Hammasi bir xil o'lchamda */
+function Qolip({ b, s, tanla }: { b: Kitob; s: S; tanla: (b: Kitob) => void }) {
+  const nom = b.nom.replace(/^IC3 GS6 /, '').replace(' — ', ', ');
+  return (
+    <article className="flex gap-3.5 rounded-xl border-[1.5px] border-chiz bg-karta p-3">
+      <button type="button" onClick={() => tanla(b)} aria-label={`${b.nom} haqida`} className="w-[84px] shrink-0 self-start">
+        <Muqova b={b} />
+      </button>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <h3 className="!text-[.97rem] leading-snug">
+          <button type="button" onClick={() => tanla(b)} className="text-left hover:underline">
+            {nom}
+          </button>
+        </h3>
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 leading-snug">
+          <span>
+            <Narx b={b} s={s} />
+          </span>
+          <Tugma kichik onClick={() => qosh(b)} aria-label={`${b.nom}: savatga`}>
+            Savatga
+          </Tugma>
+        </div>
+      </div>
+    </article>
+  );
+}
 function Karta({ b, s, ixcham, fav, tanla }: { b: Kitob; s: S; ixcham?: boolean; fav: string[]; tanla: (b: Kitob) => void }) {
   const on = fav.includes(b.id);
   return (
@@ -62,16 +88,16 @@ function Karta({ b, s, ixcham, fav, tanla }: { b: Kitob; s: S; ixcham?: boolean;
     </article>
   );
 }
-export function Royxat({ list, ixcham, className }: { list: Kitob[]; ixcham?: boolean; className: string }) {
+export function Royxat({ list, ixcham, qolip, className }: { list: Kitob[]; ixcham?: boolean; qolip?: boolean; className: string }) {
   const s = useSayt(),
     fav = useOmbor<string[]>('fav', BOSH),
     [b, sb] = useState<Kitob | null>(null);
   return (
     <>
       <div className={`grid ${className}`}>
-        {list.map((x) => (
-          <Karta key={x.id} b={x} s={s} ixcham={ixcham} fav={fav} tanla={sb} />
-        ))}
+        {list.map((x) =>
+          qolip ? <Qolip key={x.id} b={x} s={s} tanla={sb} /> : <Karta key={x.id} b={x} s={s} ixcham={ixcham} fav={fav} tanla={sb} />,
+        )}
       </div>
       <Oyna ochiq={!!b} yop={() => sb(null)} className="w-[min(740px,calc(100%-32px))]">
         {b && (
@@ -131,14 +157,16 @@ export function BoshKitoblar() {
 export function TurKitoblar({
   tur,
   ids,
+  qolip,
   className = 'grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-4',
 }: {
   tur?: string;
   ids?: string[];
+  qolip?: boolean;
   className?: string;
 }) {
   const s = useSayt();
-  return <Royxat list={ids ? top(s, ids) : s.kitoblar.filter((b) => b.tur === tur)} className={className} />;
+  return <Royxat list={ids ? top(s, ids) : s.kitoblar.filter((b) => b.tur === tur)} qolip={qolip} className={className} />;
 }
 export function Dokon() {
   const s = useSayt(),
