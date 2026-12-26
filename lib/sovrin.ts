@@ -14,6 +14,7 @@ export const SOVGALAR: { belgi: string; soni: number; nom: string }[] = [
   { belgi: '🤓', soni: 5, nom: '“Informatika 86+” elektron kitobi' },
   { belgi: '📕', soni: 5, nom: '“Level UP” kitobi' },
   { belgi: '🔣', soni: 5, nom: 'IC3 GS6 kurslari uchun 200 000 so‘mlik vaucher' },
+  { belgi: '🎟️', soni: 5, nom: 'IC3 GS6 kurslari uchun 100 000 so‘mlik vaucher' },
   { belgi: '🤩', soni: 10, nom: 'IC3 GS6 nazariy kitobi (bitta level)' },
 ];
 export const JAMI = SOVGALAR.reduce((a, x) => a + x.soni, 0);
