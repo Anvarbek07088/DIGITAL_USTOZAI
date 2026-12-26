@@ -1,6 +1,7 @@
+import baza from '@/data/savollar.json';
 import { AttTugma, Variantlar } from '@/components/kurs';
 import { TurKitoblar } from '@/components/kitob';
-import { Mavzular } from '@/components/testlar';
+import { TestKartalar } from '@/components/testlar';
 import { Bolim, HTugma, Sarlavha, Savollar } from '@/components/ui';
 import { FAQ } from '@/lib/matnlar';
 import { DU, meta, Yol } from '@/lib/meta';
@@ -55,10 +56,10 @@ export default function Sahifa() {
         <Variantlar />
       </Bolim>
       <Bolim och>
-        <Sarlavha href="/testlar" h="Barcha testlar">
+        <Sarlavha>
           Avval bilimingizni sinab ko‘ring
         </Sarlavha>
-        <Mavzular />
+        <TestKartalar soni={baza.length} />
       </Bolim>
       <Bolim>
         <Sarlavha href="/kitoblar" h="Hamma kitoblar">

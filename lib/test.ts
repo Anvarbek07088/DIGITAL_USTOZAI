@@ -15,6 +15,8 @@ export type TestSoz = {
   c?: number;
   l?: number;
   mashq?: boolean;
+  /** bazadagi barcha savollar */
+  hamma?: boolean;
   nm: string;
   rj?: number;
   qs?: Savol[];
@@ -49,6 +51,7 @@ export const useYakun = () =>
   );
 export async function testTuz(o: TestSoz): Promise<boolean> {
   if (o.tayyor) return yarat(o, o.tayyor);
+  if (o.hamma) return yarat(o, aralash(await savollar()).map(savolQil));
   const mos = (r: Savol) => (!o.c || r[0] === o.c) && (!o.l || r[1] === o.l);
   const { GEN } = await import('./generator');
   const g = o.qs
@@ -79,7 +82,7 @@ export function useTestBoshla() {
       } catch {
         return xabar('Savollar yuklanmadi. Internetni tekshirib, qayta bosing.');
       }
-      yoz(`${o.mashq ? 'Mashqni' : 'Testni'} boshladi: ${o.nm}, ${o.n} ta savol`);
+      yoz(`${o.mashq ? 'Mashqni' : 'Testni'} boshladi: ${o.nm}, ${ol<Test | null>('test', null)?.o.length ?? o.n} ta savol`);
       r.push('/testlar');
       scrollTo(0, 0);
     },
@@ -95,7 +98,10 @@ export function useXatolar() {
     void b({ n: Math.min(20, L.length), sek: 0, mashq: true, nm: 'Xatolar ustida ishlash', qs: L });
   };
 }
-export function testYakunla(T: Test) {
+export function testYakunla(T0: Test) {
+  // Mashqda faqat yechilgan savollar hisobga olinadi
+  const bor = T0.o.map((_, i) => i).filter((i) => T0.a[i] != null),
+    T: Test = T0.p && bor.length ? { ...T0, o: bor.map((i) => T0.o[i]), a: bor.map((i) => T0.a[i]) } : T0;
   const by: Mavzu = {},
     w: Yakun['w'] = [];
   let ok = 0,

@@ -27,12 +27,8 @@ export default async function Sahifa({ params }: P) {
       />
       <Bosh nom={`${m.nom}: onlayn test`} matn={m.tavsif} />
       <Bolim>
-        <div className="flex flex-wrap gap-2.5">
-          <BoshlaTugma soz={{ n: 10, sek: 600, c: m.id, nm: m.nom }}>10 ta savollik test</BoshlaTugma>
-          <BoshlaTugma tur="chiziq" soz={{ n: 10, sek: 0, c: m.id, mashq: true, nm: m.nom }}>
-            Vaqtsiz mashq
-          </BoshlaTugma>
-        </div>
+        <BoshlaTugma>Bepul testni boshlash</BoshlaTugma>
+        <p className="mt-2.5 text-sust">Bu mavzu savollari umumiy bepul testda: jami {baza.length} ta savol, izohi bilan.</p>
       </Bolim>
       <Bolim className="!pt-0">
         <div className="grid gap-x-14 gap-y-4 md:grid-cols-[2fr_3fr]">

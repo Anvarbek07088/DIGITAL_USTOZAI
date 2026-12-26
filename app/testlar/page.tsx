@@ -1,6 +1,5 @@
 import baza from '@/data/savollar.json';
 import { TestSahifa } from '@/components/testlar';
-import { GEN } from '@/lib/generator';
 import { DU, meta, Yol } from '@/lib/meta';
 export const metadata = meta(
   '/testlar',
@@ -11,7 +10,7 @@ export default function Sahifa() {
   return (
     <>
       <Yol y={[['Testlar', '/testlar']]} />
-      <TestSahifa soni={baza.length} tur={GEN.length} />
+      <TestSahifa soni={baza.length} />
     </>
   );
 }

@@ -1,10 +1,11 @@
+import baza from '@/data/savollar.json';
 import { Manzara, Tabrik } from '@/components/fest';
 import { HisobTaklif } from '@/components/hisob';
 import { BoshKitoblar } from '@/components/kitob';
 import { Elonlar, Fikrlar, KursBlok } from '@/components/kurs';
 import { QidiruvMaydon } from '@/components/qidiruv';
 import { RejaTaklif } from '@/components/reja';
-import { KunSavoli, Mavzular } from '@/components/testlar';
+import { KunSavoli, TestKartalar } from '@/components/testlar';
 import { Bolim, Havola, Sarlavha, Savollar } from '@/components/ui';
 import { DARSLIK, PDF_SONI, SINFLAR } from '@/lib/fanlar';
 import { LD, meta, ORG } from '@/lib/meta';
@@ -64,10 +65,10 @@ export default function Sahifa() {
       </section>
       <Tabrik />
       <Bolim>
-        <Sarlavha href="/testlar" h="Barcha testlar">
+        <Sarlavha>
           Bilimingizni sinang
         </Sarlavha>
-        <Mavzular />
+        <TestKartalar soni={baza.length} />
       </Bolim>
       <Bolim className="!pt-0">
         <KursBlok />

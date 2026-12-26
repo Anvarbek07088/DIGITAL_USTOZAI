@@ -334,7 +334,7 @@ export function Kabinet() {
             <Foizlar q={foizQ(K)} />
           </div>
         ) : (
-          <BoshlaTugma soz={{ n: 10, sek: 600, nm: 'Tezkor test' }}>10 ta savol yechish</BoshlaTugma>
+          <BoshlaTugma>Bepul testni boshlash</BoshlaTugma>
         )}
       </Bolim>
       {H.length > 0 && (
