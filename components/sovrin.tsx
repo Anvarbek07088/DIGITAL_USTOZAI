@@ -1,0 +1,200 @@
+'use client';
+// Bosh sahifadagi sovg'a o'yini kartasi
+import { useEffect, useRef, useState } from 'react';
+import { useHisob } from '@/lib/hisob';
+import { useMijoz } from '@/lib/ombor';
+import { useSayt } from '@/lib/sayt';
+import { JAMI, raqamOl, SOVGALAR, TUGASH, useNatija, useRaqam, VAQT } from '@/lib/sovrin';
+import { bugun, tgXabar } from '@/lib/yordam';
+import { xabar } from './oyna';
+import { kirishKerak, useKirgan } from './talab';
+import { KunSavoli } from './testlar';
+import { HTugma, Tashqi, tugma } from './ui';
+export function BoshKarta() {
+  const mijoz = useMijoz();
+  return mijoz && Date.now() > TUGASH ? <KunSavoli /> : <Sovrin />;
+}
+const qachon = () => {
+  const f = Math.floor((VAQT + 5 * 36e5) / 864e5) - bugun();
+  return f === 1 ? 'ertaga' : f === 0 ? 'bugun' : '27-dekabr kuni';
+};
+/** Aylanayotgan raqam: to'xtaganda chapdan o'ngga bittalab qotadi */
+export function Aylanma({ n, aylan, katta }: { n: string; aylan: boolean; katta?: boolean }) {
+  const [x, sx] = useState('0000'),
+    [qot, sq] = useState(4),
+    edi = useRef(false);
+  useEffect(() => {
+    if (aylan) edi.current = true;
+    // Tayyor raqam aylanmasdan chiqadi, animatsiya faqat yangi tanlanganda
+    if (!edi.current || (!aylan && !n)) return;
+    if (!aylan) edi.current = false;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    let q = 0;
+    const t0 = Date.now(),
+      t = setInterval(() => {
+        q = aylan ? 0 : Math.min(4, Math.floor((Date.now() - t0) / 260));
+        sq(q);
+        sx(Array.from({ length: 4 }, () => Math.floor(Math.random() * 10)).join(''));
+        if (q === 4) clearInterval(t);
+      }, 60);
+    return () => {
+      clearInterval(t);
+      sq(4);
+    };
+  }, [aylan, n]);
+  return (
+    <span aria-label={aylan || !n ? undefined : n} className={`inline-flex ${katta ? 'gap-2 sm:gap-4' : 'gap-1.5'}`}>
+      {[0, 1, 2, 3].map((i) => (
+        <b
+          key={i}
+          aria-hidden
+          className={`grid place-items-center rounded-lg bg-white font-serif font-semibold tabular-nums text-[#a81b15] ${katta ? 'h-[clamp(84px,17vw,190px)] w-[clamp(62px,13vw,146px)] text-[clamp(3.4rem,11vw,8rem)]' : 'h-[58px] w-[46px] text-[2.2rem]'}`}
+        >
+          {!aylan && !n ? '?' : !aylan && i < qot ? n[i] : x[i]}
+        </b>
+      ))}
+    </span>
+  );
+}
+function Sovrin() {
+  const h = useHisob(),
+    mijoz = useMijoz(),
+    kirgan = useKirgan(),
+    r = useRaqam(),
+    N = useNatija(),
+    { admin } = useSayt(),
+    [, yan] = useState(0),
+    [b, sb] = useState(false);
+  useEffect(() => {
+    const t = setInterval(() => yan((x) => x + 1), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const l = mijoz ? Math.max(0, Math.ceil((VAQT - Date.now()) / 1000)) : 1,
+    kutish = l > 0,
+    g = kutish ? [] : N.g,
+    yutuq = r ? g.find((x) => x[1] === r) : undefined;
+  const olish = async () => {
+    if (!kirishKerak('sovga') || !h.uid) return;
+    sb(true);
+    try {
+      const [n] = await Promise.all([raqamOl(h.uid, h.ism ?? '', h.email ?? ''), new Promise((o) => setTimeout(o, 900))]);
+      xabar(`Raqamingiz: ${n}. Hisobingizga saqlandi`);
+    } catch (e) {
+      xabar((e as Error).message);
+    }
+    sb(false);
+  };
+  const S = [
+    [Math.floor(l / 3600), 'soat'],
+    [Math.floor(l / 60) % 60, 'daqiqa'],
+    [l % 60, 'soniya'],
+  ] as const;
+  return (
+    <section className="overflow-hidden rounded-2xl bg-karta shadow-[0_18px_44px_-26px_rgb(25_27_33/.55)]">
+      <div className="bg-[#c4211a] px-5 pb-5 pt-5 text-white sm:px-6">
+        <h2 className="!text-[1.35rem] text-white">
+          {kutish
+            ? `Sovg‘alar ${mijoz ? qachon() : '27-dekabr kuni'} 18:00 da aniqlanadi`
+            : N.tugadi
+              ? 'Sovg‘a egalari aniqlandi'
+              : 'Sovg‘a egalari hozir aniqlanmoqda'}
+        </h2>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+          <div>
+            <p className="mb-1.5 text-[.93rem] text-[#ffe4e0]">Sizning raqamingiz</p>
+            <Aylanma n={mijoz ? (r ?? '') : ''} aylan={b} />
+          </div>
+          {kutish && (
+            <p role="timer" className="flex gap-4 tabular-nums">
+              {S.map(([n, t]) => (
+                <span key={t} className="text-center text-[.85rem] text-[#ffe4e0]">
+                  <b className="block min-w-[2ch] font-serif text-[1.5rem] font-semibold leading-tight text-white">
+                    {mijoz ? String(n).padStart(2, '0') : '00'}
+                  </b>
+                  {t}
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+        {mijoz && r ? (
+          <p className="mt-4 text-[#ffe4e0]">
+            {yutuq ? (
+              <b className="font-semibold text-white">
+                Tabriklaymiz, yutdingiz: {SOVGALAR[yutuq[0]].nom} {SOVGALAR[yutuq[0]].belgi}
+              </b>
+            ) : N.tugadi && !kutish ? (
+              'Bu safar raqamingizga sovg‘a chiqmadi. Qatnashganingiz uchun rahmat!'
+            ) : h.admin ? (
+              'Siz adminsiz: raqamingiz sinov uchun, o‘yinda qatnashmaydi.'
+            ) : (
+              'Raqam hisobingizga saqlandi, istalgan qurilmada shu yerda ko‘rinadi.'
+            )}
+          </p>
+        ) : kutish ? (
+          <>
+            <button
+              type="button"
+              disabled={b || (kirgan && r === undefined)}
+              onClick={() => void olish()}
+              className={tugma('sariq', false, 'mt-5 w-full')}
+            >
+              {b ? 'Raqam tanlanmoqda…' : 'Tasodifiy raqam olish'}
+            </button>
+            <p className="mt-2.5 text-[.93rem] text-[#ffe4e0]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
+          </>
+        ) : (
+          mijoz && r === '' && <p className="mt-4 text-[#ffe4e0]">Raqam olish 18:00 da tugadi.</p>
+        )}
+        {yutuq &&
+          (h.tasdiq ? (
+            <Tashqi
+              className={tugma('sariq', false, 'mt-4 w-full')}
+              amal="Sovg‘ani olish uchun adminga yozdi"
+              href={tgXabar(
+                admin,
+                `Assalomu alaykum! Sovg‘a o‘yinida yutdim.\nRaqamim: ${r}\nSovg‘a: ${SOVGALAR[yutuq[0]].nom}\nGmail: ${h.email}`,
+              )}
+            >
+              Sovg‘ani olish
+            </Tashqi>
+          ) : (
+            <HTugma tur="sariq" href="/kabinet" className="mt-4 w-full">
+              Sovg‘ani olish uchun Gmailni tasdiqlang
+            </HTugma>
+          ))}
+      </div>
+      <div className="px-5 py-4 sm:px-6">
+        <h3>{g.length ? 'G‘olib raqamlar' : `🏆 Nimalar o‘ynaladi?`}</h3>
+        <ul className="mt-1">
+          {SOVGALAR.map((s, i) => {
+            const G = g.filter((x) => x[0] === i);
+            return (
+              <li key={s.nom} className="flex gap-3 border-b border-chiz py-2 last:border-0 last:pb-0">
+                <span aria-hidden className="text-[1.25rem] leading-snug">
+                  {s.belgi}
+                </span>
+                <span>
+                  <b className="text-sar">{s.soni} kishiga:</b> {s.nom}
+                  {G.length > 0 && (
+                    <span className="mt-1.5 flex flex-wrap gap-1.5">
+                      {G.map(([, n]) => (
+                        <b
+                          key={n}
+                          className={`rounded-md px-2 py-0.5 font-semibold tabular-nums ${n === r ? 'bg-[#c4211a] text-white' : 'bg-och text-sar'}`}
+                        >
+                          {n}
+                        </b>
+                      ))}
+                    </span>
+                  )}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        {!g.length && <p className="sr-only">Jami {JAMI} ta sovg‘a</p>}
+      </div>
+    </section>
+  );
+}

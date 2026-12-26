@@ -21,9 +21,9 @@ service cloud.firestore {
 
     // Sayt sozlamalari va qo'shimcha savollar: hamma o'qiydi, faqat admin yozadi
     match /ochiq/{id} {
-      allow get: if id in ['sayt', 'savollar'];
+      allow get: if id in ['sayt', 'savollar', 'sovrin'];
       allow list: if false;
-      allow create, update: if id in ['sayt', 'savollar'] && admin()
+      allow create, update: if id in ['sayt', 'savollar', 'sovrin'] && admin()
         && request.resource.data.keys().hasOnly(['json', 'vaqt'])
         && request.resource.data.json is string && request.resource.data.json.size() < 700000;
       allow delete: if false;
@@ -100,6 +100,28 @@ service cloud.firestore {
         && request.resource.data.kod.matches('86-[A-Z0-9]{5}-[A-Z0-9]{5}')
         && get(/databases/$(db)/documents/kodlar/$(request.resource.data.kod)).data.uid == ''
         && getAfter(/databases/$(db)/documents/kodlar/$(request.resource.data.kod)).data.uid == uid));
+    }
+
+    // Bayram sovg'alari: har hisobga bitta takrorlanmas raqam. Aniqlash boshlangach yangi raqam berilmaydi
+    function sovrinOchiq() { return !exists(/databases/$(db)/documents/ochiq/sovrin); }
+    match /raqamlar/{n} {
+      allow get, list, delete: if admin();
+      allow create: if request.auth != null && faolmi() && sovrinOchiq() && n.matches('[1-9][0-9]{3}')
+        && request.resource.data.keys().hasOnly(['uid', 'vaqt'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.vaqt == request.time
+        && getAfter(/databases/$(db)/documents/ishtirok/$(request.auth.uid)).data.raqam == n;
+    }
+    match /ishtirok/{uid} {
+      allow get: if men(uid) || admin();
+      allow list: if admin();
+      allow delete: if men(uid) || admin();
+      allow create: if men(uid) && faolmi() && sovrinOchiq()
+        && request.resource.data.keys().hasOnly(['raqam', 'ism', 'email', 'vaqt'])
+        && request.resource.data.raqam is string && request.resource.data.raqam.matches('[1-9][0-9]{3}')
+        && request.resource.data.ism is string && request.resource.data.ism.size() <= 60
+        && request.resource.data.email == request.auth.token.email && request.resource.data.vaqt == request.time
+        && !exists(/databases/$(db)/documents/raqamlar/$(request.resource.data.raqam))
+        && getAfter(/databases/$(db)/documents/raqamlar/$(request.resource.data.raqam)).data.uid == uid;
     }
 
     match /holat/{uid} {

@@ -309,7 +309,7 @@ export async function ismSaqla(ism: string) {
 }
 function tozala(uid: string) {
   KALIT.forEach((k) => qoy(k, null, true));
-  ['egasi', 'oz_yangi', 'adm', 'kirgan', 'test', 'cart', 'ruxsat', 'ruxsat_yoq'].forEach((k) => qoy(k, null, true));
+  ['egasi', 'oz_yangi', 'adm', 'kirgan', 'test', 'cart', 'ruxsat', 'ruxsat_yoq', 'sovrin_r'].forEach((k) => qoy(k, null, true));
   try {
     sessionStorage.removeItem('sinx_' + uid);
   } catch {
@@ -343,6 +343,7 @@ export async function hisobOchir(parol: string) {
     b.delete(F.doc(db, 'foydalanuvchi', u.uid));
     b.delete(F.doc(db, 'holat', u.uid));
     b.delete(F.doc(db, 'ruxsat', u.uid));
+    b.delete(F.doc(db, 'ishtirok', u.uid));
     await b.commit();
     tozala(u.uid);
     await A.deleteUser(u);

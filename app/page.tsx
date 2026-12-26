@@ -5,7 +5,8 @@ import { BoshKitoblar } from '@/components/kitob';
 import { Elonlar, Fikrlar, KursBlok } from '@/components/kurs';
 import { QidiruvMaydon } from '@/components/qidiruv';
 import { RejaTaklif } from '@/components/reja';
-import { KunSavoli, TestKartalar } from '@/components/testlar';
+import { BoshKarta } from '@/components/sovrin';
+import { TestKartalar } from '@/components/testlar';
 import { Bolim, Havola, Sarlavha, Savollar } from '@/components/ui';
 import { DARSLIK, PDF_SONI, SINFLAR } from '@/lib/fanlar';
 import { LD, meta, ORG } from '@/lib/meta';
@@ -60,7 +61,7 @@ export default function Sahifa() {
               ))}
             </div>
           </div>
-          <KunSavoli />
+          <BoshKarta />
         </div>
       </section>
       <Tabrik />

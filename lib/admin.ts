@@ -159,6 +159,7 @@ export async function odamOchir(uid: string) {
   const b = writeBatch(baza());
   b.delete(doc(baza(), 'foydalanuvchi', uid));
   b.delete(doc(baza(), 'holat', uid));
+  b.delete(doc(baza(), 'ishtirok', uid));
   await b.commit();
 }
 export async function ochiqYukla<T>(id: string): Promise<T | null> {
@@ -214,3 +215,14 @@ export const ruxsatOl = (uid: string) => deleteDoc(doc(baza(), 'ruxsat', uid));
 export const bolimSoni = async () => (await getCount(query(collection(baza(), 'kitob')))).data().count;
 export const bolimSaqla = (id: string, q: unknown) =>
   setDoc(doc(baza(), 'kitob', id), { json: JSON.stringify(q), vaqt: serverTimestamp() });
+
+// ---- Bayram sovg'alari ----
+export type Ishtirok = { uid: string; raqam: string; ism: string; email: string };
+/** Raqam olganlar. Bloklanganlar va shu adminning o'zi o'yinga kirmaydi */
+export async function ishtirokchilar(men: string) {
+  const [r, b] = await Promise.all([getDocs(query(collection(baza(), 'ishtirok'))), getDocs(query(collection(baza(), 'bloklangan')))]),
+    B = new Set(b.docs.map((d) => d.id));
+  return r.docs
+    .filter((d) => d.id !== men && !B.has(d.id))
+    .map((d): Ishtirok => ({ uid: d.id, raqam: d.data().raqam, ism: d.data().ism, email: d.data().email }));
+}

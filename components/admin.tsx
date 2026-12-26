@@ -11,6 +11,7 @@ import { sora, xabar } from './oyna';
 import { Kodlar } from './kodlar';
 import { Odamlar } from './odamlar';
 import { Seanslar } from './seanslar';
+import { SovrinAdmin } from './sovrin-admin';
 import { Bolim, Bosh, HTugma, Tugma, tugma } from './ui';
 const A = () => import('@/lib/admin');
 const L = 'block font-semibold text-sar',
@@ -26,6 +27,7 @@ const BL = [
   ['umumiy', 'Umumiy'],
   ['odamlar', 'Foydalanuvchilar'],
   ['faoliyat', 'Faoliyat'],
+  ['sovrin', 'Sovg‘alar'],
   ['kodlar', '86+ kodlari'],
   ['kitoblar', 'Kitoblar'],
   ['savollar', 'Savollar'],
@@ -105,6 +107,8 @@ export function AdminPanel() {
           <Umumiy />
         ) : b === 'odamlar' ? (
           <Odamlar uid={odam} men={h.uid!} xato={xatoM} />
+        ) : b === 'sovrin' ? (
+          <SovrinAdmin men={h.uid!} xato={xatoM} />
         ) : b === 'kodlar' ? (
           <Kodlar xato={xatoM} />
         ) : b === 'faoliyat' ? (
