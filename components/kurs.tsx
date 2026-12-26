@@ -100,22 +100,6 @@ export function Variantlar() {
     </div>
   );
 }
-export function Olimpiada() {
-  const s = useSayt();
-  return (
-    <div>
-      <p>
-        <b className="font-serif text-[1.9rem] font-semibold text-sar">{som(s.narx.olimpiada)}</b> oyiga
-      </p>
-      <Tashqi
-        className={tugma('asosiy', false, 'mt-3')}
-        href={tgXabar(s.admin, 'Assalomu alaykum! Informatika olimpiadasiga tayyorlov kursi haqida ma’lumot bersangiz.')}
-      >
-        Admindan so‘rash
-      </Tashqi>
-    </div>
-  );
-}
 export function Elonlar() {
   const s = useSayt();
   return (
@@ -167,62 +151,61 @@ const G = {
   EN: ['https://t.me/+Gzk9tKSyvEpmNTQy', 'https://t.me/+oIrzjb4-3qs4OTQy', 'https://t.me/+h72E58RPXR40YzVi'],
   RU: ['https://t.me/+EtRS5qFYymo1M2Zi', 'https://t.me/+RkeHzLg9StJiNmQy', 'https://t.me/+eUTrWI2szvA2Nzhi'],
 };
+const LEVEL = [
+  ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#16794f'],
+  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#2449b8'],
+  ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#7a3fa8'],
+] as const;
 export function Levellar() {
-  const [l, sl] = useState(0);
   return (
     <>
-      <div className="grid gap-x-14 gap-y-4 md:grid-cols-2">
-        <div>
-          <h2>Qaysi level sizga mos?</h2>
-          <p className="mt-2 text-sust">Tajribangizni tanlang, mos guruhlar ajratib ko‘rsatiladi.</p>
-        </div>
-        <div className="grid gap-2">
-          {['Kompyuterda endi ishlay boshlayapman', 'Office va internetda erkin ishlayman', 'Ilg‘or foydalanuvchiman'].map((x, i) => (
-            <button
-              key={x}
-              type="button"
-              aria-pressed={l === i + 1}
-              onClick={() => sl(l === i + 1 ? 0 : i + 1)}
-              className="flex min-h-[46px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-4 text-left font-medium hover:border-sar aria-pressed:border-yashil aria-pressed:bg-yal"
-            >
-              <b className="text-sar">{i + 1}</b>
-              {x}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="mt-8 overflow-x-auto">
-        <table className="jadval">
-          <thead>
-            <tr>
-              <th>Level</th>
-              <th className="max-sm:hidden">Mazmuni</th>
-              <th>Ingliz tili</th>
-              <th>Rus tili</th>
-            </tr>
-          </thead>
-          <tbody>
-            {['Texnologiya asoslari', 'Domenlar bo‘yicha chuqur mazmun', 'Ilg‘or amaliy ko‘nikmalar'].map((m, i) => (
-              <tr key={m} className={l === i + 1 ? 'bg-yal' : ''}>
-                <td>
-                  <b className="pl-2 font-serif text-[1.6rem] text-sar">{i + 1}</b>
-                </td>
-                <td className="max-sm:hidden">{m}</td>
-                <td>
-                  <Tashqi href={G.EN[i]} className={tugma('asosiy', true)}>
-                    Guruhga kirish
+      <h2>O‘zingizga mos guruhga qo‘shiling</h2>
+      <p className="mt-2 max-w-[62ch]">
+        Avval levelni, keyin tilni tanlang. Tugmani bossangiz, Telegramda yopiq guruh ochiladi, u yerda “Qo‘shilish”ni bosasiz.
+      </p>
+      <div className="mt-6 grid gap-5 lg:grid-cols-3">
+        {LEVEL.map(([nom, kim, nima, rang], i) => (
+          <article key={nom} className="flex flex-col overflow-hidden rounded-2xl border-[1.5px] border-chiz bg-karta">
+            <h3 className="flex items-baseline justify-between gap-3 px-5 py-4 !text-[1.6rem] text-white" style={{ background: rang }}>
+              Level {i + 1}
+              <span className="font-sans text-[1.05rem] font-medium">{nom}</span>
+            </h3>
+            <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+              <p className="font-semibold text-sar">{kim}</p>
+              <p className="mb-5 mt-1 text-sust">{nima}</p>
+              <div className="mt-auto grid gap-2.5">
+                {(
+                  [
+                    ['EN', 'Ingliz tili guruhi'],
+                    ['RU', 'Rus tili guruhi'],
+                  ] as const
+                ).map(([t, m]) => (
+                  <Tashqi
+                    key={t}
+                    href={G[t][i]}
+                    amal={`IC3 GS6 Level ${i + 1} guruhiga o‘tdi (${m.toLowerCase()})`}
+                    className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-[#1d86c9] hover:bg-[#e8f4fc] dark:hover:bg-[#1b3346]"
+                  >
+                    <span className="grid h-8 w-10 shrink-0 place-items-center rounded-md text-[.9rem] text-white" style={{ background: rang }}>
+                      {t}
+                    </span>
+                    <span className="flex-1">{m}</span>
+                    <span className="flex items-center gap-1.5 text-[#0f6ea8] dark:text-[#7cc4ef]">
+                      <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
+                        <path d="M21.500 3.600 2.900 10.900c-1 .4-1 1.700.1 2l4.600 1.400 1.800 5.500c.3.9 1.400 1.100 2 .4l2.500-2.600 4.700 3.500c.7.5 1.700.1 1.900-.8l2.800-15.300c.2-1-.8-1.800-1.800-1.400zM9.600 14l8.300-6.600-6.700 7.600-.4 2.700z" />
+                      </svg>
+                      Kirish
+                    </span>
                   </Tashqi>
-                </td>
-                <td>
-                  <Tashqi href={G.RU[i]} className={tugma('asosiy', true)}>
-                    Guruhga kirish
-                  </Tashqi>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
+      <p className="mt-5">
+        Qaysi level mosligini bilmayapsizmi? <Tashqi href="https://t.me/IC3_masterUz">IC3 bo‘yicha adminga yozing</Tashqi>, yordam beradi.
+      </p>
     </>
   );
 }

@@ -36,7 +36,7 @@ export type Sayt = {
   admin: string;
   guruh: string;
   xabar: string;
-  narx: { kurs: number; paket: number; olimpiada: number; test86: number };
+  narx: { kurs: number; paket: number; test86: number };
   darslar: Dars[];
   elonlar: Elon[];
   fikrlar: Fikr[];

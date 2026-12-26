@@ -530,7 +530,6 @@ function Sozlama({ s, y }: Q) {
           <>
             {N('kurs', 'Attestatsiya kursi, oyiga')}
             {N('paket', 'Maxsus paket')}
-            {N('olimpiada', 'Olimpiada kursi, oyiga')}
             {N('test86', 'Informatika 86+ testlari (kod narxi)')}
           </>
         ),

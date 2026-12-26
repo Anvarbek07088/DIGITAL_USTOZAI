@@ -12,6 +12,6 @@ export const FAQ: [string, string][] = [
     'Dastlabki darslar rostdan bepulmi?',
     'Ha, bahorgi attestatsiya kursida birinchi 3 ta dars bepul. Davom etsangiz, keyin oylik to‘lov qilasiz.',
   ],
-  ['IC3 GS6 guruhiga qanday qo‘shilaman?', '“IC3 kurslari” bo‘limida til va levelni tanlang, tegishli Telegram guruhi ochiladi.'],
+  ['IC3 GS6 guruhiga qanday qo‘shilaman?', '“IC3 kurslari” bo‘limida levelni, keyin tilni tanlang, yopiq Telegram guruh ochiladi.'],
   ['Darsliklar qayerdan olingan?', 'Fayllar oliygoh.uz ochiq to‘plamida turadi. PDF ko‘rinishida yuklab olish yoki onlayn o‘qish mumkin.'],
 ];
