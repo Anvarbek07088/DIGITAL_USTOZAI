@@ -29,6 +29,7 @@ export type Kitob = {
   yashirin?: boolean;
 };
 export type Elon = { sana: string; matn: string; havola: string };
+export type Dars = { havola: string; nom: string; vaqt: string };
 export type Fikr = { ism: string; kim: string; matn: string };
 export type Sayt = {
   chegirma: { foiz: number; tugash: string };
@@ -36,6 +37,7 @@ export type Sayt = {
   guruh: string;
   xabar: string;
   narx: { kurs: number; paket: number; olimpiada: number; test86: number };
+  darslar: Dars[];
   elonlar: Elon[];
   fikrlar: Fikr[];
   kitoblar: Kitob[];

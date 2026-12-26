@@ -27,7 +27,7 @@ export const ORG = {
   alternateName: 'Digital Ustoz Informatika',
   url: MANZIL + '/',
   logo: MANZIL + '/belgi-512.png',
-  sameAs: ['https://t.me/Informatika_ic3_ser', 'https://t.me/Digital_Ustoz_AT'],
+  sameAs: ['https://t.me/Informatika_ic3_ser', 'https://t.me/Digital_Ustoz_AT', 'https://www.youtube.com/@Digital_Ustoz'],
   founder: { '@type': 'Person', name: 'Anvarbek Toshmamatov', url: MANZIL + '/muallif' },
 };
 export function LD({ q }: { q: object[] }) {

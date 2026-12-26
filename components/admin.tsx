@@ -3,8 +3,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useHisob } from '@/lib/hisob';
 import { MAVZULAR, mavzuNom } from '@/lib/mavzular';
 import { ASOS, toldir, type SavolBaza } from '@/lib/sayt';
-import type { Elon, Fikr, Kitob, Savol, Sayt } from '@/lib/tur';
-import { havolaTozala, iso, past, som } from '@/lib/yordam';
+import type { Dars, Elon, Fikr, Kitob, Savol, Sayt } from '@/lib/tur';
+import { havolaTozala, iso, past, som, videoId } from '@/lib/yordam';
 import { Logo } from './belgi';
 import { Muqova } from './muqova';
 import { sora, xabar } from './oyna';
@@ -29,6 +29,7 @@ const BL = [
   ['faoliyat', 'Faoliyat'],
   ['sovrin', 'Sovg‘alar'],
   ['kodlar', '86+ kodlari'],
+  ['darslar', 'Videodarslar'],
   ['kitoblar', 'Kitoblar'],
   ['savollar', 'Savollar'],
   ['elonlar', 'E’lon va fikrlar'],
@@ -191,7 +192,7 @@ function Saqlash({ ozgardi, ish, saqla }: { ozgardi: boolean; ish: boolean; saql
   ) : null;
 }
 /** Sozlama hujjatini yuklab, tahrirlab, bitta yozuv bilan saqlaydi */
-function Tahrir({ b }: { b: 'kitoblar' | 'elonlar' | 'sozlama' }) {
+function Tahrir({ b }: { b: 'darslar' | 'kitoblar' | 'elonlar' | 'sozlama' }) {
   const [s, ss] = useState<Sayt | null>(null),
     [o, so] = useState(false),
     [i, si] = useState(false);
@@ -212,8 +213,14 @@ function Tahrir({ b }: { b: 'kitoblar' | 'elonlar' | 'sozlama' }) {
     if (!/^[A-Za-z0-9_]{4,32}$/.test(s.admin)) return xabar('Telegram admin nomini @ belgisisiz yozing');
     if (!s.guruh.startsWith('https://t.me/')) return xabar('Guruh havolasi https://t.me/ bilan boshlansin');
     si(true);
+    const yaroqsiz = s.darslar.findIndex((d) => d.havola.trim() && (!videoId(d.havola) || !d.nom.trim()));
+    if (yaroqsiz >= 0) {
+      si(false);
+      return xabar(`${yaroqsiz + 1}-dars: YouTube havolasi va nomini tekshiring`);
+    }
     const T: Sayt = {
       ...s,
+      darslar: s.darslar.filter((d) => d.havola.trim()),
       elonlar: s.elonlar
         .filter((e) => e.matn.trim())
         .map((e) => ({ ...e, havola: havolaTozala(e.havola) }))
@@ -232,7 +239,7 @@ function Tahrir({ b }: { b: 'kitoblar' | 'elonlar' | 'sozlama' }) {
   };
   return (
     <>
-      {b === 'kitoblar' ? <Kitoblar s={s} y={y} /> : b === 'elonlar' ? <Elonlar s={s} y={y} /> : <Sozlama s={s} y={y} />}
+      {b === 'kitoblar' ? <Kitoblar s={s} y={y} /> : b === 'darslar' ? <Darslar s={s} y={y} /> : b === 'elonlar' ? <Elonlar s={s} y={y} /> : <Sozlama s={s} y={y} />}
       <Saqlash ozgardi={o} ish={i} saqla={() => void saqla()} />
     </>
   );
@@ -370,6 +377,38 @@ function Kitoblar({ s, y }: Q) {
           <option key={x} value={x} />
         ))}
       </datalist>
+    </>
+  );
+}
+function Darslar({ s, y }: Q) {
+  const oz = (i: number, p: Partial<Dars>) => y({ darslar: s.darslar.map((d, j) => (j === i ? { ...d, ...p } : d)) });
+  return (
+    <>
+      <p className="max-w-[70ch] text-sust">Attestatsiya sahifasida shu tartibda chiqadi. Yangi dars uchun YouTube havolasi va nomini yozing.</p>
+      <div className="mt-4 grid gap-2.5">
+        {s.darslar.map((d, i) => (
+          <div key={i} className={QUTI + ' grid items-end gap-3 p-4 sm:grid-cols-[1fr_1fr_110px_auto]'}>
+            <label className={L}>
+              {i + 1}-dars havolasi
+              <input className={M} placeholder="https://youtu.be/..." value={d.havola} onChange={(e) => oz(i, { havola: e.target.value })} />
+            </label>
+            <label className={L}>
+              Nomi
+              <input className={M} maxLength={120} value={d.nom} onChange={(e) => oz(i, { nom: e.target.value })} />
+            </label>
+            <label className={L}>
+              Vaqti
+              <input className={M} maxLength={8} placeholder="7:23" value={d.vaqt} onChange={(e) => oz(i, { vaqt: e.target.value })} />
+            </label>
+            <Tugma tur="xavf" onClick={() => y({ darslar: s.darslar.filter((_, j) => j !== i) })}>
+              Olib tashlash
+            </Tugma>
+          </div>
+        ))}
+      </div>
+      <Tugma className="mt-4" onClick={() => y({ darslar: [...s.darslar, { havola: '', nom: '', vaqt: '' }] })}>
+        Dars qo‘shish
+      </Tugma>
     </>
   );
 }

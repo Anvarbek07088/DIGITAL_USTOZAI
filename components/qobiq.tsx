@@ -6,7 +6,7 @@ import { hisobTekshir, useHisob } from '@/lib/hisob';
 import { qoy, useMijoz, useOmbor } from '@/lib/ombor';
 import { useSayt } from '@/lib/sayt';
 import type { Test } from '@/lib/tur';
-import { KANAL, KANAL2 } from '@/lib/yordam';
+import { KANAL, KANAL2, YOUTUBE } from '@/lib/yordam';
 import { Belgi, Logo } from './belgi';
 import { Xabarlar } from './oyna';
 import { Qidiruv, qidiruvOch } from './qidiruv';
@@ -210,6 +210,7 @@ function Pastki() {
           {u('Aloqa', [
             [KANAL, 'Asosiy Telegram kanal'],
             [KANAL2, 'Attestatsiya kanali'],
+            [YOUTUBE, 'YouTube kanal'],
             ['/aloqa', 'Savol berish'],
             ['/muallif', 'Muallif'],
             ['/maxfiylik', 'Maxfiylik'],

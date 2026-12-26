@@ -1,6 +1,9 @@
 export const MANZIL = 'https://digitalustozai.vercel.app';
 export const KANAL = 'https://t.me/Informatika_ic3_ser';
 export const KANAL2 = 'https://t.me/Digital_Ustoz_AT';
+export const YOUTUBE = 'https://www.youtube.com/@Digital_Ustoz';
+/** YouTube havolasidan video belgisi, noto'g'ri bo'lsa bo'sh */
+export const videoId = (h: string) => h.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/)?.[1] ?? '';
 export const HARF = 'ABCDEF';
 export const som = (n: number) =>
   Math.round(n)
