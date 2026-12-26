@@ -42,7 +42,7 @@ export function Videolar() {
     };
   const daqiqa = Math.round(D.reduce((a, x) => a + sek(x.vaqt), 0) / 60);
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#14161c] text-[#c3c8d2] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
+    <div className="overflow-hidden rounded-2xl bg-[#e6edfd] dark:bg-[#1c2b57] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
       <div ref={r}>
         <div className="relative aspect-video bg-black">
           {yur ? (
@@ -69,38 +69,38 @@ export function Videolar() {
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-4 sm:px-5">
           <div className="min-w-0 flex-[1_1_260px]">
-            <h3 className="!text-[1.2rem] text-white">
+            <h3 className="!text-[1.2rem]">
               {i + 1}-dars. {d.nom}
             </h3>
             <Tashqi
               href={`https://www.youtube.com/watch?v=${id}`}
-              className="mt-1 inline-block text-[.93rem] underline underline-offset-4 hover:text-white"
+              className="mt-1 inline-block text-[.93rem] underline underline-offset-4 hover:text-sar"
             >
               YouTube’da ochish
             </Tashqi>
           </div>
           {i < D.length - 1 && (
-            <button type="button" onClick={() => och(i + 1)} className={tugma('oq', true)}>
+            <button type="button" onClick={() => och(i + 1)} className={tugma('asosiy', true)}>
               Keyingi dars
               <Ijro className="size-4" />
             </button>
           )}
         </div>
       </div>
-      <div className="relative border-white/10 max-lg:border-t lg:border-l">
+      <div className="relative border-[#c9d6f7] dark:border-white/15 max-lg:border-t lg:border-l">
         <div className="flex flex-col lg:absolute lg:inset-0">
-          <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
+          <div className="flex items-center gap-3 border-b border-[#c9d6f7] dark:border-white/15 px-4 py-3.5">
             <span className="grid h-8 w-11 shrink-0 place-items-center rounded-lg bg-[#e02f2f] text-white">
               <Ijro className="size-4" />
             </span>
             <p className="leading-snug">
-              <b className="font-semibold text-white">{D.length} ta video dars</b>
+              <b className="font-semibold text-sar">{D.length} ta video dars</b>
               {daqiqa > 0 && <span className="block text-[.9rem]">Jami {daqiqa} daqiqa, bepul</span>}
             </p>
           </div>
           <ol
             ref={rk}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#4a4f5c_transparent] [scrollbar-width:thin] max-lg:max-h-[460px]">
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#9db3ea_transparent] [scrollbar-width:thin] max-lg:max-h-[460px]">
             {D.map((x, j) => (
               <li key={x.havola}>
                 <button
@@ -108,7 +108,7 @@ export function Videolar() {
                   onClick={() => och(j)}
                   aria-current={i === j || undefined}
                   aria-label={`${j + 1}-dars: ${x.nom}, video ${x.vaqt}`}
-                  className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-white/8 aria-[current]:bg-white/14"
+                  className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-white/60 aria-[current]:bg-white dark:hover:bg-white/8 dark:aria-[current]:bg-white/14"
                 >
                   <span className="relative aspect-video w-[118px] shrink-0 overflow-hidden rounded-lg bg-[#0b1538]">
                     <img
@@ -133,10 +133,10 @@ export function Videolar() {
                     )}
                   </span>
                   <span className="min-w-0 flex-1 leading-snug">
-                    <span className={`block text-[.87rem] ${i === j && yur ? 'font-semibold text-[#ff8a80]' : ''}`}>
+                    <span className={`block text-[.87rem] ${i === j && yur ? 'font-semibold text-[#c4211a] dark:text-[#ff9a85]' : ''}`}>
                       {j + 1}-dars{i === j && yur ? ', hozir ochiq' : ''}
                     </span>
-                    <b className="font-medium text-white">{x.nom}</b>
+                    <b className="font-medium text-sar">{x.nom}</b>
                   </span>
                 </button>
               </li>
@@ -144,7 +144,7 @@ export function Videolar() {
           </ol>
           <Tashqi
             href={YOUTUBE}
-            className="block border-t border-white/10 px-4 py-3 text-center font-semibold text-white hover:bg-white/8"
+            className="block border-t border-[#c9d6f7] dark:border-white/15 px-4 py-3 text-center font-semibold text-sar hover:bg-white/60 dark:hover:bg-white/8"
           >
             YouTube kanalimizga obuna bo‘lish
           </Tashqi>
