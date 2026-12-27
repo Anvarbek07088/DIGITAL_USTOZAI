@@ -10,12 +10,12 @@ import { TestKartalar } from '@/components/testlar';
 import { Bolim, Havola, Sarlavha, Savollar } from '@/components/ui';
 import { DARSLIK, PDF_SONI, SINFLAR } from '@/lib/fanlar';
 import { LD, meta, ORG } from '@/lib/meta';
-import { FAQ } from '@/lib/matnlar';
+import { FAQ, NIMA } from '@/lib/matnlar';
 import { MANZIL } from '@/lib/yordam';
 export const metadata = meta(
   '',
-  'Digital Ustoz: informatika darslik, test va kurslari',
-  'Informatika o‘qituvchilari uchun: 5–11-sinf darsliklari PDF, izohli onlayn testlar, attestatsiya va IC3 GS6 ga tayyorgarlik.',
+  'Digital Ustoz Informatika: darslik, test va kurslar',
+  'Digital Ustoz Informatika: o‘qituvchilar uchun attestatsiya va IC3 GS6 ga tayyorgarlik, izohli onlayn testlar, 5–11-sinf darsliklari PDF.',
 );
 export default function Sahifa() {
   return (
@@ -110,7 +110,7 @@ export default function Sahifa() {
           </div>
           <div>
             <h2 className="mb-2">Ko‘p so‘raladigan savollar</h2>
-            <Savollar q={FAQ} />
+            <Savollar q={[NIMA, ...FAQ]} />
           </div>
         </div>
       </Bolim>

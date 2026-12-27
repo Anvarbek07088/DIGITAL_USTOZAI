@@ -1,7 +1,8 @@
 import { Darslar } from '@/components/darslar';
 import { Manba, Sinflar } from '@/components/sinflar';
-import { Bolim, Bosh } from '@/components/ui';
+import { Bolim, Bosh, Savollar } from '@/components/ui';
 import { DARSLIK, informatika, SINFLAR, sinfKartalari } from '@/lib/fanlar';
+import { FAQ_INF } from '@/lib/matnlar';
 import { DU, meta, Yol } from '@/lib/meta';
 type P = { params: Promise<{ sinf: string }> };
 export const dynamicParams = false;
@@ -49,6 +50,14 @@ export default async function Sahifa({ params }: P) {
         <Darslar key={sinf} kartalar={g ? sinfKartalari(g) : informatika()} nom={g ? nom : 'Informatika'} />
         <Manba inf={!g} />
       </Bolim>
+      {!g && (
+        <Bolim och>
+        <div className="grid gap-x-14 gap-y-4 md:grid-cols-[2fr_3fr]">
+          <h2>Darsliklar haqida savollar</h2>
+          <Savollar q={FAQ_INF} />
+        </div>
+        </Bolim>
+      )}
     </>
   );
 }

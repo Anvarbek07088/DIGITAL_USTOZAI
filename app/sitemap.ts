@@ -20,5 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/tayyorgarlik-rejasi',
     '/muallif',
     '/aloqa',
-  ].map((u) => ({ url: MANZIL + u, lastModified: new Date() }));
+  ].map((u) => ({ url: MANZIL + u }));
 }

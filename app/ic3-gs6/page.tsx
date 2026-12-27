@@ -1,6 +1,7 @@
 import { TurKitoblar } from '@/components/kitob';
 import { Levellar } from '@/components/kurs';
-import { Bolim, Bosh } from '@/components/ui';
+import { Bolim, Bosh, Savollar } from '@/components/ui';
+import { FAQ_IC3 } from '@/lib/matnlar';
 import { DU, meta, Yol } from '@/lib/meta';
 export const metadata = meta(
   '/ic3-gs6',
@@ -18,6 +19,12 @@ export default function Sahifa() {
       <Bolim och>
         <h2 className="mb-5">IC3 GS6 kitoblari</h2>
         <TurKitoblar tur="IC3 GS6" qolip="kichik" className="gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" />
+      </Bolim>
+      <Bolim>
+        <div className="grid gap-x-14 gap-y-4 md:grid-cols-[2fr_3fr]">
+          <h2>IC3 GS6 haqida savollar</h2>
+          <Savollar q={FAQ_IC3} />
+        </div>
       </Bolim>
     </>
   );
