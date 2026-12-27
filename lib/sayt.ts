@@ -45,7 +45,9 @@ export function useSayt() {
     const foiz = s.chegirma.foiz > 0 && (!tugash || !mijoz || Date.now() < tugash) ? s.chegirma.foiz : 0;
     return {
       ...s,
-      kitoblar: s.kitoblar.filter((b) => !b.yashirin),
+      kitoblar: s.kitoblar
+        .filter((b) => !b.yashirin)
+        .map((b) => ({ ...b, nom: b.nom.replace(' — ', ', ').replace('Level Up', 'Level UP') })),
       foiz,
       yangiNarx: (n: number) => Math.round(n * (1 - foiz / 100)),
       muddat: foiz && tugash ? `Chegirma ${s.chegirma.tugash.split('-').reverse().join('.')} gacha amal qiladi.` : '',

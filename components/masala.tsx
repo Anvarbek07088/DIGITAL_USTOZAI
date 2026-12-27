@@ -58,7 +58,7 @@ export function MasalaYechuvchi() {
       </div>
       <div
         ref={ish}
-        className="mt-5 grid overflow-hidden rounded-2xl bg-karta shadow-[0_18px_44px_-30px_rgb(25_27_33/.5)] lg:grid-cols-[340px_minmax(0,1fr)]"
+        className="mt-5 grid overflow-hidden rounded-2xl bg-karta shadow-[0_18px_44px_-30px_rgb(10_46_51/.5)] lg:grid-cols-[340px_minmax(0,1fr)]"
       >
         <div className="border-chiz p-5 max-lg:border-b sm:p-6 lg:border-r">
           <h2>{m.nom}</h2>

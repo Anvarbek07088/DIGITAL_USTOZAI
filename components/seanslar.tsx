@@ -26,7 +26,7 @@ const kunNom = (t: number) => {
 /** Amal turiga qarab belgi va rang */
 const turi = (m: string): [string, string] =>
   /^(Testni|Mashqni|Kun savoli|Test varaqasi)/.test(m)
-    ? ['test', '#0b6b47']
+    ? ['test', '#087e8b']
     : /^(Darslik|Saqlanganlardan)/.test(m)
       ? ['kitob', '#16794F']
       : /^(Savat|Buyurtma|Sevimli)/.test(m)
@@ -127,7 +127,7 @@ export function Seanslar({ uid, xato }: { uid?: string; xato: (e: unknown) => vo
                   <span className="flex-1 text-[.95rem] text-sust max-sm:order-3 max-sm:basis-full">
                     {davom(s.oxiri - s.boshi)}, {s.amallar.length} ta amal, {s.qurilma}
                   </span>
-                  <span className="font-semibold text-yashil underline underline-offset-4">{och ? 'Yopish' : 'Nima qildi'}</span>
+                  <span className="font-semibold text-asosm underline underline-offset-4">{och ? 'Yopish' : 'Nima qildi'}</span>
                 </button>
                 {och && (
                   <ol className="max-h-[460px] overflow-auto border-t border-chiz px-4 py-4">

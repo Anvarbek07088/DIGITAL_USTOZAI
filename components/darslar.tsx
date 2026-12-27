@@ -74,7 +74,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
         </Tugma>
         <input
           className="maydon min-w-0 flex-[1_1_180px]"
-          placeholder="Barcha sinflardan fan qidirish"
+          placeholder="Fan qidirish"
           aria-label="Fan qidirish"
           value={q}
           onFocus={yukla}
@@ -119,7 +119,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
               return (
                 <article
                   key={id}
-                  className="relative grid grid-cols-[102px_minmax(0,1fr)] overflow-hidden rounded-xl bg-karta shadow-[0_1px_2px_rgb(25_27_33/.07)]"
+                  className="relative grid grid-cols-[102px_minmax(0,1fr)] overflow-hidden rounded-xl bg-karta shadow-[0_1px_2px_rgb(10_46_51/.07)]"
                 >
                   <div className="grid place-items-center px-3.5 py-4" style={{ background: `color-mix(in srgb,${c} 15%,var(--karta))` }}>
                     <FanMuqova sinf={k.sinf} fan={n} />
@@ -164,7 +164,7 @@ export function Darslar({ kartalar, nom }: { kartalar: Karta[]; nom: string }) {
                       yoz(`${on ? 'Saqlanganlardan oldi' : 'Darslikni saqladi'}: ${k.sinf}-sinf ${n}`);
                       xabar(on ? 'Saqlanganlardan olindi' : 'Darslik saqlandi');
                     }}
-                    className={`absolute right-1 top-1.5 grid size-9 place-items-center rounded-lg hover:bg-och ${on ? 'text-yashil' : 'text-sust'}`}
+                    className={`absolute right-1 top-1.5 grid size-9 place-items-center rounded-lg hover:bg-och ${on ? 'text-asosm' : 'text-sust'}`}
                   >
                     <Belgi n="xat" className="size-5" tola={on} />
                   </button>

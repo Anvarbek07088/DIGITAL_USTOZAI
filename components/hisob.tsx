@@ -84,7 +84,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
       sb(false);
     }
   };
-  const havola = 'font-semibold text-yashil underline underline-offset-4';
+  const havola = 'font-semibold text-asosm underline underline-offset-4';
   return (
     <div className="w-full max-w-[420px]">
       <h1>{{ kirish: 'Hisobga kirish', royxat: 'Hisob ochish', tiklash: 'Parolni tiklash' }[tur]}</h1>
@@ -98,7 +98,7 @@ export function HisobForma({ tur }: { tur: 'kirish' | 'royxat' | 'tiklash' }) {
         }
       </p>
       {!ULANGAN && (
-        <p className="mt-4 rounded-lg bg-[#fff1d2] px-3.5 py-2.5 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]">
+        <p className="mt-4 rounded-lg bg-[#ffe3dd] px-3.5 py-2.5 text-[#4a150c] dark:bg-[#4a221b] dark:text-[#ffd9d1]">
           Hisoblar tez orada ishga tushadi. Hozircha saytdan kirmasdan foydalanavering.
         </p>
       )}
@@ -252,7 +252,7 @@ export function Kabinet() {
       />
       <Bolim>
         {h.holat === 'mehmon' && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#d3eadd] sm:px-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-tun px-5 py-5 text-[#dcf4f8] sm:px-6">
             <p className="max-w-[56ch]">
               <b className="text-white">Natijalaringiz hozir faqat shu qurilmada.</b> Hisob ochsangiz, ular yo‘qolmaydi va boshqa qurilmada
               ham ko‘rinadi.
@@ -268,11 +268,11 @@ export function Kabinet() {
           </div>
         )}
         {kirgan && !h.tasdiq && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#fff1d2] px-5 py-4 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#ffe3dd] px-5 py-4 text-[#4a150c] dark:bg-[#4a221b] dark:text-[#ffd9d1]">
             <p className="max-w-[60ch]">
               {h.email} manziliga tasdiqlash xati yuborildi. Havolani bosing: parolni unutsangiz, hisobni shu Gmail orqali tiklaysiz.
             </p>
-            <div className="flex gap-4 font-semibold underline underline-offset-4">
+            <div className="flex gap-4 font-semibold underline underline-offset-4 [&>button]:min-h-11">
               <button
                 type="button"
                 onClick={() =>
@@ -304,7 +304,7 @@ export function Kabinet() {
         )}
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Havola href="/tayyorgarlik-rejasi" className={kc}>
-            <Q n={R ? `${Math.round((R.ok.filter(Boolean).length / R.list.length) * 100)}%` : 'Yo‘q'} t="Tayyorgarlik rejasi" />
+            <Q n={R ? `${Math.round((R.ok.filter(Boolean).length / R.list.length) * 100)}%` : '+'} t={R ? 'Tayyorgarlik rejasi' : 'Tayyorgarlik rejasi tuzish'} />
           </Havola>
           <button type="button" onClick={xk} className={kc}>
             <Q n={X.length} t="Xatolar daftaridagi savol" />
@@ -427,7 +427,7 @@ function Sozlama({ ism, email }: { ism: string; email: string }) {
         <button className={tugma('chiziq')}>Saqlash</button>
       </form>
       <div className="mt-6 flex flex-wrap gap-2.5">
-        <Tugma onClick={() => void chiq().then(() => xabar('Hisobdan chiqdingiz'))}>Hisobdan chiqish</Tugma>
+        <Tugma tur="chiziq" onClick={() => void chiq().then(() => xabar('Hisobdan chiqdingiz'))}>Hisobdan chiqish</Tugma>
         <Tugma
           tur="xavf"
           onClick={() => {

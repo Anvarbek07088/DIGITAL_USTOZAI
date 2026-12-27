@@ -20,7 +20,7 @@ export function QidiruvMaydon() {
     <button
       type="button"
       onClick={() => qidiruvOch(true)}
-      className="mt-5 flex min-h-[52px] w-full max-w-[470px] items-center gap-3 rounded-xl border-[1.5px] border-chiz bg-karta px-4 text-left font-medium text-sust shadow-[0_8px_24px_-14px_rgb(25_27_33/.35)] transition-colors hover:border-sar"
+      className="mt-5 flex min-h-[52px] w-full max-w-[470px] items-center gap-3 rounded-xl border-[1.5px] border-chiz bg-karta px-4 text-left font-medium text-sust shadow-[0_8px_24px_-14px_rgb(10_46_51/.35)] transition-colors hover:border-sar"
     >
       <Belgi n="qidir" className="size-[22px] text-sar" />
       Darslik, mavzu yoki kitob qidiring

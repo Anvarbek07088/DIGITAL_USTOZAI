@@ -7,7 +7,7 @@ const ASK = 'Assalomu alaykum! BAHORGI ATTESTATSIYA kursiga yozilmoqchiman.';
 export function KursBlok() {
   const s = useSayt();
   return (
-    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-tun p-6 text-[#d3eadd] max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
+    <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-asos p-6 text-white max-sm:-mx-4 max-sm:rounded-none sm:p-8 md:grid-cols-[5fr_6fr]">
       <div>
         <h2 className="text-white">Bahorgi attestatsiya kursi</h2>
         <p className="mt-3">Avval 3 ta darsga bepul qatnashasiz. Yoqsa, davom etasiz va shundan keyin to‘laysiz.</p>
@@ -27,9 +27,9 @@ export function KursBlok() {
           ['Birinchi 3 dars', 'bepul'],
           ['Oylik to‘lov', som(s.narx.kurs)],
         ].map(([a, b], i) => (
-          <div key={a} className="grid grid-cols-[2fr_3fr] items-baseline gap-4 border-b border-white/15 py-2.5 last:border-0">
+          <div key={a} className="grid grid-cols-[2fr_3fr] items-baseline gap-4 border-b border-white/30 py-2.5 last:border-0">
             <dt className="font-serif font-semibold text-white">{a}</dt>
-            <dd className={i === 3 ? 'font-serif text-[1.45rem] font-semibold text-[#ffc857]' : ''}>{b}</dd>
+            <dd className={i === 3 ? 'font-serif text-[1.45rem] font-semibold text-white' : ''}>{b}</dd>
           </div>
         ))}
       </dl>
@@ -55,8 +55,8 @@ export function Variantlar() {
         ['Haftada 3 kun jonli dars', 'Yakshanbalik mock test', 'Natijalar tahlili', 'Dastlabki 3 ta dars bepul'],
         'Kursga yozilish',
         ASK,
-        'bg-[#e1f1e8] dark:bg-[#0f4633]',
-        'bg-[#0b6b47]',
+        'bg-karta border-asos',
+        'asosiy',
       ],
       [
         'Maxsus paket',
@@ -71,14 +71,14 @@ export function Variantlar() {
         ],
         'Paketni buyurtma qilish',
         `Assalomu alaykum! Attestatsiya maxsus paketini (${som(s.narx.paket)}) buyurtma qilmoqchiman.`,
-        'bg-[#fff0cc] dark:bg-[#4a3710]',
-        'bg-[#6a4303]',
+        'bg-karta border-chiz',
+        'chiziq',
       ],
     ] as const;
   return (
     <div className="mt-5 grid gap-4 md:grid-cols-2">
       {x.map((k) => (
-        <article key={k[0]} className={`flex flex-col rounded-2xl p-6 sm:p-7 ${k[7]}`}>
+        <article key={k[0]} className={`flex flex-col rounded-2xl border-2 p-6 sm:p-7 ${k[7]}`}>
           <h3 className="!text-[1.45rem]">{k[0]}</h3>
           <p className="mt-1.5">{k[1]}</p>
           <p className="mt-3.5">
@@ -91,7 +91,7 @@ export function Variantlar() {
           </ul>
           <Tashqi
             href={tgXabar(s.admin, k[6])}
-            className={`mt-auto inline-flex min-h-[46px] items-center justify-center rounded-lg px-5 font-semibold text-white hover:brightness-110 ${k[8]}`}
+            className={tugma(k[8], false, 'mt-auto')}
           >
             {k[5]}
           </Tashqi>
@@ -152,9 +152,9 @@ const G = {
   RU: ['https://t.me/+EtRS5qFYymo1M2Zi', 'https://t.me/+RkeHzLg9StJiNmQy', 'https://t.me/+eUTrWI2szvA2Nzhi'],
 };
 const LEVEL = [
-  ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#0f6b43'],
-  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#8a5a00'],
-  ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#7a3fa8'],
+  ['Basic', 'Kompyuterda endi ishlay boshlaganlar uchun', 'Raqamli savodxonlikning asosiy tushunchalari', '#0d5b46'],
+  ['Intermediate', 'Office va internetda erkin ishlaydiganlar uchun', 'Dastur va internetda amaliy vazifalarni bajarish', '#087e8b'],
+  ['Advanced', 'Ilg‘or foydalanuvchilar uchun', 'Murakkab vazifalar va chuqur amaliy ko‘nikmalar', '#b8412d'],
 ] as const;
 /** Bayroqlar rasm qilib chizilgan: Windows bayroq emojilarini ko'rsatmaydi */
 function Bayroq({ t }: { t: 'EN' | 'RU' }) {
@@ -206,11 +206,11 @@ export function Levellar() {
                     key={t}
                     href={G[t][i]}
                     amal={`IC3 GS6 Level ${i + 1} guruhiga o‘tdi (${m.toLowerCase()})`}
-                    className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-[#0b6b47] hover:bg-[#e4f3ea] dark:hover:bg-[#17402f]"
+                    className="group flex min-h-[54px] items-center gap-3 rounded-lg border-[1.5px] border-chiz px-3 font-semibold text-sar transition-colors hover:border-asos hover:bg-och"
                   >
                     <Bayroq t={t} />
                     <span className="flex-1">{m}</span>
-                    <span className="flex items-center gap-1.5 text-[#0b6b47] dark:text-[#8fe0ba]">
+                    <span className="flex items-center gap-1.5 text-asosm">
                       <svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-current">
                         <path d="M21.500 3.600 2.900 10.900c-1 .4-1 1.700.1 2l4.600 1.400 1.800 5.500c.3.9 1.400 1.100 2 .4l2.500-2.600 4.700 3.500c.7.5 1.700.1 1.900-.8l2.800-15.300c.2-1-.8-1.800-1.800-1.400zM9.600 14l8.300-6.600-6.700 7.600-.4 2.700z" />
                       </svg>
@@ -225,7 +225,7 @@ export function Levellar() {
       </div>
       <p className="mt-5">
         Qaysi level mosligini bilmayapsizmi? <Tashqi href="https://t.me/IC3_masterUz">IC3 bo‘yicha adminga yozing</Tashqi>, yordam beradi. Atamalar tushunarsiz bo‘lsa,{' '}
-        <Havola href="/ic3-gs6/lugat" className="text-yashil underline underline-offset-[.2em]">
+        <Havola href="/ic3-gs6/lugat" className="text-asosm underline underline-offset-[.2em]">
           IC3 lug‘ati
         </Havola>{' '}
         bor.

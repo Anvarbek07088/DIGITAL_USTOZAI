@@ -33,7 +33,7 @@ function Yurak({ b, fav }: { b: Kitob; fav: string[] }) {
         yoz(`${on ? 'Sevimlilardan oldi' : 'Sevimlilarga qo‘shdi'}: ${b.nom}`);
         xabar(on ? 'Sevimlilardan olindi' : 'Sevimlilarga qo‘shildi');
       }}
-      className={`grid size-[38px] shrink-0 place-items-center rounded-lg transition-colors hover:bg-och ${on ? 'text-[#c4211a] dark:text-[#ff9a85]' : 'text-sust'}`}
+      className={`grid size-[38px] shrink-0 place-items-center rounded-lg transition-colors hover:bg-och ${on ? 'text-[#c2412d] dark:text-[#ff9a85]' : 'text-sust'}`}
     >
       <Belgi n="yurak" tola={on} />
     </button>
@@ -60,7 +60,7 @@ function Qolip({ b, s, tur, fav, tanla }: { b: Kitob; s: S; tur: QolipT; fav: st
             {nom}
           </button>
         </h3>
-        {katta && <p className="mt-1 line-clamp-2 text-[.94rem] text-sust">{izoh(b)}</p>}
+        <p className={`mt-1 line-clamp-2 text-sust ${katta ? 'text-[.94rem]' : 'text-[.9rem] leading-snug'}`}>{katta ? izoh(b) : b.tavsif}</p>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2 leading-snug">
           <span>
             <Narx b={b} s={s} />
@@ -156,6 +156,9 @@ export function Royxat({ list, ixcham, qolip, className }: { list: Kitob[]; ixch
     </>
   );
 }
+/** IC3 kitoblari Level 1, 2, 3 tartibida turadi */
+const daraja = (b: Kitob) => +(b.nom.match(/Level (\d)/)?.[1] ?? 0),
+  levelBoyicha = (a: Kitob, b: Kitob) => (a.tur === 'IC3 GS6' && b.tur === 'IC3 GS6' ? daraja(a) - daraja(b) : 0);
 const top = (s: S, ids: string[]) => ids.map((i) => s.kitoblar.find((b) => b.id === i)).filter((b): b is Kitob => !!b);
 export function BoshKitoblar() {
   const s = useSayt();
@@ -185,7 +188,7 @@ export function TurKitoblar({
   className?: string;
 }) {
   const s = useSayt();
-  return <Royxat list={ids ? top(s, ids) : s.kitoblar.filter((b) => b.tur === tur)} qolip={qolip} className={className} />;
+  return <Royxat list={ids ? top(s, ids) : s.kitoblar.filter((b) => b.tur === tur).sort(levelBoyicha)} qolip={qolip} className={className} />;
 }
 const KAT = 'gap-4 md:grid-cols-2 lg:grid-cols-3',
   KICH = 'gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
@@ -193,21 +196,21 @@ const KAT = 'gap-4 md:grid-cols-2 lg:grid-cols-3',
 /** Muallifning asosiy kitobi sahifa boshida */
 function Asosiy({ b, s }: { b: Kitob; s: S }) {
   return (
-    <section className="grid items-center grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-2xl bg-tun p-4 sm:gap-x-10 sm:gap-y-6 text-[#d3eadd] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
+    <section className="grid items-center grid-cols-[104px_minmax(0,1fr)] gap-x-4 gap-y-4 rounded-2xl bg-tun p-4 sm:gap-x-10 sm:gap-y-6 text-[#dcf4f8] sm:grid-cols-[190px_1fr] sm:p-8 lg:grid-cols-[210px_1fr_auto]">
       <div>
         <Muqova b={b} />
       </div>
       <div>
         <h2 className="!text-[clamp(1.3rem,2.6vw,2.1rem)] text-white">{b.nom}</h2>
         <p className="mt-1.5 max-w-[52ch] sm:mt-2.5 sm:text-[1.05rem]">{b.tavsif}.</p>
-        <Havola href={YOL86} className="mt-2 inline-block py-1 font-semibold text-[#ffc857] sm:mt-3 underline underline-offset-4">
+        <Havola href={YOL86} className="mt-2 inline-block py-1 font-semibold text-[#ffb3a6] sm:mt-3 underline underline-offset-4">
           Kitobdagi testlarni onlayn yechish
         </Havola>
       </div>
       <div className="max-sm:col-span-2 sm:col-start-2 lg:col-start-auto lg:min-w-[210px]">
         <p className="leading-tight">
           {s.foiz > 0 && <s className="mr-3 whitespace-nowrap">{som(b.narx)}</s>}
-          {s.foiz > 0 && <span className="whitespace-nowrap font-semibold text-[#ffc857]">{s.foiz}% arzon</span>}
+          {s.foiz > 0 && <span className="whitespace-nowrap font-semibold text-[#ffb3a6]">{s.foiz}% arzon</span>}
           <b className="mt-1 block whitespace-nowrap font-serif text-[2rem] font-semibold text-white">{som(s.yangiNarx(b.narx))}</b>
         </p>
         <div className="mt-3 flex gap-2.5 max-sm:[&>*]:flex-1 sm:mt-4 lg:grid">
@@ -260,7 +263,7 @@ export function Dokon() {
               type="button"
               aria-pressed={x === t}
               onClick={() => st(x)}
-              className="group min-h-[44px] shrink-0 whitespace-nowrap rounded-full bg-och px-4 font-semibold text-sar transition-colors hover:bg-chiz aria-pressed:bg-asos aria-pressed:text-white"
+              className="group min-h-[44px] shrink-0 whitespace-nowrap rounded-full bg-karta px-4 font-semibold text-sar transition-colors hover:bg-chiz aria-pressed:bg-asos aria-pressed:text-white"
             >
               {x} <span className="font-normal text-sust group-aria-pressed:text-white">{n}</span>
             </button>
@@ -279,7 +282,7 @@ export function Dokon() {
         <div className="grid gap-10 sm:gap-12">
           {asosiy && <Asosiy b={asosiy} s={s} />}
           {turlar.map((x) => {
-            const G = K.filter((b) => b.tur === x && b.id !== BOSH_KITOB),
+            const G = K.filter((b) => b.tur === x && b.id !== BOSH_KITOB).sort(levelBoyicha),
               kichik = x === 'IC3 GS6';
             return (
               G.length > 0 && (

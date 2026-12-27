@@ -14,7 +14,7 @@ export default function Sahifa() {
       <Yol y={[['Darsliklar', '/darsliklar']]} />
       <Bosh nom="Sinf darsliklari" matn={`5–11-sinflar uchun ${PDF_SONI} ta PDF. Yuklab oling yoki onlayn o‘qing.`} />
       <Bolim>
-        <Sinflar />
+        <Sinflar joriy={5} />
         <Darslar kartalar={sinfKartalari(5)} nom="5-sinf darsliklari" />
         <Manba />
       </Bolim>

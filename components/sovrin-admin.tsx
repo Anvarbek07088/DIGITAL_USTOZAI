@@ -131,11 +131,11 @@ export function SovrinAdmin({ men, xato }: { men: string; xato: (e: unknown) => 
           Yangilash
         </Tugma>
       </div>
-      <div ref={sahna} className="overflow-auto rounded-2xl bg-[#a81b15] px-4 py-7 text-center text-white sm:px-8 sm:py-9">
+      <div ref={sahna} className="overflow-auto rounded-2xl bg-tun px-4 py-7 text-center text-white sm:px-8 sm:py-9">
         <h2 className="!text-[clamp(1.3rem,3vw,2.1rem)] text-white">
           {tugadi ? 'Sovg‘a egalari aniqlandi' : `${SOVGALAR[tur].belgi} ${SOVGALAR[tur].nom}`}
         </h2>
-        <p className="mt-1.5 text-[#ffe4e0]">
+        <p className="mt-1.5 text-[#dcf4f8]">
           {mashq ? 'Mashq, natija saqlanmaydi. ' : ''}
           {tugadi ? `${X.g.length} ta g‘olib` : `${soni} / ${SOVGALAR[tur].soni} g‘olib`}
         </p>
@@ -182,7 +182,7 @@ export function SovrinAdmin({ men, xato }: { men: string; xato: (e: unknown) => 
                     </p>
                     <p className="mt-2 flex flex-wrap gap-1.5">
                       {G.map(([, n]) => (
-                        <b key={n} className="rounded-md bg-white px-2.5 py-0.5 text-[1.1rem] tabular-nums text-[#a81b15]">
+                        <b key={n} className="rounded-md bg-white px-2.5 py-0.5 text-[1.1rem] tabular-nums text-[#0a2e33]">
                           {n}
                         </b>
                       ))}

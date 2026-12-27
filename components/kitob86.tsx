@@ -11,7 +11,7 @@ import { Muqova } from './muqova';
 import { Oyna, xabar, Yopish } from './oyna';
 import { kirishKerak } from './talab';
 import { Bolim, HTugma, Savollar, Tashqi, tugma } from './ui';
-const TUN = 'bg-tun text-[#d3eadd]';
+const TUN = 'bg-tun text-[#dcf4f8]';
 const jamiHisob = (h: Holat86) =>
   BOLIM86.reduce(
     (a, b) => {
@@ -90,7 +90,7 @@ export function Karta86() {
   return (
     <section className={`flex flex-col rounded-2xl p-5 sm:p-7 ${TUN}`}>
       <p className="flex items-baseline gap-3 font-serif font-semibold text-white">
-        <span className="text-[3.4rem] leading-none text-[#ffb400]">86+</span>
+        <span className="text-[3.4rem] leading-none text-[#ff9b8a]">86+</span>
         <span className="text-[1.25rem] leading-tight">Informatika 86+ kitobi testlari</span>
       </p>
       <p className="mt-3">
@@ -99,7 +99,7 @@ export function Karta86() {
       {r ? (
         <>
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/15">
-            <i className="block h-full rounded-full bg-[#ffb400]" style={{ width: `${(j.yechgan / JAMI86) * 100}%` }} />
+            <i className="block h-full rounded-full bg-[#ff9b8a]" style={{ width: `${(j.yechgan / JAMI86) * 100}%` }} />
           </div>
           <p className="mt-2">
             {j.yechgan} ta savol yechilgan, {j.ok} tasi to‘g‘ri
@@ -107,7 +107,7 @@ export function Karta86() {
         </>
       ) : (
         <>
-          <ul className="belgili mt-3 [&_li]:before:border-[#ffb400]">
+          <ul className="belgili mt-3 [&_li]:before:border-[#ff9b8a]">
             <li>Vaqtli imtihon: 35 savol, 50 daqiqa</li>
             <li>Xato qilgan savollaringizni alohida yechasiz</li>
             <li>Natija telefon va kompyuterda bir xil</li>
@@ -179,14 +179,14 @@ export function Sahifa86() {
   const x = t && hisob86(H, t.id);
   return (
     <>
-      <section className={TUN}>
+      <section className="bg-och">
         <div className="ich grid items-center gap-6 py-7 lg:grid-cols-[1.15fr_.85fr] lg:gap-14 lg:py-12">
           <div className="flex items-start gap-6">
             <div className="min-w-0 flex-1">
-              <h1 className="text-white">
+              <h1>
                 Informatika
                 <span className="flex flex-wrap items-baseline gap-x-4">
-                  <span className="text-[clamp(4.5rem,10vw,7rem)] leading-[.95] text-[#ffb400]">86+</span> testlari
+                  <span className="text-[clamp(4.5rem,10vw,7rem)] leading-[.95] text-asosm">86+</span> testlari
                 </span>
               </h1>
               <p className="mt-4 max-w-[52ch] text-[1.08rem]">
@@ -218,7 +218,7 @@ export function Sahifa86() {
                     </p>
                   ))}
                 </div>
-                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-och">
+                <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-chiz">
                   <i className="block h-full rounded-full bg-yashil" style={{ width: `${(j.yechgan / JAMI86) * 100}%` }} />
                 </div>
                 {h.admin && <p className="mt-3 text-[.95rem] text-sust">Siz adminsiz, shuning uchun kod kerak emas.</p>}
@@ -262,7 +262,7 @@ export function Sahifa86() {
                       {r && q.yechgan ? `, ${q.yechgan} tasi yechilgan, natija ${Math.round((q.ok / q.yechgan) * 100)}%` : ''}
                     </span>
                     {r && (
-                      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-och">
+                      <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-chiz">
                         <i className="block h-full bg-moviy" style={{ width: `${(q.yechgan / q.jami) * 100}%` }} />
                       </span>
                     )}
@@ -292,15 +292,14 @@ export function Sahifa86() {
                   onClick={() => bos(b)}
                   className="flex h-full w-full flex-col items-start gap-1 rounded-xl border-[1.5px] border-chiz bg-karta p-4 text-left transition-colors hover:border-sar"
                 >
-                  <span className="flex w-full items-center justify-between font-serif text-[1.7rem] font-semibold leading-none text-sar">
-                    {i + 1}
+                  <span className="flex w-full items-center justify-between font-serif text-[1.2rem] font-semibold leading-snug text-sar">
+                    {i + 1}-imtihon
                     {!r && (
                       <span className="text-sust">
                         <Qulf />
                       </span>
                     )}
                   </span>
-                  <span className="font-medium text-sar">{i + 1}-imtihon</span>
                   <span className="text-[.95rem] text-sust">
                     {y === b.id + 'imtihon'
                       ? 'Ochilmoqda…'
@@ -384,7 +383,7 @@ export function Sahifa86() {
                     type="button"
                     disabled={!!y}
                     onClick={() => void och(t, k)}
-                    className={`rounded-xl border-[1.5px] px-4 py-3 text-left transition-colors ${i ? 'border-chiz hover:border-sar' : 'border-sar bg-asos text-white hover:bg-yashil'}`}
+                    className={`rounded-xl border-[1.5px] px-4 py-3 text-left transition-colors ${i ? 'border-chiz hover:border-sar' : 'border-sar bg-asos text-white hover:bg-asosh'}`}
                   >
                     <b className={i ? 'text-sar' : ''}>{y === t.id + k ? 'Ochilmoqda…' : n}</b>
                     <span className={`block text-[.95rem] ${i ? 'text-sust' : 'opacity-85'}`}>{m}</span>

@@ -1,9 +1,10 @@
-export type Tur = 'asosiy' | 'chiziq' | 'sariq' | 'oq' | 'xavf';
+export type Tur = 'asosiy' | 'chiziq' | 'sariq' | 'oq' | 'toq' | 'xavf';
 const T: Record<Tur, string> = {
   asosiy: 'bg-asos text-white border-asos hover:bg-asosh hover:border-asosh',
   chiziq: 'border-chiq text-sar hover:border-asos hover:text-asosm',
-  sariq: 'bg-sariq border-sariq text-[#2b1d00] hover:bg-white hover:border-white',
-  oq: 'border-white/45 text-white hover:bg-white hover:text-[#0c2a1e]',
+  sariq: 'bg-sariq border-sariq text-[#2b0a05] hover:bg-[#ff8a78] hover:border-[#ff8a78]',
+  oq: 'border-white/45 text-white hover:bg-white hover:text-[#0a2e33]',
+  toq: 'bg-[#0a2e33] border-[#0a2e33] text-white hover:bg-[#17474e] hover:border-[#17474e]',
   xavf: 'border-xato text-xato hover:bg-xatof',
 };
 export const tugma = (t: Tur = 'asosiy', kichik = false, q = '') =>

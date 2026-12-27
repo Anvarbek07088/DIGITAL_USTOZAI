@@ -20,7 +20,7 @@ export default function Sahifa() {
         <div className="grid gap-8 sm:grid-cols-[240px_1fr] sm:gap-12">
           <div
             aria-hidden
-            className="grid aspect-[4/5] w-full max-w-[240px] place-items-center rounded-xl bg-tun font-serif text-[5.500rem] font-semibold text-sariq"
+            className="grid aspect-[4/5] w-full max-w-[240px] place-items-center rounded-xl bg-tun font-serif text-[5.500rem] font-semibold text-white"
           >
             AT
           </div>

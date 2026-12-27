@@ -18,7 +18,7 @@ export function HTugma({ tur, kichik, className, ...p }: ComponentProps<typeof L
 /** amal: faoliyat tarixiga yoziladigan matn */
 export function Tashqi({ href, className, children, amal }: { href: string; className?: string; children: ReactNode; amal?: string }) {
   return (
-    <a href={href} target="_blank" rel="noopener" data-amal={amal} className={className ?? 'text-yashil underline underline-offset-[.2em]'}>
+    <a href={href} target="_blank" rel="noopener" data-amal={amal} className={className ?? 'text-asosm underline underline-offset-[.2em]'}>
       {children}
     </a>
   );
@@ -45,7 +45,7 @@ export function Sarlavha({ children, href, h }: { children: ReactNode; href?: st
     <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
       <h2>{children}</h2>
       {href && (
-        <Havola href={href} className="py-1 font-semibold text-yashil underline underline-offset-[.2em]">
+        <Havola href={href} className="py-1 font-semibold text-asosm underline underline-offset-[.2em]">
           {h}
         </Havola>
       )}
@@ -79,7 +79,7 @@ export function Foizlar({ q, tor }: { q: { nom: string; pc: number; rang: string
           className={`grid grid-cols-[1fr_48px] items-center gap-x-4 gap-y-1.5 py-2 ${tor ? '' : 'sm:grid-cols-[minmax(110px,220px)_1fr_48px]'}`}
         >
           <span className={`col-span-2 ${tor ? '' : 'sm:col-span-1'}`}>{x.nom}</span>
-          <div className="h-2.5 overflow-hidden rounded-full bg-och">
+          <div className="h-2.5 overflow-hidden rounded-full bg-chiz">
             <i className="block h-full rounded-full" style={{ width: `${x.pc}%`, background: x.rang }} />
           </div>
           <b className="text-right text-sar">{x.pc}%</b>

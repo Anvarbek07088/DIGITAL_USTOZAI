@@ -131,7 +131,7 @@ export function Kodlar({ xato }: { xato: (e: unknown) => void }) {
                 {k.uid && (
                   <>
                     . Olgan:{' '}
-                    <a className="text-yashil underline" href={`#odamlar/${k.uid}`}>
+                    <a className="text-asosm underline" href={`#odamlar/${k.uid}`}>
                       {k.email || 'foydalanuvchi'}
                     </a>
                     , {sana(k.olgan)}
@@ -246,8 +246,8 @@ function Yuklash({ soni, xato, tugadi, ichki }: { soni: number; xato: (e: unknow
     sh('');
   };
   return (
-    <section className={ichki ? '' : 'mb-5 rounded-xl bg-[#fff1d2] p-5 text-[#4a3204] dark:bg-[#4a3710] dark:text-[#ffe9bd]'}>
-      {!ichki && <h2 className="!text-[1.2rem] !text-[#4a3204] dark:!text-[#ffe9bd]">Savollar bazasi hali yuklanmagan</h2>}
+    <section className={ichki ? '' : 'mb-5 rounded-xl bg-[#ffe3dd] p-5 text-[#4a150c] dark:bg-[#4a221b] dark:text-[#ffd9d1]'}>
+      {!ichki && <h2 className="!text-[1.2rem] !text-[#4a150c] dark:!text-[#ffd9d1]">Savollar bazasi hali yuklanmagan</h2>}
       <p className="mb-3.5 mt-1 max-w-[70ch]">
         {ichki
           ? 'Yangi fayl tanlasangiz, serverdagi savollar almashtiriladi.'

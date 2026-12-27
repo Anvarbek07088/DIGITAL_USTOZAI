@@ -16,7 +16,8 @@ import { Bolim, Foizlar, Havola, HTugma, Sarlavha, Tashqi, Tugma, tugma } from '
 export const foizQ = (K: Mavzu) =>
   Object.keys(K)
     .filter(mavzuNom)
-    .map((c) => ({ nom: mavzuNom(c), rang: mavzuRang(c), pc: Math.round((K[c][0] / K[c][1]) * 100) }));
+    .map((c) => ({ nom: mavzuNom(c), pc: Math.round((K[c][0] / K[c][1]) * 100) }))
+    .map((x) => ({ ...x, rang: x.pc < 50 ? 'var(--xato)' : x.pc < 75 ? '#c27803' : 'var(--yashil)' }));
 /** Barcha bepul savollar bitta testda, javob va izoh darhol chiqadi */
 const BEPUL: TestSoz = { n: 0, sek: 0, mashq: true, hamma: true, nm: 'Bepul test' };
 export function BoshlaTugma({
@@ -49,8 +50,8 @@ export function BepulTest({ soni }: { soni: number }) {
     o = H[H.length - 1],
     davom = mijoz && kirgan && !!T?.o?.length;
   return (
-    <section className="flex flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-30px_rgb(25_27_33/.5)] sm:p-7">
-      <h2 className="!text-[1.7rem]">Bepul test</h2>
+    <section className="flex flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-30px_rgb(10_46_51/.5)] sm:p-7">
+      <h2 className="!text-[1.2rem] sm:!text-[1.6rem]">Bepul test</h2>
       <p className="mt-3">
         {soni} ta savol, {MAVZULAR.length} ta mavzu, hammasi bitta testda. Vaqt cheklanmagan, javob va izoh darhol chiqadi. Istagan payt yakunlaysiz, natija yechgan
         savollaringizdan hisoblanadi.
@@ -68,7 +69,7 @@ export function BepulTest({ soni }: { soni: number }) {
       <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-5">
         {davom ? <HTugma href="/testlar">Testni davom ettirish</HTugma> : <BoshlaTugma>Testni boshlash</BoshlaTugma>}
         {mijoz && X > 0 && !davom && (
-          <button type="button" onClick={xk} className="font-semibold text-yashil underline underline-offset-4">
+          <button type="button" onClick={xk} className="font-semibold text-asosm underline underline-offset-4">
             Xatolar ustida ishlash ({X})
           </button>
         )}
@@ -112,7 +113,7 @@ export function KunSavoli() {
     yoz(`Kun savoliga ${x === r?.[3] ? 'to‘g‘ri' : 'xato'} javob berdi`);
   };
   return (
-    <div className="flex min-h-[372px] flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-26px_rgb(25_27_33/.55)] sm:p-6">
+    <div className="flex min-h-[372px] flex-col rounded-2xl bg-karta p-5 shadow-[0_18px_44px_-26px_rgb(10_46_51/.55)] sm:p-6">
       <div className="flex justify-between gap-3 text-[.95rem]">
         <b className="font-semibold text-moviy">Kun savoli</b>
         <span className="text-sust">{ketma ? `${ketma} kun ketma-ket` : 'Har kuni yangi savol'}</span>
@@ -140,7 +141,7 @@ export function KunSavoli() {
               <p className="mt-3 rounded-lg bg-och px-3.5 py-2.5 text-[.95rem]">{r[7]}</p>
               <button
                 type="button"
-                className="mt-3 self-start font-semibold text-yashil underline underline-offset-4"
+                className="mt-3 self-start font-semibold text-asosm underline underline-offset-4"
                 onClick={() => void b(BEPUL)}
               >
                 Bepul testni boshlash
@@ -192,7 +193,7 @@ function KodJadval({ kod, jad, className = '' }: { kod?: string; jad?: string[][
     <>
       {kod && (
         <pre
-          className={`overflow-x-auto rounded-lg bg-tun px-4 py-3 font-mono text-[.95rem] leading-relaxed text-[#e4f1ea] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
+          className={`overflow-x-auto rounded-lg bg-tun px-4 py-3 font-mono text-[.95rem] leading-relaxed text-[#e2f2f5] ${kod.includes('\n') ? '' : 'whitespace-pre-wrap'} ${className}`}
         >
           {kod}
         </pre>
@@ -309,7 +310,7 @@ function Yechish({ T }: { T: Test }) {
           <div className="rounded-2xl bg-karta p-5 sm:p-7">
             <p
               className="inline-block rounded-full px-3 py-0.5 font-semibold text-white"
-              style={{ background: q.b ? '#062418' : mavzuRang(q.c) }}
+              style={{ background: q.b ? '#0a2e33' : mavzuRang(q.c) }}
             >
               {q.b ? T.nm.replace('86+: ', '') : mavzuNom(q.c)}
             </p>
@@ -412,7 +413,7 @@ function NatijaK({ r }: { r: Yakun }) {
             {h.holat === 'mehmon' && (
               <p className="mt-2 max-w-[60ch] text-sust">
                 Natija hozircha faqat shu qurilmada.{' '}
-                <Havola href="/royxatdan-otish" className="font-semibold text-yashil underline">
+                <Havola href="/royxatdan-otish" className="font-semibold text-asosm underline">
                   Hisob ochsangiz
                 </Havola>
                 , telefon va kompyuterda bir xil ko‘rinadi.

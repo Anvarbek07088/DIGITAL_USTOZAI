@@ -48,7 +48,7 @@ export function Aylanma({ n, aylan, katta }: { n: string; aylan: boolean; katta?
         <b
           key={i}
           aria-hidden
-          className={`grid place-items-center rounded-lg bg-white font-serif font-semibold tabular-nums text-[#a81b15] ${katta ? 'h-[clamp(84px,17vw,190px)] w-[clamp(62px,13vw,146px)] text-[clamp(3.4rem,11vw,8rem)]' : 'h-[50px] w-[38px] text-[1.9rem] sm:h-[58px] sm:w-[46px] sm:text-[2.2rem]'}`}
+          className={`grid place-items-center rounded-lg bg-white font-serif font-semibold tabular-nums text-[#0a2e33] ${katta ? 'h-[clamp(84px,17vw,190px)] w-[clamp(62px,13vw,146px)] text-[clamp(3.4rem,11vw,8rem)]' : 'h-[50px] w-[38px] text-[1.9rem] sm:h-[58px] sm:w-[46px] sm:text-[2.2rem]'}`}
         >
           {!aylan && !n ? '?' : !aylan && i < qot ? n[i] : x[i]}
         </b>
@@ -90,9 +90,9 @@ function Sovrin() {
     [l % 60, 'soniya'],
   ] as const;
   return (
-    <section className="overflow-hidden rounded-2xl bg-karta shadow-[0_18px_44px_-26px_rgb(25_27_33/.55)]">
-      <div className="bg-[#c4211a] px-5 pb-5 pt-5 text-white sm:px-6">
-        <h2 className="!text-[1.35rem] text-white">
+    <section className="overflow-hidden rounded-2xl bg-karta shadow-[0_18px_44px_-26px_rgb(10_46_51/.55)]">
+      <div className="bg-sariq px-5 pb-5 pt-5 text-[#2b0a05] sm:px-6">
+        <h2 className="!text-[1.35rem] !text-[#2b0a05]">
           {kutish
             ? `Sovg‘alar ${mijoz ? qachon() : '27-dekabr kuni'} 18:00 da aniqlanadi`
             : N.tugadi
@@ -101,14 +101,14 @@ function Sovrin() {
         </h2>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-4">
           <div>
-            <p className="mb-1.5 text-[.95rem] text-[#ffe4e0]">Sizning raqamingiz</p>
+            <p className="mb-1.5 text-[.95rem] text-[#2b0a05]">Sizning raqamingiz</p>
             <Aylanma n={mijoz ? (r ?? '') : ''} aylan={b} />
           </div>
           {kutish && (
             <p role="timer" className="flex gap-2.5 tabular-nums sm:gap-4">
               {S.map(([n, t]) => (
-                <span key={t} className="text-center text-[.9rem] text-[#ffe4e0]">
-                  <b className="block min-w-[2ch] font-serif text-[1.35rem] sm:text-[1.5rem] font-semibold leading-tight text-white">
+                <span key={t} className="text-center text-[.9rem] text-[#2b0a05]">
+                  <b className="block min-w-[2ch] font-serif text-[1.35rem] sm:text-[1.5rem] font-semibold leading-tight">
                     {mijoz ? String(n).padStart(2, '0') : '00'}
                   </b>
                   {t}
@@ -118,9 +118,9 @@ function Sovrin() {
           )}
         </div>
         {mijoz && r ? (
-          <p className="mt-4 text-[#ffe4e0]">
+          <p className="mt-4 text-[#2b0a05]">
             {yutuq ? (
-              <b className="font-semibold text-white">
+              <b className="font-semibold">
                 Tabriklaymiz, yutdingiz: {SOVGALAR[yutuq[0]].nom} {SOVGALAR[yutuq[0]].belgi}
               </b>
             ) : N.tugadi && !kutish ? (
@@ -137,19 +137,19 @@ function Sovrin() {
               type="button"
               disabled={b || (kirgan && r === undefined)}
               onClick={() => void olish()}
-              className={tugma('sariq', false, 'mt-5 w-full')}
+              className={tugma('toq', false, 'mt-5 w-full')}
             >
               {b ? 'Raqam tanlanmoqda…' : 'Tasodifiy raqam olish'}
             </button>
-            <p className="mt-2.5 text-[.95rem] text-[#ffe4e0]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
+            <p className="mt-2.5 text-[.95rem] text-[#2b0a05]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
           </>
         ) : (
-          mijoz && r === '' && <p className="mt-4 text-[#ffe4e0]">Raqam olish 18:00 da tugadi.</p>
+          mijoz && r === '' && <p className="mt-4 text-[#2b0a05]">Raqam olish 18:00 da tugadi.</p>
         )}
         {yutuq &&
           (h.tasdiq ? (
             <Tashqi
-              className={tugma('sariq', false, 'mt-4 w-full')}
+              className={tugma('toq', false, 'mt-4 w-full')}
               amal="Sovg‘ani olish uchun adminga yozdi"
               href={tgXabar(
                 admin,
@@ -159,14 +159,17 @@ function Sovrin() {
               Sovg‘ani olish
             </Tashqi>
           ) : (
-            <HTugma tur="sariq" href="/kabinet" className="mt-4 w-full">
+            <HTugma tur="toq" href="/kabinet" className="mt-4 w-full">
               Sovg‘ani olish uchun Gmailni tasdiqlang
             </HTugma>
           ))}
       </div>
-      <div className="px-5 py-4 sm:px-6">
-        <h3>{g.length ? 'G‘olib raqamlar' : `🏆 Nimalar o‘ynaladi?`}</h3>
-        <ul className="mt-1 text-[.97rem]">
+      <details className="group px-5 sm:px-6">
+        <summary className="flex min-h-14 items-center justify-between gap-3 font-serif text-[1.08rem] font-semibold text-sar">
+          {g.length ? 'G‘olib raqamlar' : `${JAMI} ta sovg‘a ro‘yxati`}
+          <span aria-hidden className="mr-1 size-2.5 -translate-y-0.5 rotate-45 border-b-2 border-r-2 border-sar transition-transform group-open:translate-y-0.5 group-open:rotate-[225deg]" />
+        </summary>
+        <ul className="pb-4 text-[.97rem]">
           {SOVGALAR.map((s, i) => {
             const G = g.filter((x) => x[0] === i);
             return (
@@ -181,7 +184,7 @@ function Sovrin() {
                       {G.map(([, n]) => (
                         <b
                           key={n}
-                          className={`rounded-md px-2 py-0.5 font-semibold tabular-nums ${n === r ? 'bg-[#c4211a] text-white' : 'bg-och text-sar'}`}
+                          className={`rounded-md px-2 py-0.5 font-semibold tabular-nums ${n === r ? 'bg-sariq text-[#2b0a05]' : 'bg-och text-sar'}`}
                         >
                           {n}
                         </b>
@@ -193,8 +196,7 @@ function Sovrin() {
             );
           })}
         </ul>
-        {!g.length && <p className="sr-only">Jami {JAMI} ta sovg‘a</p>}
-      </div>
+      </details>
     </section>
   );
 }

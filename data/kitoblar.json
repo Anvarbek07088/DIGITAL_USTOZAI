@@ -1,7 +1,7 @@
 [
  {
   "id": "b1",
-  "nom": "IC3 GS6 Level 1 — Kitob",
+  "nom": "IC3 GS6 Level 1, Kitob",
   "tur": "IC3 GS6",
   "tavsif": "O‘zbekcha kitob, Level 1",
   "format": "PDF",
@@ -17,7 +17,7 @@
  },
  {
   "id": "b2",
-  "nom": "IC3 GS6 Level 2 — KTB",
+  "nom": "IC3 GS6 Level 2, KTB",
   "tur": "IC3 GS6",
   "tavsif": "Level 2 bo‘yicha qo‘llanma",
   "format": "PDF",
@@ -49,9 +49,9 @@
  },
  {
   "id": "b4",
-  "nom": "IC3 GS6 Level 1 — Project Workbook (RU)",
+  "nom": "IC3 GS6 Level 1, Project Workbook (RU)",
   "tur": "IC3 GS6",
-  "tavsif": "Ruscha nashr, Level 1",
+  "tavsif": "Loyiha ish daftari, ruscha",
   "format": "",
   "bet": 0,
   "narx": 70000,
@@ -65,9 +65,9 @@
  },
  {
   "id": "b5",
-  "nom": "IC3 GS6 Level 2 — Project Workbook (EN)",
+  "nom": "IC3 GS6 Level 2, Project Workbook (EN)",
   "tur": "IC3 GS6",
-  "tavsif": "Inglizcha nashr, Level 2",
+  "tavsif": "Loyiha ish daftari, inglizcha",
   "format": "",
   "bet": 0,
   "narx": 70000,
@@ -81,9 +81,9 @@
  },
  {
   "id": "b6",
-  "nom": "IC3 GS6 Level 2 — Project Workbook (RU)",
+  "nom": "IC3 GS6 Level 2, Project Workbook (RU)",
   "tur": "IC3 GS6",
-  "tavsif": "Ruscha nashr, Level 2",
+  "tavsif": "Loyiha ish daftari, ruscha",
   "format": "",
   "bet": 0,
   "narx": 70000,
@@ -97,9 +97,9 @@
  },
  {
   "id": "b7",
-  "nom": "IC3 GS6 Level 3 — Project Workbook (EN)",
+  "nom": "IC3 GS6 Level 3, Project Workbook (EN)",
   "tur": "IC3 GS6",
-  "tavsif": "Inglizcha nashr, Level 3",
+  "tavsif": "Loyiha ish daftari, inglizcha",
   "format": "",
   "bet": 0,
   "narx": 70000,
@@ -113,9 +113,9 @@
  },
  {
   "id": "b8",
-  "nom": "IC3 GS6 Level 3 — Project Workbook (RU)",
+  "nom": "IC3 GS6 Level 3, Project Workbook (RU)",
   "tur": "IC3 GS6",
-  "tavsif": "Ruscha nashr, Level 3",
+  "tavsif": "Loyiha ish daftari, ruscha",
   "format": "",
   "bet": 0,
   "narx": 70000,
@@ -129,7 +129,7 @@
  },
  {
   "id": "b9",
-  "nom": "Attestatsiya 2026 — Darslik",
+  "nom": "Attestatsiya 2026, Darslik",
   "tur": "Attestatsiya",
   "tavsif": "Attestatsiya uchun darslik",
   "format": "PDF",
@@ -145,7 +145,7 @@
  },
  {
   "id": "b10",
-  "nom": "Attestatsiya Level UP — 900+ testlar to‘plami",
+  "nom": "Attestatsiya Level UP, 900+ testlar to‘plami",
   "tur": "Attestatsiya",
   "tavsif": "900 dan ortiq test",
   "format": "PDF",
@@ -161,7 +161,7 @@
  },
  {
   "id": "b11",
-  "nom": "Attestatsiya Level Up — testlar tahlili to‘liq",
+  "nom": "Attestatsiya Level UP, testlar tahlili to‘liq",
   "tur": "Attestatsiya",
   "tavsif": "Testlar tahlili va tushuntirishlar",
   "format": "PDF",

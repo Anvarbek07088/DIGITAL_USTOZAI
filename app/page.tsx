@@ -34,9 +34,9 @@ export default function Sahifa() {
           },
         ]}
       />
-      <section className="relative overflow-hidden bg-och fest:bg-[#d3eadd] fest:dark:bg-[#0f2d21]">
+      <section className="relative overflow-hidden bg-och fest:bg-[#c6eaf1] fest:dark:bg-[#0b2429]">
         <Manzara />
-        <div className="ich relative z-[1] grid items-center gap-6 pb-9 pt-6 sm:pt-8 fest:pb-[84px] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pt-10 lg:fest:pb-24">
+        <div className="ich relative z-[1] grid items-center gap-6 pb-9 pt-6 sm:pt-8 fest:pb-[84px] lg:grid-cols-[1.05fr_.95fr] lg:gap-12 lg:pt-10 lg:fest:pb-36">
           <div>
             <h1 className="!text-[clamp(1.85rem,4.4vw,3.3rem)]">Bugun nimani o‘rganamiz?</h1>
             <p className="mt-3.5 max-w-[30em] text-[1.1rem] text-matn">

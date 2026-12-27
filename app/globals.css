@@ -5,10 +5,10 @@
 @font-face{font-family:Literata;src:url(/shrift/literata-cyrillic.woff2) format('woff2');font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Commissioner;src:url(/shrift/commissioner-latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2212}
 @font-face{font-family:Commissioner;src:url(/shrift/commissioner-cyrillic.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-:root{color-scheme:light;--fon:#fff;--och:#eef6f1;--karta:#fff;--sar:#0c2a1e;--matn:#1c3529;--sust:#43594e;--yashil:#0f6b43;--yal:#def2e7;--moviy:#0b6b47;--chiz:#d2e0d8;--chiq:#9fb8ab;--xato:#b3281a;--xatof:#fce6e2;--tun:#083d2a;--asos:#0b6b47;--asosh:#085236;--asosm:#0b6b47}
-[data-theme=dark]{color-scheme:dark;--fon:#0a1b14;--och:#0e251c;--karta:#143226;--sar:#fff;--matn:#e4f2ea;--sust:#b3cbbf;--yashil:#66d6a4;--yal:#17403b;--moviy:#8fe0ba;--chiz:#2c5443;--chiq:#54826d;--xato:#ffa291;--xatof:#4a252b;--tun:#0f4633;--asos:#117f53;--asosh:#159565;--asosm:#8fe0ba}
+:root{color-scheme:light;--fon:#dcf4f8;--och:#c6eaf1;--karta:#fff;--sar:#0a2e33;--matn:#17393f;--sust:#3a575e;--yashil:#0d6b46;--yal:#d6f2e2;--moviy:#066470;--chiz:#b3dae2;--chiq:#6d9fa9;--xato:#b3281a;--xatof:#fde5e0;--tun:#0d5b46;--asos:#087e8b;--asosh:#06636e;--asosm:#066470}
+[data-theme=dark]{color-scheme:dark;--fon:#07191d;--och:#0b2429;--karta:#113239;--sar:#fff;--matn:#e2f2f5;--sust:#accad1;--yashil:#66d6a4;--yal:#154539;--moviy:#7fd6e0;--chiz:#25505a;--chiq:#50848f;--xato:#ffa291;--xatof:#4a252b;--tun:#0d5b46;--asos:#087e8b;--asosh:#0a8594;--asosm:#7fd6e0}
 @theme inline{
-  --color-fon:var(--fon);--color-och:var(--och);--color-karta:var(--karta);--color-sar:var(--sar);--color-matn:var(--matn);--color-sust:var(--sust);--color-yashil:var(--yashil);--color-yal:var(--yal);--color-moviy:var(--moviy);--color-chiz:var(--chiz);--color-xato:var(--xato);--color-xatof:var(--xatof);--color-tun:var(--tun);--color-asos:var(--asos);--color-asosh:var(--asosh);--color-asosm:var(--asosm);--color-chiq:var(--chiq);--color-sariq:#ffc857;
+  --color-fon:var(--fon);--color-och:var(--och);--color-karta:var(--karta);--color-sar:var(--sar);--color-matn:var(--matn);--color-sust:var(--sust);--color-yashil:var(--yashil);--color-yal:var(--yal);--color-moviy:var(--moviy);--color-chiz:var(--chiz);--color-xato:var(--xato);--color-xatof:var(--xatof);--color-tun:var(--tun);--color-asos:var(--asos);--color-asosh:var(--asosh);--color-asosm:var(--asosm);--color-chiq:var(--chiq);--color-sariq:#ff6b55;
   --font-sans:Commissioner,system-ui,sans-serif;--font-serif:Literata,Georgia,serif;
 }
 @layer base{
@@ -18,7 +18,7 @@
   h1{font-size:clamp(1.7rem,3.6vw,2.75rem)} h2{font-size:clamp(1.3rem,2vw,1.7rem)} h3{font-size:1.08rem;line-height:1.3}
   button,summary,select,label:has(input[type=checkbox]){cursor:pointer}
   :focus-visible{outline:3px solid var(--moviy);outline-offset:2px}
-  dialog{margin:auto;color:var(--matn)} dialog::backdrop{background:rgb(4 24 16/.62)}
+  dialog{margin:auto;color:var(--matn)} dialog::backdrop{background:rgb(4 24 28/.62)}
   summary{list-style:none} summary::-webkit-details-marker{display:none}
   [data-qalpoq]{display:none} .fest [data-qalpoq]{display:block}
 }

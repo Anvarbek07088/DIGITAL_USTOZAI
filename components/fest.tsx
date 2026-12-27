@@ -1,6 +1,7 @@
 'use client';
 // Qishki bezak: 10-dekabrdan 14-yanvargacha o'zi yonadi (sinf app/layout.tsx dagi kichik skriptda qo'yiladi)
 import { useEffect, useRef, useState } from 'react';
+import { VAQT } from '@/lib/sovrin';
 import { qoy, useMijoz, useOmbor } from '@/lib/ombor';
 const festmi = () => document.documentElement.classList.contains('fest');
 const yil = () => {
@@ -83,7 +84,7 @@ export function Manzara() {
         aria-hidden
         className="absolute -bottom-px left-0 h-[66px] w-full overflow-visible sm:h-[84px]"
       >
-        <path className="fill-[#edf7f1] dark:fill-[#1d4433]" d="M0 74C190 22 380 30 610 72S1080 112 1440 44V130H0Z" />
+        <path className="fill-[#eefafc] dark:fill-[#14393f]" d="M0 74C190 22 380 30 610 72S1080 112 1440 44V130H0Z" />
         <Archa x={70} y={72} k={0.8} />
         <Archa x={142} y={64} k={0.56} />
         <Archa x={1322} y={72} k={0.62} />
@@ -102,7 +103,8 @@ export function Manzara() {
 }
 export function Tabrik() {
   const mijoz = useMijoz(),
-    yon = mijoz && festmi(),
+    // Sovg‘a hisoblagichi ishlab turganda ikkinchi soat chiqmaydi
+    yon = mijoz && festmi() && Date.now() > VAQT,
     [l, sl] = useState(0);
   useEffect(() => {
     if (!yon) return;
@@ -115,7 +117,7 @@ export function Tabrik() {
   return (
     <section className="pt-5">
       <div className="ich">
-        <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 overflow-hidden rounded-2xl bg-[#c4211a] px-5 py-4 sm:py-5 text-white sm:px-7">
+        <div className="relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 overflow-hidden rounded-2xl bg-tun px-5 py-4 sm:py-5 text-white sm:px-7">
           <svg
             viewBox="0 0 200 200"
             aria-hidden
@@ -143,9 +145,9 @@ export function Tabrik() {
               ).map(([n, t]) => (
                 <span
                   key={t}
-                  className="grid min-w-14 flex-1 justify-items-center rounded-lg bg-white px-1.5 pb-1.5 pt-2 text-[.84rem] text-[#7a1510]"
+                  className="grid min-w-14 flex-1 justify-items-center rounded-lg bg-white px-1.5 pb-1.5 pt-2 text-[.84rem] text-[#3a575e]"
                 >
-                  <b className="font-serif text-[1.35rem] leading-tight tabular-nums text-[#c4211a]">{n}</b>
+                  <b className="font-serif text-[1.35rem] leading-tight tabular-nums text-[#0a2e33]">{n}</b>
                   {t}
                 </span>
               ))}

@@ -35,7 +35,7 @@ export default function Sahifa() {
                 <>
                   Kabinetning pastidagi “Hisobni o‘chirish” tugmasini bosing. Ism, Gmail, barcha natijalar va faoliyat tarixi o‘chadi. Savol
                   bo‘lsa,{' '}
-                  <Havola href="/aloqa" className="text-yashil underline">
+                  <Havola href="/aloqa" className="text-asosm underline">
                     bizga yozing
                   </Havola>
                   .

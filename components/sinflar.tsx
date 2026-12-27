@@ -21,20 +21,20 @@ export function Manba({ inf }: { inf?: boolean }) {
   return (
     <p className="mt-4 text-[.95rem] text-sust">
       Manba:{' '}
-      <a className="text-yashil underline" href="https://oliygoh.uz/darsliklar" target="_blank" rel="noopener">
+      <a className="text-asosm underline" href="https://oliygoh.uz/darsliklar" target="_blank" rel="noopener">
         oliygoh.uz
       </a>{' '}
       ochiq to‘plami.{' '}
       {!inf && (
         <>
-          <Havola className="text-yashil underline" href="/darsliklar/informatika">
+          <Havola className="text-asosm underline" href="/darsliklar/informatika">
             Barcha sinflarning informatika darsliklari
           </Havola>
           .{' '}
         </>
       )}
       Havola ishlamasa,{' '}
-      <Havola className="text-yashil underline" href="/aloqa">
+      <Havola className="text-asosm underline" href="/aloqa">
         bizga yozing
       </Havola>
       .

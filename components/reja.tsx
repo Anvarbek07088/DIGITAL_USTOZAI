@@ -106,7 +106,7 @@ function Jadval({ R }: { R: Reja }) {
         matn={`Imtihon: ${kunYoz(R.date)}, ${lf ? lf + ' kun qoldi' : 'vaqti keldi'}. ${n} ta mashg‘ulotdan ${dn} tasi bajarildi.`}
       />
       <Bolim>
-        <div className="h-3 overflow-hidden rounded-full bg-och">
+        <div className="h-3 overflow-hidden rounded-full bg-chiz">
           <i className="block h-full rounded-full bg-yashil" style={{ width: `${(dn / n) * 100}%` }} />
         </div>
         <ol className="mt-4 max-w-[820px]">

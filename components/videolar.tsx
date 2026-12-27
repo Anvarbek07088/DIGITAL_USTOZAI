@@ -21,7 +21,9 @@ function Yangramoqda() {
   );
 }
 export function Videolar() {
-  const D = useSayt().darslar.filter((d) => videoId(d.havola)),
+  const D = useSayt()
+      .darslar.filter((d) => videoId(d.havola))
+      .map((d) => ({ ...d, nom: d.nom.replace('2^i', '2ⁱ') })),
     [i, si] = useState(0),
     [yur, sy] = useState(false),
     r = useRef<HTMLDivElement>(null),
@@ -42,7 +44,7 @@ export function Videolar() {
     };
   const daqiqa = Math.round(D.reduce((a, x) => a + sek(x.vaqt), 0) / 60);
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#e1f1e8] dark:bg-[#0f4633] max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
+    <div className="overflow-hidden rounded-2xl bg-karta max-sm:-mx-4 max-sm:rounded-none lg:grid lg:grid-cols-[1.75fr_1fr]">
       <div ref={r}>
         <div className="relative aspect-video bg-black">
           {yur ? (
@@ -87,9 +89,9 @@ export function Videolar() {
           )}
         </div>
       </div>
-      <div className="relative border-[#c2dfd0] dark:border-white/15 max-lg:border-t lg:border-l">
+      <div className="relative border-[#b3dae2] dark:border-white/15 max-lg:border-t lg:border-l">
         <div className="flex flex-col lg:absolute lg:inset-0">
-          <div className="flex items-center gap-3 border-b border-[#c2dfd0] dark:border-white/15 px-4 py-3.5">
+          <div className="flex items-center gap-3 border-b border-[#b3dae2] dark:border-white/15 px-4 py-3.5">
             <span className="grid h-8 w-11 shrink-0 place-items-center rounded-lg bg-[#e02f2f] text-white">
               <Ijro className="size-4" />
             </span>
@@ -100,7 +102,7 @@ export function Videolar() {
           </div>
           <ol
             ref={rk}
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#9db3ea_transparent] [scrollbar-width:thin] max-lg:max-h-[390px]">
+            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 [scrollbar-color:#6d9fa9_transparent] [scrollbar-width:thin] max-lg:max-h-[390px]">
             {D.map((x, j) => (
               <li key={x.havola}>
                 <button
@@ -108,7 +110,7 @@ export function Videolar() {
                   onClick={() => och(j)}
                   aria-current={i === j || undefined}
                   aria-label={`${j + 1}-dars: ${x.nom}, video ${x.vaqt}`}
-                  className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-white/60 aria-[current]:bg-white dark:hover:bg-white/8 dark:aria-[current]:bg-white/14"
+                  className="group flex w-full items-center gap-3 rounded-xl p-2 text-left transition-colors hover:bg-fon aria-[current]:bg-och"
                 >
                   <span className="relative aspect-video w-[104px] sm:w-[118px] shrink-0 overflow-hidden rounded-lg bg-tun">
                     <img
@@ -133,7 +135,7 @@ export function Videolar() {
                     )}
                   </span>
                   <span className="min-w-0 flex-1 leading-snug">
-                    <span className={`block text-[.9rem] ${i === j && yur ? 'font-semibold text-[#c4211a] dark:text-[#ff9a85]' : ''}`}>
+                    <span className={`block text-[.9rem] ${i === j && yur ? 'font-semibold text-[#b3321f] dark:text-[#ff9a85]' : ''}`}>
                       {j + 1}-dars{i === j && yur ? ', hozir ochiq' : ''}
                     </span>
                     <b className="font-medium text-sar">{x.nom}</b>
@@ -144,7 +146,7 @@ export function Videolar() {
           </ol>
           <Tashqi
             href={YOUTUBE}
-            className="block border-t border-[#c2dfd0] dark:border-white/15 px-4 py-3 text-center font-semibold text-sar hover:bg-white/60 dark:hover:bg-white/8"
+            className="block border-t border-[#b3dae2] dark:border-white/15 px-4 py-3 text-center font-semibold text-sar hover:bg-fon"
           >
             YouTube kanalimizga obuna bo‘lish
           </Tashqi>
