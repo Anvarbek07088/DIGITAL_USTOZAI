@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useHisob } from '@/lib/hisob';
 import { useMijoz } from '@/lib/ombor';
-import { useSayt } from '@/lib/sayt';
-import { JAMI, raqamOl, SOVGALAR, TUGASH, useNatija, useRaqam, VAQT } from '@/lib/sovrin';
+import { JAMI, raqamOl, SOVGALAR, SOVRIN_ADMIN, TASALLI, TUGASH, useNatija, useRaqam, VAQT } from '@/lib/sovrin';
 import { bugun, tgXabar } from '@/lib/yordam';
 import { xabar } from './oyna';
 import { kirishKerak, useKirgan } from './talab';
@@ -56,13 +55,79 @@ export function Aylanma({ n, aylan, katta }: { n: string; aylan: boolean; katta?
     </span>
   );
 }
+/** G'olibga sovg'asi, qolgan qatnashchiga chegirma va kimga yozish kerakligi */
+function Xabarnoma({ r, s, email }: { r: string; s?: number; email: string }) {
+  const v = s === undefined ? undefined : SOVGALAR[s];
+  if (v) {
+    const a = SOVRIN_ADMIN[v.kim];
+    return (
+      <>
+        <p className="font-serif text-[1.35rem] font-semibold leading-snug">🎉 Tabriklaymiz, siz yutdingiz!</p>
+        <p className="mt-2.5 flex items-center gap-3 rounded-xl bg-white px-4 py-3 font-semibold leading-snug text-[#0a2e33]">
+          <span aria-hidden className="text-[1.6rem] leading-none">
+            {v.belgi}
+          </span>
+          {v.nom}
+        </p>
+        <p className="mt-3">
+          Sovg‘ani olish uchun <b className="font-semibold">@{a}</b> ga yozing, raqamingizni ayting.
+        </p>
+        <Tashqi
+          className={tugma('toq', false, 'mt-3 w-full')}
+          amal="Sovg‘ani olish uchun adminga yozdi"
+          href={tgXabar(a, `Assalomu alaykum! Sovg‘a o‘yinida yutdim.\nRaqamim: ${r}\nSovg‘am: ${v.nom}\nGmail: ${email}`)}
+        >
+          Sovg‘ani olish
+        </Tashqi>
+      </>
+    );
+  }
+  const matn = `Assalomu alaykum! Sovg‘a o‘yinida qatnashib, ${TASALLI}% chegirma yutdim.\nRaqamim: ${r}\nGmail: ${email}\nChegirmani shunga ishlatmoqchiman: `;
+  return (
+    <>
+      <p className="font-serif text-[1.35rem] font-semibold leading-snug">🎁 Siz {TASALLI}% chegirma yutdingiz!</p>
+      <p className="mt-1.5">
+        Bu safar raqamingizga asosiy sovg‘a chiqmadi. Qatnashganingiz uchun istagan bitta mahsulot yoki kursingizga {TASALLI}% chegirma beramiz. Olish uchun
+        adminga yozing:
+      </p>
+      <div className="mt-3 grid gap-2.5">
+        {(
+          [
+            ['att', 'Attestatsiya va kitoblar'],
+            ['ic3', 'IC3 GS6'],
+          ] as const
+        ).map(([k, t]) => (
+          <Tashqi key={k} className={tugma('toq', false, 'w-full flex-col !gap-0.5')} amal={`${TASALLI}% chegirma uchun adminga yozdi: ${t}`} href={tgXabar(SOVRIN_ADMIN[k], matn)}>
+            {t}
+            <span className="text-[.9rem] font-normal">@{SOVRIN_ADMIN[k]}</span>
+          </Tashqi>
+        ))}
+      </div>
+    </>
+  );
+}
+/** Kabinetdagi natija: bosh sahifadagi karta olib tashlangandan keyin ham turadi */
+export function SovrinKabinet() {
+  const h = useHisob(),
+    r = useRaqam(),
+    N = useNatija(),
+    s = r ? N.g.find((x) => x[1] === r)?.[0] : undefined;
+  if (!r || h.admin || Date.now() < VAQT || (s === undefined && !N.tugadi)) return null;
+  return (
+    <section className="mb-6 max-w-[620px] rounded-2xl bg-sariq p-5 text-[#2b0a05] sm:p-6">
+      <p className="mb-2 text-[.95rem]">
+        Yangi yil sovg‘alari, raqamingiz: <b className="font-semibold tabular-nums">{r}</b>
+      </p>
+      <Xabarnoma r={r} s={s} email={h.email ?? ''} />
+    </section>
+  );
+}
 function Sovrin() {
   const h = useHisob(),
     mijoz = useMijoz(),
     kirgan = useKirgan(),
     r = useRaqam(),
     N = useNatija(),
-    { admin } = useSayt(),
     [, yan] = useState(0),
     [b, sb] = useState(false);
   useEffect(() => {
@@ -118,19 +183,17 @@ function Sovrin() {
           )}
         </div>
         {mijoz && r ? (
-          <p className="mt-4 text-[#2b0a05]">
-            {yutuq ? (
-              <b className="font-semibold">
-                Tabriklaymiz, yutdingiz: {SOVGALAR[yutuq[0]].nom} {SOVGALAR[yutuq[0]].belgi}
-              </b>
-            ) : N.tugadi && !kutish ? (
-              'Bu safar raqamingizga sovg‘a chiqmadi. Qatnashganingiz uchun rahmat!'
-            ) : h.admin ? (
-              'Siz adminsiz: raqamingiz sinov uchun, o‘yinda qatnashmaydi.'
-            ) : (
-              'Raqam hisobingizga saqlandi, istalgan qurilmada shu yerda ko‘rinadi.'
-            )}
-          </p>
+          !kutish && (yutuq || (N.tugadi && !h.admin)) ? (
+            <div className="mt-4">
+              <Xabarnoma r={r} s={yutuq?.[0]} email={h.email ?? ''} />
+            </div>
+          ) : (
+            <p className="mt-4">
+              {h.admin
+                ? 'Siz adminsiz: raqamingiz sinov uchun, o‘yinda qatnashmaydi.'
+                : 'Raqam hisobingizga saqlandi, istalgan qurilmada shu yerda ko‘rinadi.'}
+            </p>
+          )
         ) : kutish ? (
           <>
             <button
@@ -141,28 +204,18 @@ function Sovrin() {
             >
               {b ? 'Raqam tanlanmoqda…' : 'Tasodifiy raqam olish'}
             </button>
-            <p className="mt-2.5 text-[.95rem] text-[#2b0a05]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
+            <p className="mt-2.5 text-[.95rem]">Har bir hisobga bitta raqam beriladi. Qatnashish bepul.</p>
+          </>
+        ) : h.holat === 'mehmon' ? (
+          <>
+            <p className="mt-4">Raqam olgan bo‘lsangiz, natijangizni ko‘rish uchun hisobingizga kiring.</p>
+            <HTugma tur="toq" href="/kirish" className="mt-4 w-full">
+              Natijamni ko‘rish
+            </HTugma>
           </>
         ) : (
-          mijoz && r === '' && <p className="mt-4 text-[#2b0a05]">Raqam olish 18:00 da tugadi.</p>
+          mijoz && r === '' && <p className="mt-4">Raqam olish 18:00 da tugadi.</p>
         )}
-        {yutuq &&
-          (h.tasdiq ? (
-            <Tashqi
-              className={tugma('toq', false, 'mt-4 w-full')}
-              amal="Sovg‘ani olish uchun adminga yozdi"
-              href={tgXabar(
-                admin,
-                `Assalomu alaykum! Sovg‘a o‘yinida yutdim.\nRaqamim: ${r}\nSovg‘a: ${SOVGALAR[yutuq[0]].nom}\nGmail: ${h.email}`,
-              )}
-            >
-              Sovg‘ani olish
-            </Tashqi>
-          ) : (
-            <HTugma tur="toq" href="/kabinet" className="mt-4 w-full">
-              Sovg‘ani olish uchun Gmailni tasdiqlang
-            </HTugma>
-          ))}
       </div>
       <details className="group px-5 sm:px-6">
         <summary className="flex min-h-14 items-center justify-between gap-3 font-serif text-[1.08rem] font-semibold text-sar">

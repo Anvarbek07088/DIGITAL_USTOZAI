@@ -10,12 +10,16 @@ import { ochiqOl } from './sayt';
 export const VAQT = new Date('2026-12-27T18:00:00+05:00').getTime();
 /** Shu vaqtdan keyin bosh sahifaga kun savoli qaytadi */
 export const TUGASH = VAQT + 3 * 864e5;
-export const SOVGALAR: { belgi: string; soni: number; nom: string }[] = [
-  { belgi: '🤓', soni: 5, nom: '“Informatika 86+” elektron kitobi' },
-  { belgi: '📕', soni: 5, nom: '“Level UP” kitobi' },
-  { belgi: '🔣', soni: 5, nom: 'IC3 GS6 kurslari uchun 200 000 so‘mlik vaucher' },
-  { belgi: '🎟️', soni: 5, nom: 'IC3 GS6 kurslari uchun 100 000 so‘mlik vaucher' },
-  { belgi: '🤩', soni: 10, nom: 'IC3 GS6 nazariy kitobi (bitta level)' },
+/** Sovg'a va chegirma uchun kimga yoziladi */
+export const SOVRIN_ADMIN = { att: 'Kuzgi_att_admin', ic3: 'Digital_Ustoz_admin' } as const;
+/** Yutmagan qatnashchilarga bitta mahsulot yoki kurs uchun chegirma, foizda */
+export const TASALLI = 10;
+export const SOVGALAR: { belgi: string; soni: number; nom: string; kim: keyof typeof SOVRIN_ADMIN }[] = [
+  { belgi: '🤓', soni: 5, nom: '“Informatika 86+” elektron kitobi', kim: 'att' },
+  { belgi: '📕', soni: 5, nom: '“Level UP” kitobi', kim: 'att' },
+  { belgi: '🔣', soni: 5, nom: 'IC3 GS6 kurslari uchun 200 000 so‘mlik vaucher', kim: 'ic3' },
+  { belgi: '🎟️', soni: 5, nom: 'IC3 GS6 kurslari uchun 100 000 so‘mlik vaucher', kim: 'ic3' },
+  { belgi: '🤩', soni: 10, nom: 'IC3 GS6 nazariy kitobi (bitta level)', kim: 'ic3' },
 ];
 export const JAMI = SOVGALAR.reduce((a, x) => a + x.soni, 0);
 /** g: [sovg'a tartibi, raqam]; y: almashtirilgan raqamlar */
@@ -30,7 +34,7 @@ export function useNatija(): Natijalar {
     const f = () => {
       const n = Date.now(),
         t = ol<typeof KESH>('ochiq_sovrin', KESH).q?.tugadi;
-      if (n >= VAQT && n < TUGASH && !document.hidden) void ochiqOl<Natijalar>('sovrin', t ? 9e5 : 14e3);
+      if (n >= VAQT && (n < TUGASH || !t) && !document.hidden) void ochiqOl<Natijalar>('sovrin', t ? 12e4 : 14e3);
     };
     f();
     const v = setInterval(f, 15e3);

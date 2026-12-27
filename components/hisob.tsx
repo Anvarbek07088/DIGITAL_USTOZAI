@@ -10,6 +10,7 @@ import { useXatolar } from '@/lib/test';
 import { bugun } from '@/lib/yordam';
 import { Belgi } from './belgi';
 import { Oyna, sora, xabar, Yopish } from './oyna';
+import { SovrinKabinet } from './sovrin';
 import { qaytManzil } from './talab';
 import { BoshlaTugma, foizQ } from './testlar';
 import { Bolim, Bosh, Foizlar, Havola, HTugma, Tugma, tugma } from './ui';
@@ -296,6 +297,7 @@ export function Kabinet() {
             </div>
           </div>
         )}
+        {kirgan && mijoz && <SovrinKabinet />}
         {h.admin && (
           <HTugma href="/admin" className="mb-6">
             <Belgi n="qalqon" />

@@ -2,7 +2,7 @@
 // Admin: sovg'a egalarini tasodifiy aniqlash. Sahna ekranni yozib olish uchun, unda Gmail ko'rinmaydi.
 import { useEffect, useRef, useState } from 'react';
 import type { Ishtirok } from '@/lib/admin';
-import { BOSH_N, JAMI, SOVGALAR, VAQT, type Natijalar } from '@/lib/sovrin';
+import { BOSH_N, JAMI, SOVGALAR, TASALLI, VAQT, type Natijalar } from '@/lib/sovrin';
 import { sora, xabar } from './oyna';
 import { Aylanma } from './sovrin';
 import { Tugma, tugma } from './ui';
@@ -25,6 +25,7 @@ export function SovrinAdmin({ men, xato }: { men: string; xato: (e: unknown) => 
     [kor, sk] = useState(false),
     [ochil, sc] = useState(''),
     [hozir, sh] = useState(-1),
+    [izla, si] = useState(''),
     [, yan] = useState(0),
     sahna = useRef<HTMLDivElement>(null),
     tirik = useRef(true);
@@ -194,6 +195,23 @@ export function SovrinAdmin({ men, xato }: { men: string; xato: (e: unknown) => 
           </div>
         )}
       </div>
+      {!mashq && N.g.length > 0 && I && (
+        <section className="mt-5 rounded-xl border-[1.5px] border-chiz bg-karta p-5">
+          <label className="block max-w-[320px] font-semibold text-sar">
+            Raqamni tekshirish
+            <input className="maydon mt-1.5 font-normal" inputMode="numeric" maxLength={4} placeholder="Masalan, 2243" value={izla} onChange={(e) => si(e.target.value.replace(/\D/g, ''))} />
+          </label>
+          <p className="mt-2 text-sust" aria-live="polite">
+            {izla.length < 4
+              ? 'Kimdir sovg‘a yoki chegirma so‘rasa, raqamini shu yerga yozing.'
+              : (() => {
+                  const o = odam.get(izla),
+                    y = N.g.find((x) => x[1] === izla);
+                  return !o ? 'Bunday raqam olinmagan.' : `${o.ism}, ${o.email}: ${y ? SOVGALAR[y[0]].nom : N.tugadi ? `${TASALLI}% chegirma` : 'hali yutmagan'}`;
+                })()}
+          </p>
+        </section>
+      )}
       {!mashq && N.g.length > 0 && (
         <section className="mt-5 rounded-xl border-[1.5px] border-chiz bg-karta p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
